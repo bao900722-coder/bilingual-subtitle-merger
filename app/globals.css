@@ -73,7 +73,7 @@
 }
 
 .ss-brand-name {
-  font-family: "Anek Latin", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 700;
 }
 
@@ -93,7 +93,7 @@
 /* ---- footer ---- */
 
 .ss-footer-col-title {
-  font-family: "Anek Latin", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.01em;
@@ -140,7 +140,7 @@
   padding: 18px;
 }
 .ss-drop-track {
-  font-family: "Anek Latin", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.01em;
@@ -162,7 +162,7 @@
   margin: 0;
 }
 .ss-drop-error {
-  color: #ffa1a1;
+  color: #b3261e;
   margin: 0;
 }
 .ss-drop-remove {
@@ -224,14 +224,14 @@
   margin: 8px 0 0;
 }
 .ss-tool-error {
-  color: #ffa1a1;
+  color: #b3261e;
   margin: 8px 0 0;
 }
 
 /* ---- the merged result ---- */
 
 .ss-result-title {
-  font-family: "Anek Latin", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 700;
   font-size: 17px;
   margin: 18px 0 10px;
@@ -240,6 +240,9 @@
   padding: 8px;
   display: grid;
   gap: 8px;
+  align-content: start;
+  max-height: 280px;
+  overflow-y: auto;
 }
 .ss-cue {
   display: grid;
@@ -390,6 +393,23 @@
   html {
     scroll-behavior: smooth;
   }
+  /* The comp's motion: merged pairs enter with a short 200ms rise, one at a
+     time; reduced motion shows the result at once. */
+  .cue-preview .ss-cue {
+    animation: ss-cue-rise 200ms ease both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+}
+
+@keyframes ss-cue-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ss-page-title {
@@ -499,7 +519,7 @@
   color: var(--track-b);
 }
 .ss-contact-status.is-bad {
-  color: #ffa1a1;
+  color: #b3261e;
 }
 .ss-contact-side {
   display: grid;
@@ -570,7 +590,7 @@
   flex-wrap: wrap;
 }
 .ss-plan-figure {
-  font-family: "Anek Latin", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 800;
   font-size: 34px;
   letter-spacing: -0.01em;
@@ -629,3 +649,142 @@
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
+
+/* ---- Restyle toward the approved drawing (cue stack, 2026-12-23): tokens the
+   kit and the tool classes expect, plus the rewritten merge bench's controls. */
+:root {
+  --text-quiet: #5a6b75;
+  --accent-ink: #084e48;
+  --accent-soft: #e2efee;
+  --accent-line: #b9d8d4;
+  --secondary-ink: #27476b;
+  --ok: #0d7d72;
+  --bad: #b3261e;
+  --track-a: #0d7d72;
+  --track-b: #35608c;
+}
+
+/* The run row: one primary control with its states (idle/ready/working). */
+.ss-run { display: grid; gap: 10px; margin-top: 2px; }
+.ss-run > .ss-primary { width: 100%; }
+
+/* Pricing plan cards: each card's checkout fills the card's foot; the struck
+   regular price sits beside the intro price. */
+.ss-plan-cta { width: 100%; }
+.ss-plan-was { color: var(--text-soft); font-weight: 400; }
+.ss-run-progress { display: grid; gap: 8px; }
+
+/* Pasted subtitle text (one textarea per track). */
+.ss-sub-input {
+  width: 100%; min-height: 132px; resize: vertical;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  padding: 10px 12px; font-size: 14px; line-height: 1.5;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.ss-sub-input:hover { border-color: var(--accent-line); }
+.ss-sub-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Format and tolerance selects (inline chevron drawn in markup, no data: URI). */
+.ss-select-wrap { position: relative; display: block; }
+.ss-select-wrap > svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-quiet); }
+.ss-tool-select {
+  appearance: none; width: 100%; min-height: 44px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  padding: 10px 36px 10px 12px; font: inherit; font-size: 15px; cursor: pointer;
+}
+.ss-tool-select:hover { border-color: var(--accent); }
+.ss-tool-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Per-cue hand fixes. */
+.ss-cue-fix { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ss-fix-btn {
+  appearance: none; border: 0; background: none; padding: 4px 6px; min-height: 28px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--secondary-ink);
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer; border-radius: 4px;
+}
+.ss-fix-btn:hover { color: var(--accent-ink); }
+.ss-fix-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Track-card hints, names and parse errors. */
+.ss-drop-hint { margin: 0; color: var(--text-quiet); font-size: 14px; line-height: 1.5; }
+.ss-drop-name { margin: 4px 0 0; font-weight: 600; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+.ss-drop-error { margin: 4px 0 0; color: var(--bad); font-size: 14px; font-weight: 600; }
+
+/* --- Home band (approved comp): the reading column with three trust panels set beside it.
+   Packed per column so the panels sit together; DOM order stays the copy's order. --- */
+.ss-band-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-auto-flow: row dense;
+  gap: 0 48px;
+  align-items: start;
+  margin-block-end: 56px;
+}
+.ss-band-main { grid-column: 1; min-width: 0; }
+.ss-band-aside {
+  grid-column: 2;
+  min-width: 0;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 20px 24px 8px;
+  margin-block-end: 20px;
+}
+@media (max-width: 900px) {
+  .ss-band-row { grid-template-columns: minmax(0, 1fr); margin-block-end: 40px; }
+  .ss-band-main, .ss-band-aside { grid-column: 1; }
+}
+
+/* F5 example pair: a quiet secondary button and its licence credit. */
+.ss-example {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ss-example:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+.ss-example:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ss-example-credit {
+  margin: 0;
+  color: var(--text-quiet);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Low-confidence pairs (drift over 350 ms): a flag on the pair row and a note above the preview. */
+.ss-cue-lowconf {
+  background: color-mix(in srgb, var(--bad) 6%, transparent);
+  border-radius: 6px;
+}
+.ss-cue-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--bad);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+.ss-lowconf-note {
+  margin: 0;
+  color: var(--bad);
+  font-weight: 600;
+  font-size: 14px;
+}

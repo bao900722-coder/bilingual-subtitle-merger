@@ -2,10 +2,11 @@
 // checkout plumbing, the contact-form store, and the site's event sink.
 // Every answer is JSON unless a browser navigation is explicitly redirected
 // (sign-in in/out, checkout), so a visitor never lands on a raw JSON page.
-// Selling is on (publicSalesAllowed true in lib/site-config.json): checkout
-// creates a real hosted session on the owner's Waffo store, pay/return verifies
-// the settled payment server-side before granting, and /api/pay/status reports
-// the wiring for Shipsite's read-only probe.
+// Selling starts off (publicSalesAllowed false in lib/site-config.json until
+// the owner's live keys land): checkout answers payment_not_connected; when
+// sales turn on it creates a real hosted session on the owner's Waffo store,
+// pay/return verifies the settled payment server-side before granting, and
+// /api/pay/status reports the wiring.
 import { WaffoPancake } from "@waffo/pancake-ts";
 import { randomUUID } from "node:crypto";
 
@@ -14,20 +15,24 @@ const HINT_COOKIE = "shipsite_session_hint";
 const STATE_COOKIE = "shipsite_oauth_state";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days, same as the session rows
 
-// Tier limits, straight from the pricing contract (pricing.md §8): free merges
-// one pair (two subtitle files) at 4 MiB per file and 12000 cues per track;
-// paid tiers take 100 pairs per merge at 25 MiB per file and 80000 cues.
+// Tier limits and prices, straight from the pricing contract (pricing.md §8).
+// The merge itself is free for everyone (50 MB per track, on the device); the
+// paid tiers sell AI translation: a monthly translation quota, a bigger
+// 100 MB file limit on Studio with batch 20, and the one-time Pack of 10
+// translations that never expires. No cue cap: the contract fixes none.
 const MIB = 1024 * 1024;
 const LIMITS = {
-  free: { max_pairs_per_merge: 1, max_file_bytes: 4 * MIB, max_cues_per_track: 12000 },
-  pro: { max_pairs_per_merge: 100, max_file_bytes: 25 * MIB, max_cues_per_track: 80000 },
-  "pro-annual": { max_pairs_per_merge: 100, max_file_bytes: 25 * MIB, max_cues_per_track: 80000 },
-  lifetime: { max_pairs_per_merge: 100, max_file_bytes: 25 * MIB, max_cues_per_track: 80000 },
+  free: { translations_per_month: 0, max_file_bytes: 50 * MIB },
+  translator: { translations_per_month: 30, max_file_bytes: 50 * MIB },
+  "translator-annual": { translations_per_month: 30, max_file_bytes: 50 * MIB },
+  studio: { translations_per_month: 120, max_file_bytes: 100 * MIB, batch_size: 20 },
+  "studio-annual": { translations_per_month: 110, max_file_bytes: 100 * MIB, batch_size: 20 },
+  "pack-10": { translations_total: 10, max_file_bytes: 50 * MIB },
 };
 // Catalog prices (USD) from the pricing contract; used to record the approved
-// amount on each order before the redirect. The $1 first month is a promotion
-// applied at the provider at go-live, not a separate tier.
-const TIER_PRICES = { pro: 5, "pro-annual": 59, lifetime: 99 };
+// amount on each order before the redirect. Translator's $3.99 first month is
+// a promotion applied at the provider at go-live, not a separate tier.
+const TIER_PRICES = { translator: 6.99, "translator-annual": 69, studio: 14.99, "studio-annual": 149, "pack-10": 7 };
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -332,7 +337,7 @@ async function payCheckout(request, env) {
       orderId,
       user.id,
       tier,
-      tier === "pro" ? "monthly" : tier === "pro-annual" ? "yearly" : "onetime",
+      tier === "translator-annual" || tier === "studio-annual" ? "yearly" : tier === "pack-10" ? "onetime" : "monthly",
       String(session.checkoutSessionId ?? ""),
       TIER_PRICES[tier],
       JSON.stringify({ checkoutUrl: String(session.checkoutUrl ?? "") }),
@@ -426,21 +431,32 @@ async function payPortal(request, env) {
   // The provider portal exists only once selling is on and products are live;
   // until then this stays an honest not-connected answer (never a dead link).
   if (!sellingEnabled(env) || !payKeys(env)) return json({ error: "payment_not_connected" }, 503);
-  return json({ error: "payment_not_connected" }, 503);
+  // The provider portal session itself is wired at go-live, when live
+  // products exist; until then this stays an honest unavailable answer.
+  return json({ error: "portal_unavailable" }, 503);
 }
 
 // Shipsite's read-only probe of this site's payment wiring (owner-accounts.md).
 function payStatus(env) {
   const keys = payKeys(env);
   const production = env.SHIPSITE_ENVIRONMENT === "production";
-  return json({
-    ready: false,
-    keysBound: Boolean(keys),
-    mode: keys ? (production ? "live" : "test") : "setup",
-    project: env.SHIPSITE_PROJECT_ID ?? null,
-    products: [],
-    selling: sellingEnabled(env),
-  });
+  const products = env.DB
+    ? env.DB
+        .prepare("SELECT tier_id FROM pay_plans ORDER BY tier_id")
+        .all()
+        .then((result) => result.results.map((row) => String(row.tier_id)))
+        .catch(() => [])
+    : Promise.resolve([]);
+  return products.then((tiers) =>
+    json({
+      ready: Boolean(sellingEnabled(env) && keys && tiers.length > 0),
+      keysBound: Boolean(keys),
+      mode: keys ? (production ? "live" : "test") : "setup",
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      products: tiers,
+      selling: sellingEnabled(env),
+    }),
+  );
 }
 
 // --- contact and events --------------------------------------------------

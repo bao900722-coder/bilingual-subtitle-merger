@@ -1,12 +1,14 @@
-// The home page: the merge tool is the first screen (the approved comp's
-// structure, ported into the kit), and the sections below follow the
-// approved copy's order, read straight from content/home.json. Copy whose
-// link targets a page that ships after this launch renders its words only —
-// a dead link must not ship.
-import { HeroTool, Section, Points, Cards, Closing, Faq, inline } from "../Layout";
+// The home page, composed to the approved comp: the merge tool is the first
+// screen (HeroTool holds the one headline line and the tool; its intro reads
+// below), the material then flows in one reading column with three trust
+// panels set beside it, and the page closes back at the tool. Sections come
+// from content/home.json in the array's order; the comp's row is a layout on
+// that order, not a re-ordering.
+import { HeroTool, Section, Points, Cards, Closing, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { MergeTool } from "./MergeTool";
 import { uiStringsFor, formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { ENTRY_OFFER } from "../../lib/offers";
 import type { NativeRouteProps } from "./registry";
 import type { PageContent, PageSection, PageTable } from "../../lib/content";
 
@@ -17,30 +19,51 @@ function stripUnroutedLinks(text: string, routes: readonly string[]): string {
   return text.replace(MARKDOWN_LINK, (match, label: string, href: string) => (routes.includes(href) ? match : label));
 }
 
+// The approved comp sets these three beside the reading column; the rest of
+// the sections flow in the column and the closing comes after the row.
+const ASIDE_SECTIONS = new Set(["timing-mismatch", "local-processing", "need-translation"]);
+const CLOSING_SECTION = "start-merging";
+
 export function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const routePaths = config.routes.map((item) => (typeof item === "string" ? item : item.path));
   const strip = (text: string) => stripUnroutedLinks(text, routePaths);
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
   const secondaryCta = content.ctas.find((cta) => cta !== primaryCta);
+  const closing = content.sections.find((section) => section.id === CLOSING_SECTION);
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <HeroTool title={content.h1} intro={strip(content.heroText)}>
-          <MergeTool t={t} />
+        <HeroTool id="merge" title={content.h1} intro={strip(content.heroText)}>
+          <MergeTool t={t} offer={ENTRY_OFFER} />
         </HeroTool>
-        {content.sections.map((section) => (
+        <div className="ss-band-row">
+          {content.sections
+            .filter((section) => section.id !== CLOSING_SECTION)
+            .map((section) => (
+              <HomeSection
+                key={section.id}
+                section={section}
+                content={content}
+                t={t}
+                strip={strip}
+                primaryCta={primaryCta}
+                secondaryCta={secondaryCta}
+                placement={ASIDE_SECTIONS.has(section.id) ? "ss-band-aside" : "ss-band-main"}
+              />
+            ))}
+        </div>
+        {closing ? (
           <HomeSection
-            key={section.id}
-            section={section}
+            section={closing}
             content={content}
             t={t}
             strip={strip}
             primaryCta={primaryCta}
             secondaryCta={secondaryCta}
           />
-        ))}
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
@@ -54,24 +77,25 @@ type HomeSectionProps = {
   strip: (text: string) => string;
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
+  placement?: string;
 };
 
-/** One section, composed for its own job: a step list, card sets, the fact table, the closing back to the tool. */
-function HomeSection({ section, content, t, strip, primaryCta, secondaryCta }: HomeSectionProps) {
+/** One section, composed for its own job: the step list, the prep tips, the sample and format tables, the trust panels, the closing back to the tool. */
+function HomeSection({ section, content, t, strip, primaryCta, secondaryCta, placement }: HomeSectionProps) {
+  const points = (section.items ?? []).map((item) => ({ title: item.title, text: inline(strip(item.body)) }));
   switch (section.id) {
     case "how-it-works":
       return (
-        <Section id={section.id} title={section.title}>
+        <Section id={section.id} title={section.title} className={placement}>
           <Points
             ordered
-            items={(section.steps ?? []).map((step) => ({ title: step.title, text: strip(step.body) }))}
+            items={(section.steps ?? []).map((step) => ({ title: step.title, text: inline(strip(step.body)) }))}
           />
         </Section>
       );
-    case "uses":
-    case "formats":
+    case "who-its-for":
       return (
-        <Section id={section.id} title={section.title} lead={section.body ? strip(section.body) : undefined}>
+        <Section id={section.id} title={section.title} lead={strip(section.body)} className={placement}>
           <Cards>
             {(section.items ?? []).map((item) => (
               <article className="ss-card" key={item.title}>
@@ -82,22 +106,15 @@ function HomeSection({ section, content, t, strip, primaryCta, secondaryCta }: H
           </Cards>
         </Section>
       );
-    case "limits":
+    case "see-the-result":
+    case "supported-formats":
       return (
-        <Section id={section.id} title={section.title}>
-          {strip(section.body)}
-          {section.table ? <LimitsTable table={section.table} t={t} /> : null}
+        <Section id={section.id} title={section.title} lead={strip(section.body)} className={placement}>
+          {section.id === "see-the-result" ? <Points items={points} /> : null}
+          {section.table ? <FactTable table={section.table} t={t} /> : null}
         </Section>
       );
-    case "faq":
-      return (
-        <Section id={section.id} title={section.title} lead={section.body ? strip(section.body) : undefined}>
-          <Faq
-            items={(content.faq ?? []).map((item) => ({ question: item.question, answer: strip(item.answer) }))}
-          />
-        </Section>
-      );
-    case "start":
+    case "start-merging":
       return (
         <Closing
           id={section.id}
@@ -116,17 +133,16 @@ function HomeSection({ section, content, t, strip, primaryCta, secondaryCta }: H
         />
       );
     default:
-      return <Section id={section.id} title={section.title}>{strip(section.body)}</Section>;
+      return (
+        <Section id={section.id} title={section.title} lead={strip(section.body)} className={placement}>
+          <Points items={points} />
+        </Section>
+      );
   }
 }
 
-/** The limits fact table: one row per limit, the free value from the copy, the Pro value from the page's own pro section. */
-function LimitsTable({ table, t }: { table: PageTable; t: UiStrings }) {
-  const proByRecord: Record<string, string> = {
-    "limits-files": "100 pairs",
-    "limits-size": "25 MiB",
-    "limits-cues": "80000",
-  };
+/** A fact table straight from the copy: its own columns, its own rows, its check date stated once beside it. */
+function FactTable({ table, t }: { table: PageTable; t: UiStrings }) {
   return (
     <>
       <table className="ss-table">
@@ -143,8 +159,9 @@ function LimitsTable({ table, t }: { table: PageTable; t: UiStrings }) {
           {(table.rows ?? []).map((row, index) => (
             <tr key={index}>
               <th scope="row">{row.cells[0]}</th>
-              <td>{row.cells[1]}</td>
-              <td>{proByRecord[row.recordKey ?? ""] ?? "—"}</td>
+              {(row.cells.slice(1) ?? []).map((cell, cellIndex) => (
+                <td key={cellIndex}>{cell}</td>
+              ))}
             </tr>
           ))}
         </tbody>

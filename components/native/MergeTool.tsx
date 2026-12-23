@@ -1,16 +1,18 @@
-// The merge tool: two track boxes you paste SRT/VTT into (or load a file
+// The merge tool: two track boxes you paste subtitles into (or load a file
 // into), timing-based pairing in the browser, a line-by-line preview where a
-// wrong pair can be fixed by hand, and the bilingual SRT/VTT downloads.
+// wrong pair can be fixed by hand, and the bilingual SRT/VTT/ASS downloads.
 // Nothing uploads; the plan's spec calls for paste text inputs (track-a-text,
 // track-b-text) and the sample text below is the spec's own example, so the
 // tool opens ready to merge on the first press.
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ToolFrame, PrimaryAction, Fields, Field } from "../Layout";
+import { OfferCard, type PaywallOffer } from "../Paywall";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import {
   FREE_LIMITS,
+  FILE_LIMIT_LABEL,
   TOLERANCE_AUTO,
   TOLERANCE_STRICT,
   SubtitleError,
@@ -21,13 +23,16 @@ import {
   pairWithNearest,
   renderSrt,
   renderVtt,
+  renderAss,
   textBytes,
   formatSrtTime,
+  formatShortTime,
   type MergeStats,
   type Pair,
   type ParsedSub,
   type SubKind,
 } from "../../lib/subtitles";
+import { cuesToSrtText, looksLikeStl, parseStlBytes, timelineSpan } from "../../lib/subtitle-formats";
 
 /** The tool spec's own example, the inputs' opening values. */
 const SAMPLE_A = "1\n00:00:01,000 --> 00:00:03,000\nHello world\n\n2\n00:00:04,000 --> 00:00:06,000\nGood night\n";
@@ -35,45 +40,61 @@ const SAMPLE_B = "1\n00:00:01,000 --> 00:00:03,000\nHola mundo\n\n2\n00:00:04,00
 
 const PREVIEW_ROWS = 8;
 
+/** Pairs matched with more drift than this carry the low-confidence flag (PRD s2). */
+const LOW_CONFIDENCE_MS = 350;
+
+/** The plan's F5 example: a real, freely licensed subtitle pair shipped with
+ * the site (Wikimedia Commons TimedText, Elephants Dream), credited below. */
+const EXAMPLE_URLS = ["/examples/elephants-dream.en.srt", "/examples/elephants-dream.zh.srt"] as const;
+const EXAMPLE_FILES = ["example-english.srt", "example-second-language.srt"] as const;
+
 type TrackParse =
   | { ok: true; parsed: ParsedSub }
   | { ok: false; code: string; message: string };
 
 type ToolState = "idle" | "working" | "success" | "error";
 
-export function MergeTool({ t }: { t: UiStrings }) {
+export function MergeTool({ t, offer }: { t: UiStrings; offer?: PaywallOffer }) {
   const [texts, setTexts] = useState({ a: SAMPLE_A, b: SAMPLE_B });
   const [fileNames, setFileNames] = useState<{ a?: string; b?: string }>({});
+  const [fileExts, setFileExts] = useState<{ a?: string; b?: string }>({});
   const [state, setState] = useState<ToolState>("idle");
   const [toolError, setToolError] = useState<{ code: string; message: string } | null>(null);
   const [result, setResult] = useState<{ pairs: Pair[]; stats: MergeStats; auto: boolean } | null>(null);
   const [format, setFormat] = useState<SubKind>("srt");
   const [tolerance, setTolerance] = useState<"auto" | "strict">("auto");
-  const [urls, setUrls] = useState<{ srt: string; vtt: string } | null>(null);
+  const [urls, setUrls] = useState<{ srt: string; vtt: string; ass: string } | null>(null);
+  const [payReady, setPayReady] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const parsedRef = useRef<{ a: ParsedSub; b: ParsedSub } | null>(null);
+
+  // Selling gate: the result-moment offer renders only when the checkout can
+  // actually run — the Worker reports its payment keys bound and selling on.
+  // On a static export (no Worker) the fetch fails and no offer renders.
+  useEffect(() => {
+    let live = true;
+    fetch("/api/pay/status")
+      .then((response) => (response.ok ? (response.json() as Promise<{ selling?: boolean; keysBound?: boolean }>) : null))
+      .then((status) => {
+        if (live) setPayReady(Boolean(status?.selling && status?.keysBound));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
 
-  const parseTrack = (text: string, name: string): TrackParse | null => {
+  const parseTrack = (text: string, name: string, ext?: string): TrackParse | null => {
     if (!text.trim()) return null;
     try {
       if (textBytes(text) > FREE_LIMITS.maxFileBytes) {
-        return { ok: false, code: "too_large", message: formatMessage(t.errTooLarge, { name, limit: "4 MB" }) };
+        return { ok: false, code: "too_large", message: formatMessage(t.errTooLarge, { name, limit: FILE_LIMIT_LABEL }) };
       }
-      const parsed = parseSubtitle(text);
-      if (parsed.cues.length > FREE_LIMITS.maxCues) {
-        return {
-          ok: false,
-          code: "too_many_cues",
-          message: formatMessage(t.errTooManyCues, {
-            name,
-            count: parsed.cues.length,
-            limit: String(FREE_LIMITS.maxCues),
-          }),
-        };
-      }
+      const parsed = parseSubtitle(text, ext);
       return { ok: true, parsed };
     } catch (error) {
       const code = error instanceof SubtitleError ? error.code : "not_subtitle";
@@ -82,14 +103,14 @@ export function MergeTool({ t }: { t: UiStrings }) {
         code,
         message:
           code === "too_large"
-            ? formatMessage(t.errTooLarge, { name, limit: "4 MB" })
+            ? formatMessage(t.errTooLarge, { name, limit: FILE_LIMIT_LABEL })
             : formatMessage(t.errNotSubtitle, { name }),
       };
     }
   };
 
-  const parseA = useMemo(() => parseTrack(texts.a, t.trackAName), [texts.a, t]);
-  const parseB = useMemo(() => parseTrack(texts.b, t.trackBName), [texts.b, t]);
+  const parseA = useMemo(() => parseTrack(texts.a, t.trackAName, fileExts.a), [texts.a, t, fileExts.a]);
+  const parseB = useMemo(() => parseTrack(texts.b, t.trackBName, fileExts.b), [texts.b, t, fileExts.b]);
 
   const ready = Boolean(parseA?.ok && parseB?.ok);
 
@@ -122,20 +143,67 @@ export function MergeTool({ t }: { t: UiStrings }) {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       const snap = tolerance === "auto" ? TOLERANCE_AUTO : TOLERANCE_STRICT;
+      parsedRef.current = { a: parseA.parsed, b: parseB.parsed };
       const pairs = pairTracks(parseA.parsed.cues, parseB.parsed.cues, snap);
       setResult({ pairs, stats: mergeStats(pairs), auto: tolerance === "auto" });
       setState("success");
     }, Math.min(900, 160 + Math.round(cues / 30)));
   };
 
+  /** Pair two parsed tracks and set the result; shared by merge and the example. */
+  const mergeParsed = (a: ParsedSub, b: ParsedSub) => {
+    if (timer.current) clearTimeout(timer.current);
+    const snap = tolerance === "auto" ? TOLERANCE_AUTO : TOLERANCE_STRICT;
+    parsedRef.current = { a, b };
+    const pairs = pairTracks(a.cues, b.cues, snap);
+    setResult({ pairs, stats: mergeStats(pairs), auto: tolerance === "auto" });
+    setState("success");
+  };
+
+  /** The plan's F5 example: load the real licensed pair and merge it in place. */
+  const loadExample = async () => {
+    setToolError(null);
+    try {
+      const [a, b] = await Promise.all(
+        EXAMPLE_URLS.map((url) =>
+          fetch(url).then((response) => (response.ok ? response.text() : Promise.reject(new Error(url)))),
+        ),
+      );
+      const parsedA = parseSubtitle(a);
+      const parsedB = parseSubtitle(b);
+      setFileExts({ a: "srt", b: "srt" });
+      setFileNames({
+        a: `${EXAMPLE_FILES[0]} · ${t.exampleSource}`,
+        b: `${EXAMPLE_FILES[1]} · ${t.exampleSource}`,
+      });
+      setTexts({ a, b });
+      mergeParsed(parsedA, parsedB);
+    } catch {
+      setToolError({ code: "example_failed", message: t.exampleFailed });
+      setState("error");
+    }
+  };
+
   const mergeAgain = () => {
     if (timer.current) clearTimeout(timer.current);
     setTexts({ a: "", b: "" });
     setFileNames({});
+    setFileExts({});
     setResult(null);
     setUrls(null);
     setToolError(null);
     setState("idle");
+    parsedRef.current = null;
+  };
+
+  /** A tolerance change re-pairs the loaded tracks at once, so the result follows the setting. */
+  const changeTolerance = (value: "auto" | "strict") => {
+    setTolerance(value);
+    const saved = parsedRef.current;
+    if (!saved) return;
+    const snap = value === "auto" ? TOLERANCE_AUTO : TOLERANCE_STRICT;
+    const pairs = pairTracks(saved.a.cues, saved.b.cues, snap);
+    setResult({ pairs, stats: mergeStats(pairs), auto: value === "auto" });
   };
 
   const applyFix = (pairs: Pair[]) => {
@@ -149,12 +217,15 @@ export function MergeTool({ t }: { t: UiStrings }) {
       setUrls(null);
       return;
     }
-    const srt = URL.createObjectURL(new Blob([renderSrt(result.pairs)], { type: "text/plain;charset=utf-8" }));
-    const vtt = URL.createObjectURL(new Blob([renderVtt(result.pairs)], { type: "text/plain;charset=utf-8" }));
-    setUrls({ srt, vtt });
+    const made = (content: string) => URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+    const srt = made(renderSrt(result.pairs));
+    const vtt = made(renderVtt(result.pairs));
+    const ass = made(renderAss(result.pairs));
+    setUrls({ srt, vtt, ass });
     return () => {
       URL.revokeObjectURL(srt);
       URL.revokeObjectURL(vtt);
+      URL.revokeObjectURL(ass);
     };
   }, [result]);
 
@@ -163,21 +234,37 @@ export function MergeTool({ t }: { t: UiStrings }) {
     if (!file) return;
     const name = side === "a" ? t.trackAName : t.trackBName;
     if (file.size > FREE_LIMITS.maxFileBytes) {
-      setToolError({ code: "too_large", message: formatMessage(t.errTooLarge, { name, limit: "4 MB" }) });
+      setToolError({ code: "too_large", message: formatMessage(t.errTooLarge, { name, limit: FILE_LIMIT_LABEL }) });
       setState("error");
       return;
     }
+    const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
     const reader = new FileReader();
     reader.onload = () => {
-      const text = typeof reader.result === "string" ? reader.result : "";
+      const buffer = reader.result as ArrayBuffer | null;
+      if (!buffer) return;
+      let text: string;
+      let note = "";
+      if (looksLikeStl(new Uint8Array(buffer))) {
+        // EBU STL is binary: read its cues, then show them as an editable SRT
+        // transcript; the chip says what happened.
+        text = cuesToSrtText(parseStlBytes(new Uint8Array(buffer)));
+        note = ` · ${t.stlConverted}`;
+      } else {
+        text = new TextDecoder("utf-8").decode(buffer).replace(/^\uFEFF/, "");
+      }
       setTexts((current) => ({ ...current, [side]: text }));
-      setFileNames((current) => ({ ...current, [side]: `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB` }));
+      setFileExts((current) => ({ ...current, [side]: ext }));
+      setFileNames((current) => ({
+        ...current,
+        [side]: `${file.name} · ${Math.max(1, Math.round(file.size / 1024))} KB${note}`,
+      }));
     };
     reader.onerror = () => {
       setToolError({ code: "read_failed", message: formatMessage(t.errReadFailed, { name }) });
       setState("error");
     };
-    reader.readAsText(file);
+    reader.readAsArrayBuffer(file);
   };
 
   const frameState = state === "success" ? "success" : state;
@@ -191,7 +278,17 @@ export function MergeTool({ t }: { t: UiStrings }) {
           : "unsupported_format"
     : undefined;
 
+  // The tool's DOM-contract root: QA drives the tool through this
+  // data-capability + data-operation frame; the kit's ToolFrame inside
+  // carries the working state and mounts the site's event kit.
   return (
+    <section
+      className="ss-tool-scope"
+      data-capability="bilingual-merge-spec"
+      data-operation="tool-spec"
+      data-state={frameState}
+      data-error={state === "error" ? frameError : undefined}
+    >
     <ToolFrame
       id="merge"
       label={t.toolLabel}
@@ -205,10 +302,11 @@ export function MergeTool({ t }: { t: UiStrings }) {
               id="merge-format"
               className="ss-tool-select"
               value={format}
-              onChange={(event) => setFormat(event.target.value === "vtt" ? "vtt" : "srt")}
+              onChange={(event) => setFormat(event.target.value as SubKind)}
             >
               <option value="srt">{t.formatSrt}</option>
               <option value="vtt">{t.formatVtt}</option>
+              <option value="ass">{t.formatAss}</option>
             </select>
           </Field>
           <Field label={t.toleranceLabel} htmlFor="merge-tolerance">
@@ -216,7 +314,7 @@ export function MergeTool({ t }: { t: UiStrings }) {
               id="merge-tolerance"
               className="ss-tool-select"
               value={tolerance}
-              onChange={(event) => setTolerance(event.target.value === "strict" ? "strict" : "auto")}
+              onChange={(event) => changeTolerance(event.target.value === "strict" ? "strict" : "auto")}
             >
               <option value="auto">{t.toleranceAuto}</option>
               <option value="strict">{t.toleranceStrict}</option>
@@ -254,7 +352,16 @@ export function MergeTool({ t }: { t: UiStrings }) {
         />
       </div>
       <div className="ss-run">
+        <button
+          type="button"
+          className="ss-quiet ss-example"
+          data-shipsite-example="elephants-dream"
+          onClick={() => void loadExample()}
+        >
+          {t.exampleButton}
+        </button>
         <PrimaryAction
+          data-jtbd-action="merge"
           onClick={runMerge}
           aria-disabled={!ready || undefined}
           aria-busy={state === "working" || undefined}
@@ -278,10 +385,11 @@ export function MergeTool({ t }: { t: UiStrings }) {
           </div>
         ) : null}
         {toolError && state === "error" ? (
-          <p className="ss-tool-error" role="alert">
+          <p className="ss-tool-error" role="alert" data-tool-output="" data-state="error">
             {toolError.message}
           </p>
         ) : null}
+        <p className="ss-example-credit">{t.exampleCredit}</p>
       </div>
       {result ? (
         <ResultView
@@ -291,9 +399,11 @@ export function MergeTool({ t }: { t: UiStrings }) {
           urls={urls}
           onFix={applyFix}
           onDownloadAgain={mergeAgain}
+          payOffer={payReady && offer ? offer : null}
         />
       ) : null}
     </ToolFrame>
+    </section>
   );
 }
 
@@ -310,6 +420,18 @@ type TrackCardProps = {
   onText: (text: string) => void;
   onFile: (files: FileList | null) => void;
 };
+
+/** The chip under a loaded track: cue count, format and the timeline it covers. */
+function parsedChip(t: UiStrings, parsed: ParsedSub): string {
+  const span = timelineSpan(parsed.cues);
+  const spanText = span ? `${formatShortTime(span.first)}–${formatShortTime(span.last)}` : "";
+  const base = formatMessage(t.parsedLine, {
+    cues: parsed.cues.length,
+    kind: parsed.kind.toUpperCase(),
+    span: spanText,
+  });
+  return parsed.timingEstimated ? base + t.timingEstimated : base;
+}
 
 function TrackCard({ side, t, label, hint, pasteLabel, fileAria, text, fileName, parse, onText, onFile }: TrackCardProps) {
   const [over, setOver] = useState(false);
@@ -350,10 +472,7 @@ function TrackCard({ side, t, label, hint, pasteLabel, fileAria, text, fileName,
         </p>
       ) : (
         <p className="ss-drop-name" id={`track-${side}-name`}>
-          {fileName
-            ?? (parse?.ok
-              ? formatMessage(t.parsedLine, { cues: parse.parsed.cues.length, kind: parse.parsed.kind.toUpperCase() })
-              : hint)}
+          {fileName ?? (parse?.ok ? parsedChip(t, parse.parsed) : hint)}
         </p>
       )}
       <label className="ss-file ss-secondary">
@@ -361,7 +480,7 @@ function TrackCard({ side, t, label, hint, pasteLabel, fileAria, text, fileName,
         <input
           type="file"
           className="ss-file-input"
-          accept=".srt,.vtt,text/plain"
+          accept=".srt,.vtt,.ass,.ssa,.lrc,.sbv,.ttml,.dfxp,.xml,.scc,.stl,.smi,.sami,.txt,.json,text/plain"
           data-tool-input={`track-${side}`}
           aria-label={fileAria}
           onChange={(event) => {
@@ -378,14 +497,18 @@ type ResultViewProps = {
   t: UiStrings;
   result: { pairs: Pair[]; stats: MergeStats; auto: boolean };
   format: SubKind;
-  urls: { srt: string; vtt: string } | null;
+  urls: { srt: string; vtt: string; ass: string } | null;
   onFix: (pairs: Pair[]) => void;
   onDownloadAgain: () => void;
+  payOffer: PaywallOffer | null;
 };
 
-function ResultView({ t, result, format, urls, onFix, onDownloadAgain }: ResultViewProps) {
+function ResultView({ t, result, format, urls, onFix, onDownloadAgain, payOffer }: ResultViewProps) {
   const { pairs, stats } = result;
-  const alt: SubKind = format === "srt" ? "vtt" : "srt";
+  const others: SubKind[] = (["srt", "vtt", "ass"] as SubKind[]).filter((kind) => kind !== format);
+  const lowConfCount = pairs.filter(
+    (pair) => pair.main && pair.second && Math.abs(pair.driftMs ?? 0) > LOW_CONFIDENCE_MS,
+  ).length;
   const shown = pairs.slice(0, PREVIEW_ROWS);
   return (
     <div className="ss-result" data-tool-output="" data-state="result">
@@ -401,7 +524,16 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain }: ResultV
             );
           }
           return (
-            <div className="ss-cue" key={`${pair.start}-${index}`}>
+            <div
+              className={`ss-cue${merged && Math.abs(pair.driftMs ?? 0) > LOW_CONFIDENCE_MS ? " ss-cue-lowconf" : ""}`}
+              key={`${pair.start}-${index}`}
+              style={{ "--i": index } as CSSProperties}
+            >
+              {merged && Math.abs(pair.driftMs ?? 0) > LOW_CONFIDENCE_MS ? (
+                <span className="ss-cue-flag" title={formatMessage(t.lowconfMark, { ms: pair.driftMs ?? 0 })}>
+                  !
+                </span>
+              ) : null}
               <span className="ss-cue-time">
                 {formatSrtTime(pair.start)}
                 {"\n"}
@@ -450,6 +582,9 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain }: ResultV
       {stats.maxDriftMs > 0 && result.auto ? (
         <p className="ss-stats-note">{formatMessage(t.driftSnapped, { ms: stats.maxDriftMs })}</p>
       ) : null}
+      {lowConfCount > 0 ? (
+        <p className="ss-stats-note ss-lowconf-note">{formatMessage(t.lowconfNote, { count: lowConfCount })}</p>
+      ) : null}
       {stats.unpaired > 0 ? (
         <p className="ss-stats-note ss-fix-hint">
           {formatMessage(stats.unpaired === 1 ? t.unpairedNote : t.unpairedNotePlural, { count: stats.unpaired })}{" "}
@@ -461,10 +596,20 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain }: ResultV
           <a className="ss-down-chip" href={urls[format]} download={`bilingual.${format}`}>
             {formatMessage(t.download, { name: `bilingual.${format}` })}
           </a>
-          <a className="ss-down-chip ss-down-alt" href={urls[alt]} download={`bilingual.${alt}`}>
-            {formatMessage(t.downloadAlt, { name: `bilingual.${alt}` })}
-          </a>
+          {others.map((kind) => (
+            <a className="ss-down-chip ss-down-alt" key={kind} href={urls[kind]} download={`bilingual.${kind}`}>
+              {formatMessage(t.downloadAlt, { name: `bilingual.${kind}` })}
+            </a>
+          ))}
         </div>
+      ) : null}
+      {payOffer ? (
+        <OfferCard
+          moment="result"
+          offer={payOffer}
+          title={t.offerTitle}
+          bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
+        />
       ) : null}
       <button type="button" className="ss-quiet" onClick={onDownloadAgain}>
         {t.mergeAgain}

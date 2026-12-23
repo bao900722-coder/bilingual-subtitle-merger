@@ -6,13 +6,13 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "bilingual-merge",
-    "title": "Merge preview card",
-    "summary": "Decodes the two uploaded SRT/VTT text files, aligns their cues by timing overlap in the browser, and re-encodes the result as a downloadable PNG preview card of the stacked bilingual pairs alongside the line-by-line preview table.",
+    "title": "Bilingual subtitle merger",
+    "summary": "Decodes the two pasted or dropped subtitle files (SRT, VTT, ASS, SSA, LRC, SBV, TTML, SCC, STL, SMI, TXT, JSON), aligns their cues by timing overlap in the browser, and re-encodes the stacked bilingual result as SRT, VTT or ASS downloads beside the line-by-line pair preview.",
     "operation": "file-transform",
     "params": {
-      "targetMimeType": "image/png",
-      "targetExtension": "png",
-      "maxInputBytes": 2097152,
+      "targetMimeType": "text/plain",
+      "targetExtension": "srt",
+      "maxInputBytes": 52428800,
       "acceptMimeTypes": [
         "text/plain"
       ]
@@ -28,7 +28,19 @@ export const capabilityContracts: CapabilityContract[] = [
         "required": true,
         "accept": [
           ".srt",
-          ".vtt"
+          ".vtt",
+          ".ass",
+          ".ssa",
+          ".lrc",
+          ".sbv",
+          ".ttml",
+          ".dfxp",
+          ".scc",
+          ".stl",
+          ".smi",
+          ".txt",
+          ".json",
+          ".xml"
         ]
       },
       {
@@ -38,16 +50,28 @@ export const capabilityContracts: CapabilityContract[] = [
         "required": true,
         "accept": [
           ".srt",
-          ".vtt"
+          ".vtt",
+          ".ass",
+          ".ssa",
+          ".lrc",
+          ".sbv",
+          ".ttml",
+          ".dfxp",
+          ".scc",
+          ".stl",
+          ".smi",
+          ".txt",
+          ".json",
+          ".xml"
         ]
       }
     ],
     "outputs": [
       {
         "kind": "file",
-        "label": "Preview card of the merged pairs",
-        "downloadName": "{name}-preview.png",
-        "mimeType": "image/png"
+        "label": "Merged bilingual subtitle (SRT, VTT or ASS)",
+        "downloadName": "bilingual.srt",
+        "mimeType": "text/plain"
       },
       {
         "kind": "table",
@@ -70,11 +94,11 @@ export const capabilityContracts: CapabilityContract[] = [
       {
         "id": "subrip-parse",
         "rule": "each file must contain parseable cues",
-        "message": "Track A is not a valid SRT or VTT file"
+        "message": "Track A is not a subtitle file the merger can read"
       }
     ],
     "limits": {
-      "maxInputBytes": 2097152,
+      "maxInputBytes": 52428800,
       "notes": "Up to 12,000 cues per file; UTF-8 input keeps non-Latin scripts intact"
     },
     "telemetry": [

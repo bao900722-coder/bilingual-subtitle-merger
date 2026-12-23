@@ -302,7 +302,7 @@
   "firstScreenBrief": "",
   "brandVoice": {
     "headline": "Every line checked before you export.",
-    "lede": "Merge two subtitle files into one bilingual SRT or VTT and check every pair before you export — free, right in your browser."
+    "lede": "Merge two subtitle files into one bilingual SRT, VTT or ASS and check every pair before you export — free, right in your browser."
   },
   "signatureObject": "",
   "subjectInventory": []
@@ -647,12 +647,12 @@
   {
     "id": "bilingual-merge",
     "title": "Merge preview card",
-    "summary": "Decodes the two uploaded SRT/VTT text files, aligns their cues by timing overlap in the browser, and re-encodes the result as a downloadable PNG preview card of the stacked bilingual pairs alongside the line-by-line preview table.",
+    "summary": "Decodes the two pasted or dropped subtitle files (SRT, VTT, ASS, SSA, LRC, SBV, TTML, SCC, STL, SMI, TXT, JSON), aligns their cues by timing overlap in the browser, and re-encodes the stacked bilingual result as SRT, VTT or ASS downloads beside the line-by-line pair preview.",
     "operation": "file-transform",
     "params": {
-      "targetMimeType": "image/png",
-      "targetExtension": "png",
-      "maxInputBytes": 2097152,
+      "targetMimeType": "text/plain",
+      "targetExtension": "srt",
+      "maxInputBytes": 52428800,
       "acceptMimeTypes": [
         "text/plain"
       ]
@@ -668,7 +668,19 @@
         "required": true,
         "accept": [
           ".srt",
-          ".vtt"
+          ".vtt",
+          ".ass",
+          ".ssa",
+          ".lrc",
+          ".sbv",
+          ".ttml",
+          ".dfxp",
+          ".scc",
+          ".stl",
+          ".smi",
+          ".txt",
+          ".json",
+          ".xml"
         ]
       },
       {
@@ -678,16 +690,28 @@
         "required": true,
         "accept": [
           ".srt",
-          ".vtt"
+          ".vtt",
+          ".ass",
+          ".ssa",
+          ".lrc",
+          ".sbv",
+          ".ttml",
+          ".dfxp",
+          ".scc",
+          ".stl",
+          ".smi",
+          ".txt",
+          ".json",
+          ".xml"
         ]
       }
     ],
     "outputs": [
       {
         "kind": "file",
-        "label": "Preview card of the merged pairs",
-        "downloadName": "{name}-preview.png",
-        "mimeType": "image/png"
+        "label": "Merged bilingual subtitle (SRT, VTT or ASS)",
+        "downloadName": "bilingual.srt",
+        "mimeType": "text/plain"
       },
       {
         "kind": "table",
@@ -710,11 +734,11 @@
       {
         "id": "subrip-parse",
         "rule": "each file must contain parseable cues",
-        "message": "Track A is not a valid SRT or VTT file"
+        "message": "Track A is not a subtitle file the merger can read"
       }
     ],
     "limits": {
-      "maxInputBytes": 2097152,
+      "maxInputBytes": 52428800,
       "notes": "Up to 12,000 cues per file; UTF-8 input keeps non-Latin scripts intact"
     },
     "telemetry": [
@@ -794,17 +818,17 @@
   {
     "id": "bilingual-merge-spec",
     "title": "Bilingual subtitle merger",
-    "jtbd": "Parse two SRT or VTT subtitle files, align their cues by timing overlap, and produce one bilingual merged subtitle where each pair stacks the original line above its match inside a single cue, previewable line by line before export.",
+    "jtbd": "Parse two subtitle files in any supported format (SRT, VTT, ASS, SSA, LRC, SBV, TTML, SCC, STL, SMI, TXT, JSON), align their cues by timing overlap, and produce one bilingual merged subtitle where each pair stacks the original line above its match inside a single cue, previewable line by line before export.",
     "inputs": [
       {
         "id": "track-a-text",
         "kind": "text",
-        "label": "Track A subtitle (paste SRT/VTT)"
+        "label": "Track A subtitle (paste SRT, VTT, ASS or another supported format)"
       },
       {
         "id": "track-b-text",
         "kind": "text",
-        "label": "Track B subtitle (paste SRT/VTT)"
+        "label": "Track B subtitle (paste SRT, VTT, ASS or another supported format)"
       }
     ],
     "output": {

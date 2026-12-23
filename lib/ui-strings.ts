@@ -20,11 +20,14 @@ const primary = {
   trackBLabel: "Track B · second language",
   trackAName: "Track A",
   trackBName: "Track B",
-  trackAHint: "Paste or drop the first subtitle file — SRT or VTT",
-  trackBHint: "Paste or drop the second subtitle file — SRT or VTT",
-  trackAPaste: "Track A subtitle text — paste SRT or VTT content here",
-  trackBPaste: "Track B subtitle text — paste SRT or VTT content here",
-  parsedLine: "{cues} cues · {kind}",
+  trackAHint: "Paste or drop a subtitle file — SRT, VTT, ASS, LRC and more",
+  trackBHint: "Paste or drop a subtitle file — SRT, VTT, ASS, LRC and more",
+  trackAPaste: "Track A subtitle text — paste SRT, VTT, ASS or another supported format here",
+  trackBPaste: "Track B subtitle text — paste SRT, VTT, ASS or another supported format here",
+  parsedLine: "{cues} cues · {kind} · {span}",
+  timingEstimated: " · timing estimated",
+  stlConverted: "converted from EBU STL",
+  exampleSource: "from Wikimedia Commons",
   chooseFile: "Choose file",
   fileAriaA: "Choose the Track A subtitle file",
   fileAriaB: "Choose the Track B subtitle file",
@@ -33,6 +36,7 @@ const primary = {
   outputFormatLabel: "Output format",
   formatSrt: "SRT",
   formatVtt: "VTT",
+  formatAss: "ASS",
   toleranceLabel: "Pairing tolerance",
   toleranceAuto: "Auto (snap drift up to 500 ms)",
   toleranceStrict: "Strict",
@@ -59,12 +63,16 @@ const primary = {
   download: "Download {name}",
   downloadAlt: "Also download {name}",
   mergeAgain: "Clear and merge another pair",
+  exampleButton: "Try a real example pair",
+  exampleCredit:
+    "Example: “Elephants Dream” © Blender Foundation, subtitles from Wikimedia Commons TimedText (CC BY-SA).",
+  exampleFailed: "The example could not be loaded — check the connection and try again.",
+  lowconfMark: "These lines matched with {ms} ms of timing drift",
+  lowconfNote: "{count} pairs matched with more than 350 ms of timing drift — check them below.",
   errNotSubtitle:
-    "{name} is not an SRT or VTT subtitle file. Export the track as .srt or .vtt and try again.",
+    "{name} is not a subtitle file the merger can read. Supported: SRT, VTT, ASS/SSA, LRC, SBV, TTML, SCC, STL, SMI, TXT, JSON.",
   errTooLarge:
     "{name} is over the {limit} free limit. Trim the file or split it into parts.",
-  errTooManyCues:
-    "{name} has {count} cues — a free merge takes up to {limit} per track. Trim the file or split it into parts.",
   errReadFailed:
     "{name} could not be read. The file is kept — check the connection and try again.",
   errGeneric:
@@ -103,8 +111,22 @@ const primary = {
   pricePerMonth: "per month",
   pricePerMonthEquivalent: "per month equivalent",
   priceOnce: "once",
+  priceFirstMonth: "first month",
+  planFreeName: "Free",
+  planFreeBody: "Full merging with hand pairing and SRT, VTT and ASS downloads — no AI translations.",
   pricingFaqTitle: "Billing questions",
   lastChecked: "Checked {date}",
+  priceThen: "then {amount} a month",
+  packPerFileNote: "{price} per file",
+  buyTranslatorIntro: "Start Translator — $3.99 first month",
+  buyTranslatorYearly: "Translator yearly — $69",
+  buyStudioMonthly: "Start Studio — $14.99 a month",
+  buyStudioYearly: "Studio yearly — $149",
+  // Result-moment paywall card (the pricing contract's entry offer)
+  offerTitle: "Only have one language file?",
+  offerBullet1: "The Translator plan writes the second language from one subtitle file, then merges both",
+  offerBullet2: "30 AI translations a month, with line-by-line editing before the merge",
+  offerBullet3: "Watermark-free bilingual SRT, VTT and ASS export",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

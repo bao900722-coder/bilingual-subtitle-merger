@@ -8,7 +8,7 @@
     {
       "id": "service",
       "title": "The service",
-      "body": "The site merges two subtitle files into dual language subtitles, free, on your device. Paid plans add translations done on our server, sold as monthly or yearly subscriptions or as a one-time pack, as described on the [pricing page](/pricing/). Every plan returns a merged file ready for subtitle export in SRT and VTT."
+      "body": "The site merges two subtitle files into dual language subtitles, free, on your device. Paid plans add translations done on our server, sold as monthly or yearly subscriptions or as a one-time pack, as described on the [pricing page](/pricing/). Every plan returns a merged file ready for subtitle export in SRT, VTT or ASS."
     },
     {
       "id": "acceptable-use",

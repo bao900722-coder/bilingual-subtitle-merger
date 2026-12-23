@@ -2,7 +2,7 @@
   "title": "Pricing – Free Merger, Paid Translation Plans",
   "description": "Merging two subtitle files is free and runs on your device. Plans start at $6.99 a month for 30 translations, or a $7 pack of 10 that never expire.",
   "h1": "Simple pricing",
-  "heroText": "The merger is free: merge subtitles on your own device with no sign-in and no limit. The paid plans are for the second step — when you want each line translated for you instead of supplying the second language yourself.",
+  "heroText": "The merger is free: merge subtitles on your own device with no sign-in and nothing uploaded. The paid plans are for the second step — when you want each line translated for you instead of supplying the second language yourself.",
   "ctas": [
     {
       "label": "Start merging free",
@@ -64,7 +64,8 @@
               "Price",
               "$0",
               "$6.99/mo (first month $3.99)",
-              "$14.99/mo"
+              "$14.99/mo",
+              "$7 once"
             ],
             "status": "working",
             "recordKey": "cmp-price",
@@ -75,7 +76,8 @@
               "Translations",
               "none — you supply both languages",
               "30 / month",
-              "120 / month"
+              "120 / month",
+              "10, never expire"
             ],
             "status": "working",
             "recordKey": "cmp-quota",
@@ -86,7 +88,8 @@
               "When they run out",
               "n/a",
               "next month",
-              "next month"
+              "next month",
+              "never"
             ],
             "status": "working",
             "recordKey": "cmp-expiry",
@@ -95,6 +98,7 @@
           {
             "cells": [
               "Where merging runs",
+              "your device",
               "your device",
               "your device",
               "your device"
@@ -116,7 +120,7 @@
   "faq": [
     {
       "question": "Is the merger really free?",
-      "answer": "Yes. Merging two subtitle files into one side by side subtitles output, or a stacked one, runs entirely on your device. No account, no count and nothing uploaded. Only translations are paid."
+      "answer": "Yes. Merging two subtitle files into one stacked bilingual output — the original line on top, the translation beneath it — runs entirely on your device. No account, no count and nothing uploaded. Only translations are paid."
     },
     {
       "question": "What happens when my monthly translations are used up?",

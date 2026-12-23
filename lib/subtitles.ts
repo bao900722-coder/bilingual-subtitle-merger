@@ -1,15 +1,31 @@
-// The merge engine: parse SRT/VTT text, pair the two tracks by timing, render
-// the bilingual file. Free tool — everything here runs in the browser; nothing
-// uploads. The plan's supported-formats table lists SRT and VTT only: no ASS.
+// The merge engine: parse a subtitle file (the plan's F1 formats), pair the
+// two tracks by timing, render the bilingual file in SRT, VTT or ASS. Free
+// tool — everything here runs in the browser; nothing uploads. The format
+// parsers that F1 adds beyond SRT/VTT live in lib/subtitle-formats.ts.
+
+import {
+  parseAss,
+  parseJson,
+  parseLrc,
+  parseSbv,
+  parseScc,
+  parseSmi,
+  parseStlBytes,
+  parseTxt,
+  parseTtml,
+  txtStamps,
+} from "./subtitle-formats";
 
 export const TOLERANCE_AUTO = 500; // ms of drift the auto pairing still snaps
 export const TOLERANCE_STRICT = 0; // exact starts only
 
 export const FREE_LIMITS = {
-  maxFileBytes: 4 * 1024 * 1024, // per track, the free tier's file limit
-  maxCues: 12000, // per track
+  maxFileBytes: 50 * 1024 * 1024, // per track — the pricing contract's free-tier file limit
   maxFiles: 2,
 } as const;
+
+/** The file limit as visitors read it in the limit messages. */
+export const FILE_LIMIT_LABEL = "50 MB";
 
 export type SubtitleErrorCode = "not_subtitle" | "too_large" | "too_many_cues";
 
@@ -28,11 +44,26 @@ export type SubCue = {
   lines: string[];
 };
 
-export type SubKind = "srt" | "vtt";
+/** The plan's F1 input formats (eleven), plus the exports of F4. */
+export type SubKind =
+  | "srt"
+  | "vtt"
+  | "ass"
+  | "ssa"
+  | "lrc"
+  | "sbv"
+  | "ttml"
+  | "scc"
+  | "stl"
+  | "smi"
+  | "txt"
+  | "json";
 
 export type ParsedSub = {
   kind: SubKind;
   cues: SubCue[];
+  /** TXT without stamps: the tool says so on the track chip. */
+  timingEstimated?: boolean;
 };
 
 /**
@@ -55,9 +86,26 @@ export type Pair = {
 const CUE_TIME =
   /(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/;
 
-/** SRT and VTT are told apart by the WEBVTT header; anything else is SRT. */
-export function detectKind(text: string): SubKind {
-  return /^\uFEFF?\s*WEBVTT\b/m.test(text) ? "vtt" : "srt";
+/**
+ * Which of the F1 formats the text is. Content wins; a real .txt file (its
+ * extension is known) falls to the TXT parser, and pasted prose with no
+ * stamps at all is refused — the tool's error names the track.
+ */
+export function detectKind(text: string, extHint?: string): SubKind {
+  if (/^\s*WEBVTT\b/m.test(text)) return "vtt";
+  if (/\[\s*Script\s+Info\s*\]/i.test(text) || /\[\s*Events\s*\]/i.test(text)) {
+    return /\[\s*V4\s+Styles\s*\]/i.test(text) && !/\[\s*V4\+\s*Styles\s*\]/i.test(text) ? "ssa" : "ass";
+  }
+  if (/<\s*tt[\s>:]|<tt:p\b/i.test(text) || /<p\b[^>]*\bbegin\s*=/i.test(text)) return "ttml";
+  if (/<\s*sync\s+start\s*=/i.test(text)) return "smi";
+  if (/^\s*[[{]/.test(text) && parseJson(text).length) return "json";
+  if (/^\d{1,2}:\d{2}:\d{2}\.\d{3}\s*,\s*\d{1,2}:\d{2}:\d{2}\.\d{3}\s*$/m.test(text)) return "sbv";
+  if (/\d{1,2}:\d{2}:\d{2}:\d{2}\s+[0-9a-f]{4}/i.test(text)) return "scc";
+  if ((text.match(/^\s*\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]/gm)?.length ?? 0) >= 2) return "lrc";
+  if (CUE_TIME.test(text)) return "srt";
+  if (extHint === "txt" || extHint === "text") return "txt";
+  if (txtStamps(text) >= 2) return "txt";
+  throw new SubtitleError("not_subtitle");
 }
 
 const toMs = (h: string, m: string, s: string, frac: string) => {
@@ -65,12 +113,9 @@ const toMs = (h: string, m: string, s: string, frac: string) => {
   return (Number(h) * 3600 + Number(m) * 60 + Number(s)) * 1000 + ms;
 };
 
-/** Parse pasted SRT/VTT text. Throws SubtitleError("not_subtitle") when no cue survives. */
-export function parseSubtitle(raw: string): ParsedSub {
-  const text = raw.replace(/^\uFEFF/, "");
-  if (!text.trim()) throw new SubtitleError("not_subtitle");
-  const kind = detectKind(text);
-  const blocks = text.replace(/\r\n?/g, "\n").split(/\n{2,}/);
+/** SRT/VTT blocks: an optional index line, the arrow line, then the text. */
+function parseBlockCues(text: string): SubCue[] {
+  const blocks = text.split(/\n{2,}/);
   const cues: SubCue[] = [];
   for (const block of blocks) {
     const lines = block.split("\n").filter((line) => line.trim().length > 0);
@@ -89,8 +134,47 @@ export function parseSubtitle(raw: string): ParsedSub {
     if (!body.length) continue;
     cues.push({ start, end, lines: body });
   }
-  if (!cues.length) throw new SubtitleError("not_subtitle");
-  return { kind, cues };
+  return cues;
+}
+
+/** Parse pasted or loaded subtitle text. Throws SubtitleError("not_subtitle")
+ * when nothing readable survives. */
+export function parseSubtitle(raw: string, extHint?: string): ParsedSub {
+  const text = raw.replace(/^\uFEFF/, "");
+  if (!text.trim()) throw new SubtitleError("not_subtitle");
+  const kind = detectKind(text, extHint);
+  const normalized = text.replace(/\r\n?/g, "\n");
+  const withCues = (cues: SubCue[]): ParsedSub => {
+    if (!cues.length) throw new SubtitleError("not_subtitle");
+    return { kind, cues };
+  };
+  switch (kind) {
+    case "srt":
+    case "vtt":
+      return withCues(parseBlockCues(normalized));
+    case "ass":
+    case "ssa":
+      return withCues(parseAss(normalized));
+    case "lrc":
+      return withCues(parseLrc(normalized));
+    case "sbv":
+      return withCues(parseSbv(normalized));
+    case "ttml":
+      return withCues(parseTtml(normalized));
+    case "smi":
+      return withCues(parseSmi(normalized));
+    case "scc":
+      return withCues(parseScc(normalized));
+    case "json":
+      return withCues(parseJson(normalized));
+    case "txt": {
+      const parsed = parseTxt(normalized, true);
+      if (!parsed) throw new SubtitleError("not_subtitle");
+      return { kind, cues: parsed.cues, timingEstimated: parsed.estimated };
+    }
+    case "stl":
+      return withCues(parseStlBytes(new TextEncoder().encode(raw)));
+  }
 }
 
 /**
@@ -246,6 +330,15 @@ export function formatVttTime(ms: number): string {
   return formatSrtTime(ms).replace(",", ".");
 }
 
+/** A compact clock for the track chip's timeline (0:01, 1:02, 1:02:03). */
+export function formatShortTime(ms: number): string {
+  const total = Math.max(0, Math.round(ms / 1000));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  return hours ? `${hours}:${pad(minutes, 2)}:${pad(seconds, 2)}` : `${minutes}:${pad(seconds, 2)}`;
+}
+
 function renderCues(pairs: Pair[], time: (ms: number) => string): string {
   const blocks: string[] = [];
   let index = 0;
@@ -268,7 +361,45 @@ export function renderVtt(pairs: Pair[]): string {
   return "WEBVTT\n\n" + renderCues(pairs, formatVttTime);
 }
 
-/** A pasted track's size, for the free-limit check (4 MiB per track). */
+/** ASS times are h:mm:ss.cc — centiseconds, hours unpadded, as players write them. */
+export function formatAssTime(ms: number): string {
+  const clamped = Math.max(0, Math.round(ms / 10)) * 10;
+  const hours = Math.floor(clamped / 3600000);
+  const minutes = Math.floor(clamped / 60000) % 60;
+  const seconds = Math.floor(clamped / 1000) % 60;
+  const centis = Math.floor((clamped % 1000) / 10);
+  return `${hours}:${pad(minutes, 2)}:${pad(seconds, 2)}.${pad(centis, 2)}`;
+}
+
+const ASS_HEADER = `[Script Info]
+; Bilingual merge made with Bilingual Subtitle Merger
+Title: Bilingual merge
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: None
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,20,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,2,2,2,60,60,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text`;
+
+/** The bilingual ASS: each pair is one Dialogue line, original on top, then \N and the translation. */
+export function renderAss(pairs: Pair[]): string {
+  const lines: string[] = [];
+  for (const pair of pairs) {
+    const merged = [...(pair.main ?? []), ...(pair.second ?? [])];
+    if (!merged.length) continue;
+    lines.push(
+      `Dialogue: 0,${formatAssTime(pair.start)},${formatAssTime(pair.end)},Default,,0,0,0,,${merged.join("\\N")}`,
+    );
+  }
+  return ASS_HEADER + "\n" + lines.join("\n") + (lines.length ? "\n" : "");
+}
+
+/** A pasted track's size, for the free-limit check (50 MiB per track). */
 export function textBytes(text: string): number {
   return new TextEncoder().encode(text).length;
 }

@@ -10,7 +10,7 @@ import type { NativeRouteProps } from "./registry";
 export function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const whatToWrite = content.sections.find((section) => section.id === "what-to-write");
-  const cannotHelp = content.sections.find((section) => section.id === "what-the-site-cannot-help-with");
+  const cannotHelp = content.sections.find((section) => section.id === "limits");
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
