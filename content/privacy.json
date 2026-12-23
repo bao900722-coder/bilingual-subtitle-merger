@@ -1,0 +1,57 @@
+{
+  "title": "Privacy Policy — Bilingual Subtitle Merger",
+  "description": "What Bilingual Subtitle Merger collects, what stays in your browser, who data may be shared with, and how to request deletion.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what Bilingual Subtitle Merger collects, where your subtitle files go, and how to have data deleted. It was last updated 2026-12-23.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "files-stay-local",
+      "title": "Your subtitle files",
+      "body": "The merging tool runs in your browser. The subtitle files you pick are read and merged on your own device and are not uploaded to this site's servers."
+    },
+    {
+      "id": "what-is-collected",
+      "title": "What the site collects",
+      "body": "Only what the features need: nothing is collected from a visitor who only uses the tool.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "The message form sends your message and email address so a reply is possible. Messages are kept only as long as needed to handle them."
+        },
+        {
+          "title": "Account email",
+          "body": "If you create an account or buy a plan, your email address identifies the account and the plan."
+        },
+        {
+          "title": "Payment data",
+          "body": "Card details never reach this site. They go to Stripe, the payment processor, which handles the charge under its own privacy policy."
+        }
+      ]
+    },
+    {
+      "id": "sharing-and-disclosure",
+      "title": "Sharing and disclosure",
+      "body": "Data may be shared with service providers that run parts of the site, such as the payment processor and hosting and email providers, only as far as their work requires. It may also be disclosed when the law requires it, for example to answer a valid legal request, and in a business transfer, if the site is ever sold or merged, so the service can continue."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask for stored data tied to your email address to be deleted at any time through the [contact form](/contact/). Requests are answered by email."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy — Bilingual Subtitle Merger",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}

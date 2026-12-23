@@ -1,0 +1,948 @@
+{
+  "title": "Bilingual Subtitle Merger — Merge Two Subtitle Files Online",
+  "description": "Merge two single-language subtitle files into one bilingual SRT or ASS file. Free, runs in your browser, no sign-up, and your files never leave your device.",
+  "brandName": "Bilingual Subtitle Merger",
+  "domain": "bilingual-subtitle-merger.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Bilingual Subtitle Merger — Merge Two Subtitle Files Online",
+    "description": "Use this free bilingual subtitle merger to combine two subtitle files into one timeline-aligned SRT or ASS file. Runs in your browser; files never leave your device.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Bilingual Merger",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "492e3e951dccfcaca8b32452934b687b952b0c816bf273708c248edc8ee02255",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:dc08bfd2b19c49265dd49c3376fea46af7db26eeb298551d2b98b3f343780cbf",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Bilingual Subtitle Merger",
+    "description": "Write to Bilingual Subtitle Merger about a merge result, a missing format, a billing question or a privacy request. The form on this page reaches the site's owner.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e214ab148fbaf8aab5538c5746ad34cebce47227f0446a310b1ce3329b6f8cbf",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:31a890a9cdd38257ba3ded665605929d21c7d6118b57a022e3425c8e36b21c74",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Bilingual Subtitle Merger",
+    "description": "What Bilingual Subtitle Merger collects, what stays in your browser, who data may be shared with, and how to request deletion.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0c823213384eed878cef743b568017a250fc3fd05eaa9b18b65576cd61b7f4b8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — Bilingual Subtitle Merger",
+    "description": "The terms for using Bilingual Subtitle Merger: your rights to the files you merge, subscription terms, and what happens on a breach.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:82108f6c000c0c3331f8264b702825b4b7b3ea913d5c599f0670a583e77893a3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Bilingual Subtitle Merger Pricing — Pro and Lifetime",
+    "description": "Pro from $1 for your first month, a yearly plan at $59, or Lifetime for $99 once. Compare batch sizes, file limits and billing on one page.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Bilingual Subtitle Merger Pricing — Pro and Lifetime",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b535a1500ca7b949a57ae92075c714aa79518829b64a6b111ef9a4a43c455037",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:76923c6e394e5cad6da94db355ef440303c01d8bd889db9615d918f1d7de0096",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Bilingual Subtitle Merger",
+    "description": "Which cookies Bilingual Subtitle Merger sets: your sign-in session and checkout security. No advertising cookies.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy — Bilingual Subtitle Merger",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b94ee679033866c4077c3ef3770fa1da0e76288bd8349a9a9eb7db745d9e413a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy — Bilingual Subtitle Merger",
+    "description": "How to request a refund from Bilingual Subtitle Merger, what to include, and how cancelling a subscription works.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy — Bilingual Subtitle Merger",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c8fd4a22555d1ca42a3219002d6eaef23cc21f9d3dc20eb3a8a10f8e1dc3a1cc",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  }
+],
+  "nav": [
+  {
+    "label": "Bilingual Merger",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#0f1a22",
+  "surface": "#1a2833",
+  "text": "#eef3f6",
+  "accent": "#ffc94d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "One slate stage: every page is the tool's bench or a single",
+  "navigationModel": "Header with the brand mark and name left, three links groupe",
+  "heroComposition": "One compact h1 line that reads as the tool's title, then the",
+  "radiusFamily": "One soft family: 14px panels and the tool frame, 9px control",
+  "buttonGeometry": "Flat fills only, no gradients or shadows; solid subtitle yel",
+  "surfaceTreatment": "Panels are fills one tone step from the slate ground; border",
+  "backgroundTexture": "None drawn: flat deep slate; the only living elements are th",
+  "dataDisplay": "Bilingual cues render as stacked pairs — yellow main line ab",
+  "iconLanguage": "Simple 2px stroked marks in one line weight: upload arrow, f",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "uses",
+    "formats",
+    "limits",
+    "pro",
+    "privacy",
+    "start",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "cue arrival: each preview pair slides in 200ms from 8px belo",
+    "stage progress: the primary button carries a thin progress b",
+    "press answer: the primary fill deepens, never lifts"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#0f1a22",
+    "surface": "#1a2833",
+    "text": "#eef3f6",
+    "accent": "#ffc94d",
+    "secondary": "#57c2b2",
+    "gradient": {
+      "angle": 180,
+      "from": "#2c2f27",
+      "to": "#574f2f"
+    },
+    "font": "'Public Sans',sans-serif",
+    "headingFont": "'Anek Latin',sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact title line only; nothing sits between it and the",
+    "tool": "One bounded bench panel: the two drop cards are its first ro"
+  },
+  "aestheticDirection": "subtitle-yellow on slate",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Two tracks, one timeline.",
+    "lede": "Drop in two subtitle files and download one bilingual SRT or ASS with both languages aligned — free, right in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "bilingual-merge"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "stack",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "tool-title"
+        },
+        {
+          "type": "tool",
+          "variant": "bilingual-pair bench: one bounded panel holding the two colo",
+          "source": "tool",
+          "capability": "bilingual-merge"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain numbered flow, no card boxes",
+                  "source": "how-it-works"
+                },
+                {
+                  "type": "media",
+                  "variant": "one column-width figure with a small credit line",
+                  "source": "uses"
+                },
+                {
+                  "type": "cards",
+                  "variant": "quiet tone-step panels, one per format",
+                  "source": "formats"
+                },
+                {
+                  "type": "table",
+                  "source": "limits",
+                  "mobilePresentation": "cards"
+                },
+                {
+                  "type": "prose",
+                  "source": "pro"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "privacy",
+                  "emphasis": "quiet"
+                },
+                {
+                  "type": "faq",
+                  "source": "faq"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line whose single button reads the tool's own ve",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "page-title"
+        },
+        {
+          "type": "cards",
+          "variant": "three tier cards side by side, Pro featured with the billing",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "compare",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "checkout"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "page-title"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "form",
+              "span": 7,
+              "capability": "contact-message",
+              "children": [
+                {
+                  "type": "input",
+                  "label": "Your name",
+                  "name": "name",
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "label": "Your email",
+                  "name": "email",
+                  "required": true,
+                  "inputType": "email"
+                },
+                {
+                  "type": "textarea",
+                  "label": "Your message",
+                  "name": "message",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-the-site-cannot-help-with",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Contact form",
+    "summary": "Sends the visitor's message to the site owner through the platform contact form",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The message travels through the site's contact handler to the owner's mailbox; nothing else is collected.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Confirmation"
+      }
+    ],
+    "states": {
+      "idle": "The form waits, empty",
+      "working": "Sending shows in the status line",
+      "success": "The status line confirms the message was sent",
+      "error": "The status line says sending failed and to try again",
+      "empty": "The form waits, empty"
+    },
+    "validation": [
+      {
+        "id": "message-length",
+        "rule": "message at least 10 characters",
+        "message": "Please write a little more so we can help."
+      }
+    ],
+    "limits": {
+      "notes": "No file attachments"
+    },
+    "telemetry": [
+      "contact-message-run"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "bilingual-merge",
+    "title": "Bilingual Subtitle Merger",
+    "jtbd": "Parse two single-language subtitle files (SRT or ASS, fault-tolerant encoding), pair their cues by timestamp with a tolerance snap for small drift, and produce one merged bilingual subtitle file in SRT or ASS in which each cue shows the mai",
+    "inputs": [
+      {
+        "id": "track-a",
+        "kind": "file",
+        "label": "Track A — main language",
+        "required": true
+      },
+      {
+        "id": "track-b",
+        "kind": "file",
+        "label": "Track B — second language",
+        "required": true
+      },
+      {
+        "id": "format",
+        "kind": "select",
+        "label": "Output format",
+        "options": [
+          {
+            "value": "srt",
+            "label": "SRT"
+          },
+          {
+            "value": "ass",
+            "label": "ASS"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Bilingual subtitle preview and download",
+      "description": "A stacked two-line cue preview (main line over second line with timestamps) plus cue-count and pairing stats, and a downloadable merged SRT or ASS file"
+    },
+    "acceptance": [
+      {
+        "id": "aligned-pair",
+        "given": {
+          "format": "srt"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-cue-preview]",
+            "contains": "Hello world"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-cue-preview]",
+            "contains": "Hola mundo"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "2 cues"
+          }
+        ],
+        "files": {
+          "track-a": {
+            "name": "en.srt",
+            "mimeType": "text/plain",
+            "base64": "MQowMDowMDowMSwwMDAgLS0+IDAwOjAwOjAzLDAwMApIZWxsbyB3b3JzZAo="
+          },
+          "track-b": {
+            "name": "es.srt",
+            "mimeType": "text/plain",
+            "base64": "MQowMDowMDowMSwwMDAgLS0+IDAwOjAwOjAzLDAwMApIb2xhIG11bmRvCg=="
+          }
+        }
+      },
+      {
+        "id": "drift-pair",
+        "given": {
+          "format": "srt"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-cue-preview]",
+            "contains": "Hello world"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-cue-preview]",
+            "contains": "Hola mundo"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "2 cues"
+          }
+        ],
+        "files": {
+          "track-a": {
+            "name": "en.srt",
+            "mimeType": "text/plain",
+            "base64": "MQowMDowMDowMSwwMDAgLS0+IDAwOjAwOjAzLDAwMApIZWxsbyB3b3JzZAo="
+          },
+          "track-b": {
+            "name": "es-drift.srt",
+            "mimeType": "text/plain",
+            "base64": "MQowMDowMDowMSwyMDAgLS0+IDAwOjAwOjAzLDMwMApIb2xhIG11bmRvCg=="
+          }
+        }
+      },
+      {
+        "id": "not-a-subtitle",
+        "given": {
+          "format": "srt"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "not an SRT or ASS subtitle file"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          }
+        ],
+        "files": {
+          "track-a": {
+            "name": "notes.txt",
+            "mimeType": "text/plain",
+            "base64": "SGVsbG8gd29ybGQK"
+          },
+          "track-b": {
+            "name": "es.srt",
+            "mimeType": "text/plain",
+            "base64": "MQowMDowMDowMSwwMDAgLS0+IDAwOjAwOjAzLDAwMApIb2xhIG11bmRvCg=="
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Both files are parsed, paired and written entirely in the visitor's browser with FileReader and Blob; no network request is made with subtitle content."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "b6fb9664f86b4b6745530c1ea67b760cef9131e3eed560565f6433b6d08563ee",
+  "assetPlan": [
+  {
+    "path": "/images/entities/limits-files.svg",
+    "subject": "Files per job",
+    "purpose": "",
+    "alt": "Files per job",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "limits-files",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/limits-size.svg",
+    "subject": "Max file size",
+    "purpose": "",
+    "alt": "Max file size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "limits-size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/limits-cues.svg",
+    "subject": "Cues per track",
+    "purpose": "",
+    "alt": "Cues per track",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "limits-cues",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-batch.svg",
+    "subject": "Batch size",
+    "purpose": "",
+    "alt": "Batch size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-filesize.svg",
+    "subject": "Max file size",
+    "purpose": "",
+    "alt": "Max file size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-filesize",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-cues.svg",
+    "subject": "Max cues per track",
+    "purpose": "",
+    "alt": "Max cues per track",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-cues",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-renewal.svg",
+    "subject": "Renews",
+    "purpose": "",
+    "alt": "Renews",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-renewal",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{\n  --background:#0f1a22;\n  --surface:#1a2833;\n  --surface-alt:#233342;\n  --line:#3a4d5e;\n  --text:#eef3f6;\n  --text-quiet:#aebfcc;\n  --accent:#ffc94d;\n  --on-accent:#1a1206;\n  --track-b:#57c2b2;\n  --on-track-b:#0d1f1c;\n  --radius:14px;\n  --radius-control:9px;\n}\nhtml{font-family:'Public Sans',sans-serif;background:var(--background);color:var(--text);}\nh1,h2,h3{font-family:'Anek Latin',sans-serif;font-weight:700;letter-spacing:-0.01em;}\n \n.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);font-weight:700;}\n.ss-primary:not([aria-disabled='true']):hover{background:#ffd46e;}\n.ss-primary:not([aria-disabled='true']):active{background:#e9b63a;}\n.ss-primary[aria-disabled='true']{background:#5d5231;color:#b9ad88;cursor:not-allowed;}\n.ss-secondary{border:2px solid var(--line);color:var(--text);background:transparent;border-radius:var(--radius-control);}\n.ss-secondary:hover{border-color:var(--accent);color:var(--accent);}\n.ss-secondary:active{background:var(--surface-alt);}\n.ss-choose{background:transparent;border:1px solid var(--text-quiet);color:var(--text);border-radius:var(--radius-control);}\n.ss-choose:hover{border-color:var(--track-b);color:var(--track-b);}\n.ss-choose:active{background:var(--surface-alt);}\n.ss-drop{border:2px dashed var(--line);border-radius:var(--radius);background:var(--surface);}\n.ss-drop[data-track='a']{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));}\n.ss-drop[data-track='b']{border-color:color-mix(in srgb,var(--track-b) 55%,var(--line));}\n.ss-drop:hover,.ss-drop.is-over{border-style:solid;border-color:var(--accent);background:var(--surface-alt);}\n \nselect{appearance:none;-webkit-appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:var(--radius-control);background-image:linear-gradient(45deg,transparent 50%,var(--text-quiet) 50%),linear-gradient(135deg,var(--text-quiet) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;}\nselect:hover{background-color:var(--surface-alt);border-color:var(--track-b);}\nselect:active{background-color:#1f2e3b;}\ninput,textarea{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:var(--radius-control);}\ninput:hover,select:hover,textarea:hover{border-color:var(--track-b);}\ninput:focus-visible,select:focus-visible,textarea:focus-visible,.ss-primary:focus-visible,.ss-secondary:focus-visible,.ss-choose:focus-visible,.ss-drop:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n \nhtml[data-state='idle'] .ss-result,html[data-state='ready'] .ss-result,html[data-state='working'] .ss-result,html[data-state='error'] .ss-progress{display:none;}\nhtml[data-state='done'] .ss-result{display:block;animation:cue-arrival 240ms cubic-bezier(0.3,0,0.2,1) both;}\nhtml[data-state='done'] .ss-result>*{animation:cue-arrival 240ms cubic-bezier(0.3,0,0.2,1) both;}\nhtml[data-state='done'] .ss-result>*:nth-child(2){animation-delay:40ms;}\nhtml[data-state='done'] .ss-result>*:nth-child(3){animation-delay:80ms;}\n@keyframes cue-arrival{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}\n \n.ss-alert-error{background:var(--surface-alt);border-left:3px solid var(--accent);border-radius:var(--radius-control);color:var(--text);}\n.cue-line-main{color:var(--accent);}\n.cue-line-second{color:var(--track-b);}\n.cue-preview{font-variant-numeric:tabular-nums;background:var(--surface);border-radius:var(--radius);}\nbutton,a,.ss-drop,summary,select{transition:background-color .15s ease,border-color .15s ease,color .15s ease;}\n@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "bilingual-merge"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Bilingual Merger",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Bilingual Subtitle Merger is an independent site run by its owner. Merges run entirely in your browser; your subtitle files are never uploaded."
+}

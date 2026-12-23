@@ -1,0 +1,60 @@
+{
+  "title": "Contact Bilingual Subtitle Merger",
+  "description": "Write to Bilingual Subtitle Merger about a merge result, a missing format, a billing question or a privacy request. The form on this page reaches the site's owner.",
+  "h1": "Contact Bilingual Subtitle Merger",
+  "heroText": "The message form on this page reaches the person who runs Bilingual Subtitle Merger. Write in English or Chinese; replies go to the email address you enter in the form.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of four kinds. Whichever yours is, include the details listed with it so the answer does not start with more questions.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If a merged file's subtitle sync or subtitle timeline alignment is off, say which two SRT files you used (formats and rough size), what the result showed, and what you expected to see. A short excerpt of a few cues helps more than a full file."
+        },
+        {
+          "title": "A missing feature or format",
+          "body": "Ask for a format, layout option such as top bottom subtitles, or any other capability the tool lacks. Say what you were trying to produce so the request can be judged against a real job."
+        },
+        {
+          "title": "Billing and plans",
+          "body": "For a charge, a cancelled plan or a question about Pro, include the email address on the payment receipt. Refund requests are handled as described on the [refund policy page](/refund/)."
+        },
+        {
+          "title": "Privacy requests",
+          "body": "To have stored data such as contact messages or an account deleted, say so plainly and include the email address the data is tied to."
+        }
+      ]
+    },
+    {
+      "id": "what-the-site-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "The tool merges subtitle files; it does not edit video, and the owner cannot take on work outside that job.",
+      "items": [
+        {
+          "title": "Video editing or playback",
+          "body": "The site works on subtitle files only. It does not burn subtitles into video, fix playback in a specific player, or repair a video file."
+        },
+        {
+          "title": "Files you lack rights to",
+          "body": "Merging subtitle files for a film or show you have no rights to distribute is on you, not the site. Requests to produce files for piracy are declined."
+        },
+        {
+          "title": "Rewriting dialogue",
+          "body": "The tool places two tracks side by side; it does not rewrite dialogue in another language, and the owner does not provide that service."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Bilingual Subtitle Merger",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}

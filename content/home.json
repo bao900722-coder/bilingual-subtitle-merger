@@ -1,0 +1,229 @@
+{
+  "title": "Bilingual Subtitle Merger — Merge Two Subtitle Files Online",
+  "description": "Use this free bilingual subtitle merger to combine two subtitle files into one timeline-aligned SRT or ASS file. Runs in your browser; files never leave your device.",
+  "h1": "Bilingual Subtitle Merger",
+  "heroText": "Drop in the two single-language subtitle files that belong to the same video and download one bilingual SRT or ASS file with both languages on aligned cues. The merger runs entirely in your browser: no sign-up, and your files never leave your device. A free merge takes 2 files at a time, up to 4 MiB per file and 12000 cues per track. [See how dual subtitles work](/dual-subtitles/) for the background.",
+  "ctas": [
+    {
+      "label": "Merge two subtitle files now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Pro for whole-season batches",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Merge your subtitles",
+      "body": "The tool is the first thing on this page. Add one subtitle file per language, check the preview, download the combined file. To [combine two subtitle files](/merge-two-srt-files/) step by step, the guide walks through a plain SRT pair in detail."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, all on this page. Nothing to install, no account to create.",
+      "steps": [
+        {
+          "title": "Add your two files",
+          "body": "Pick the two single-language subtitle files for the same video, for example an English SRT and a Chinese SRT. SRT and ASS subtitles are both parsed, up to 4 MiB per file, right in your browser. New to the format? The guide on [how to merge two SRT files](/merge-two-srt-files/) covers the details."
+        },
+        {
+          "title": "Check the alignment preview",
+          "body": "The tool pairs cues by timestamp and falls back to text matching when the timings drift, so each line of your main language sits above the right second subtitle line. Scroll the preview before downloading; a mismatch you catch here is one you never see on screen."
+        },
+        {
+          "title": "Download the bilingual file",
+          "body": "Save the merged file as SRT, or as ASS subtitles when you want both languages styled differently. The timeline is aligned across the whole track, so the pair plays as one file in VLC, mpv, Emby or Jellyfin."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "What bilingual subtitles are for",
+      "body": "One merged file answers three different jobs.",
+      "items": [
+        {
+          "title": "Language learning subtitles",
+          "body": "Watch the original audio with the foreign line and your own language directly under it. You stop pausing to look up words because both versions of every line are on screen at the same moment."
+        },
+        {
+          "title": "Sharing a video across languages",
+          "body": "Family and friends who need the translation get it on the same file you watch with. One subtitle track to load instead of two, and no risk of the player picking the wrong one."
+        },
+        {
+          "title": "Home media servers",
+          "body": "Emby, Jellyfin and Plex render a merged SRT or ASS track fine. Merge once per episode, drop the file next to the video, and the whole library shows both languages."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "SRT and ASS output",
+      "body": "Both output formats keep the original timing of your main track.",
+      "items": [
+        {
+          "title": "SRT",
+          "body": "The universal choice. Every player and most editors read it, and the second language is written on the line under the main one."
+        },
+        {
+          "title": "ASS subtitles",
+          "body": "Use ASS when you want the two languages to look different: a separate style per line, its own position on screen and its own font. Anime and fan subtitle releases are usually ASS for exactly this reason."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Free merge limits",
+      "body": "The free tool is the full single-pair merger. The table shows where a paid batch changes the numbers; [pricing](/pricing/) carries the prices.",
+      "table": {
+        "caption": "What a free merge handles, and what Pro adds",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files per job",
+              "2"
+            ],
+            "status": "working",
+            "recordKey": "limits-files",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Max file size",
+              "4 MiB"
+            ],
+            "status": "working",
+            "recordKey": "limits-size",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://site.example/pricing/"
+          },
+          {
+            "cells": [
+              "Cues per track",
+              "12000"
+            ],
+            "status": "working",
+            "recordKey": "limits-cues",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://site.example/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "pro",
+      "title": "When Pro is worth it",
+      "body": "Pro exists for volume, not for the merge itself. Single-pair merges stay free forever on this page, the way [Subtitle Edit Online](https://nikse.dk/subtitleedit/online) keeps its editor free. Pro adds whole-season batches of up to 100 file pairs, 25 MiB files, 80000 cues per track, remembered settings and ASS styling presets, from $5 a month or $59 a year. That shape matches the market: the Premium tier at [Subtitle Tools](https://subtitletools.com/premium) charges for batch size and file limits too, not for merging (both pages read 2026-12-23). [See the plans](/pricing/)."
+    },
+    {
+      "id": "privacy",
+      "title": "Your files stay on your device",
+      "body": "The merge runs in your browser. Nothing is uploaded, so there is no server copy of your subtitles, no processing queue and nothing to delete afterwards. [How the site is run](/about/) explains more."
+    },
+    {
+      "id": "start",
+      "title": "Merge a pair now",
+      "body": "The tool is at the top of this page."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Questions visitors ask that the sections above do not cover."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I merge more than two subtitle files?",
+      "answer": "The free tool takes one pair: one file for the main language, one for the second. If you keep two more languages, merge the pair you watch with and load the rest as separate tracks in your player. Batch jobs of many pairs at once are part of Pro."
+    },
+    {
+      "question": "Will the merged file work in my player?",
+      "answer": "SRT output works in virtually every player, including VLC, mpv, Infuse, Emby and Jellyfin. ASS output needs a player with ASS rendering, which VLC and mpv have. If a device only reads SRT, save the merge as SRT and the two languages still sit on aligned lines."
+    },
+    {
+      "question": "The two files have slightly different timings. What happens?",
+      "answer": "The tool pairs cues by timestamp first. Where timings drift, it matches cues by text similarity, so the translation still lands next to its line. Check the preview before downloading to confirm every pairing looks right to you."
+    },
+    {
+      "question": "Does it translate subtitles?",
+      "answer": "No. The tool combines two subtitle files you already have, one per language. It never runs translation, transcription or format conversion. If you only have one language, translate it first with any translation tool, then merge the pair here."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes, in a current mobile browser, though two file picks are easier on a desktop. Because the merge runs locally, there is nothing to install on either."
+    },
+    {
+      "question": "Which language pairs does the merger support?",
+      "answer": "Any pair of written languages your files already contain. The tool aligns cues by timestamp and text; it does not need to know the languages, so English-Chinese, Japanese-English, Korean-Spanish and every other combination work the same way."
+    },
+    {
+      "question": "Do I have to pay to merge one pair of files?",
+      "answer": "No. A single pair, up to 4 MiB per file and 12000 cues per track, is free on this page with no sign-up. Questions about a purchase go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Bilingual Subtitle Merger",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "Merge two single-language subtitle files into one timeline-aligned bilingual SRT or ASS file, entirely in the browser.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "name": "Free"
+          },
+          {
+            "@type": "Offer",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "name": "Pro"
+          }
+        ],
+        "featureList": "Merge two subtitle files, SRT and ASS subtitles, alignment preview, bilingual output, browser-based processing"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I merge more than two subtitle files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free tool takes one pair: one file for the main language, one for the second. Batch jobs of many pairs at once are part of Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the merged file work in my player?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SRT output works in virtually every player. ASS output needs a player with ASS rendering, which VLC and mpv have."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it translate subtitles?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool combines two subtitle files you already have, one per language. It never runs translation, transcription or format conversion."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

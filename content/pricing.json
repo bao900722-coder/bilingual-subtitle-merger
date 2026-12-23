@@ -1,0 +1,125 @@
+{
+  "title": "Bilingual Subtitle Merger Pricing — Pro and Lifetime",
+  "description": "Pro from $1 for your first month, a yearly plan at $59, or Lifetime for $99 once. Compare batch sizes, file limits and billing on one page.",
+  "h1": "Bilingual Subtitle Merger pricing",
+  "heroText": "The free tool on the home page merges two subtitle files in your browser. These plans exist for people who process larger batches and heavier files regularly: translators, fan-sub groups and anyone localizing a whole series.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick by how often you merge subtitles and how heavy your files are. Every paid plan shares the same limits; only billing differs.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Merge two SRT files in your browser at no cost, with no account. Suited to an occasional job. The free limits are stated beside the tool on the [home page](/)."
+        },
+        {
+          "title": "Pro",
+          "body": "Bigger batches without stopping: 100 file pairs per batch job, files up to 25 MB, and tracks with up to 80,000 cues. $1 for your first month (new customers only), then $5 a month until you cancel."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "The same 100 file pairs per batch job, 25 MB files and 80,000 cues per track, billed once a year. $4.92 a month equivalent, billed $59 yearly."
+        },
+        {
+          "title": "Lifetime",
+          "body": "One payment, no renewals: 100 file pairs per batch job, 25 MB files, 80,000 cues per track, for as long as the site runs. $99 once."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "",
+      "table": {
+        "caption": "Plan limits and billing",
+        "columns": [
+          "Pro monthly",
+          "Pro yearly",
+          "Lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$5/month",
+              "$59/year"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price"
+          },
+          {
+            "cells": [
+              "Batch size",
+              "100 file pairs",
+              "100 file pairs"
+            ],
+            "status": "working",
+            "recordKey": "pricing-batch"
+          },
+          {
+            "cells": [
+              "Max file size",
+              "25 MB",
+              "25 MB"
+            ],
+            "status": "working",
+            "recordKey": "pricing-filesize"
+          },
+          {
+            "cells": [
+              "Max cues per track",
+              "80,000",
+              "80,000"
+            ],
+            "status": "working",
+            "recordKey": "pricing-cues"
+          },
+          {
+            "cells": [
+              "Renews",
+              "Monthly until cancelled",
+              "Yearly until cancelled"
+            ],
+            "status": "working",
+            "recordKey": "pricing-renewal"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "checkout",
+      "title": "Checkout",
+      "body": "Checkout runs on Stripe. Your card details go to Stripe's secure checkout, never to this site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, any time. Cancelling stops the next charge and keeps your Pro limits until the end of the period you already paid for. You can cancel from your account or by writing through the [contact form](/contact/)."
+    },
+    {
+      "question": "How does the $1 first month work?",
+      "answer": "It is an intro price for new customers: your first month of Pro costs $1, and from the second month the plan renews at $5 a month until you cancel."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refund requests are reviewed case by case through the contact form. The [refund policy page](/refund/) explains what to include and what to expect."
+    },
+    {
+      "question": "Yearly or Lifetime — which suits me?",
+      "answer": "Yearly suits steady use that might stop someday, since it renews once a year and can be cancelled. Lifetime is a single payment with no renewals, for people who expect to keep using the tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Bilingual Subtitle Merger pricing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}

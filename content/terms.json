@@ -1,0 +1,43 @@
+{
+  "title": "Terms of Service — Bilingual Subtitle Merger",
+  "description": "The terms for using Bilingual Subtitle Merger: your rights to the files you merge, subscription terms, and what happens on a breach.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern the use of Bilingual Subtitle Merger and its paid plans. By using the site you accept them. Last updated 2026-12-23.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "The site merges subtitles: it takes two subtitle files and combines them into one bilingual track. The service is provided as it is, without a warranty that every file combination produces the result you expect."
+    },
+    {
+      "id": "your-content",
+      "title": "Your files",
+      "body": "You keep all rights to the subtitle files you process. You confirm you have the right to use them, and you agree not to use the site to produce files for content you have no right to distribute. The site stores nothing of your files."
+    },
+    {
+      "id": "payments",
+      "title": "Subscriptions and payments",
+      "body": "Paid plans are billed through Stripe at the prices shown on the [pricing page](/pricing/). Subscriptions renew until cancelled; cancelling is possible at any time and is described in the pricing FAQ. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "If you breach these terms — for example by using the site for files you have no rights to — the site may suspend or terminate your account and access, cancel purchased plans without renewing them, and refuse further support. You may stop using the site at any time; cancelling a plan ends its billing at the close of the paid period."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "The terms may change as the service changes. The date above shows the current version, and continued use after a change means you accept it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service — Bilingual Subtitle Merger",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}

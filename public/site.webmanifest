@@ -1,0 +1,16 @@
+{
+  "name": "Bilingual Subtitle Merger",
+  "short_name": "Bilingual Subtitle Merge",
+  "description": "Merge two single-language subtitle files into one bilingual SRT or ASS file. Free, runs in your browser, no sign-up, and your files never leave your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0f1a22",
+  "theme_color": "#0f1a22",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

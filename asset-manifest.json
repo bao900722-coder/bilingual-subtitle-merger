@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/entities/limits-files.svg",
+    "/images/entities/limits-size.svg",
+    "/images/entities/limits-cues.svg",
+    "/images/entities/pricing-price.svg",
+    "/images/entities/pricing-batch.svg",
+    "/images/entities/pricing-filesize.svg",
+    "/images/entities/pricing-cues.svg",
+    "/images/entities/pricing-renewal.svg"
+  ],
+  "missing": []
+}
