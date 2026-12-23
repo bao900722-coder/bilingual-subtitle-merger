@@ -12,13 +12,98 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Merge tool
+  trackALabel: "Track A · main language",
+  trackBLabel: "Track B · second language",
+  trackADrop: "Drop or choose the file for the language on top",
+  trackBDrop: "Drop or choose the file for the language below",
+  chooseFile: "Choose file",
+  fileAriaA: "Choose the Track A subtitle file",
+  fileAriaB: "Choose the Track B subtitle file",
+  mergeToolLabel: "Bilingual subtitle merge",
+  removeFile: "Remove file",
+  fileName: "{name} · {size} · {cues} cues",
+  fileNameNoCues: "{name} · {size}",
+  readingFile: "Reading…",
+  moreOptions: "More options",
+  outputFormatLabel: "Output format",
+  formatSrt: "SRT",
+  formatAss: "ASS",
+  pairingToleranceLabel: "Pairing tolerance",
+  toleranceAuto: "Auto (snap drift up to 500 ms)",
+  toleranceStrict: "Strict",
+  primaryIdle: "Add both files to merge",
+  primaryReady: "Merge these two subtitles",
+  primaryWorking: "Pairing cues…",
+  progressLabel: "Merge progress",
+  hintMissingA: "Track A is still missing — the pair needs both files.",
+  hintMissingB: "Track B is still missing — the pair needs both files.",
+  stageReadA: "Stage 1 of 4 — reading Track A",
+  stageReadB: "Stage 2 of 4 — reading Track B",
+  stagePair: "Stage 3 of 4 — pairing cues",
+  stageWrite: "Stage 4 of 4 — writing the bilingual file",
+  resultTitle: "Bilingual file ready",
+  statsLine: "{total} cues · {pairs} {pairWord} · {unpaired} unpaired",
+  pairSingular: "pair",
+  pairPlural: "pairs",
+  driftSnapped: "drift snapped within {ms} ms",
+  unpairedNote:
+    "{count} cue had no partner in the other track and kept its own line.",
+  unpairedNotePlural:
+    "{count} cues had no partner in the other track and kept their own line.",
+  previewMore: "+ {count} more cues in the download",
+  download: "Download {name}",
+  downloadAlt: "Also download {name}",
+  mergeAgain: "Clear and merge another pair",
+  errNotSubtitle:
+    "{name} is not an SRT or ASS subtitle file. Export the track as .srt or .ass and try again.",
+  errTooLarge:
+    "{name} is over the {limit} free limit. Trim the file or split it into parts.",
+  errTooManyCues:
+    "{name} has {count} cues — a free merge takes up to {limit} per track. Trim the file or split it into parts.",
+  errReadFailed:
+    "{name} could not be read. The file is kept — check the connection and try again.",
+  errGeneric:
+    "The merge failed. Your files are kept in place — remove a file or press merge to try again.",
+  // Header / footer
+  skipToContent: "Skip to content",
+  navAria: "Main",
+  menuOpen: "Menu",
+  menuClose: "Close",
+  homeNavLabel: "Bilingual Merger",
+  // Contact form
+  contactName: "Your name",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Thanks — your message was sent. We reply to the address you gave.",
+  contactStored: "Thanks — your message was stored. We reply to the address you gave.",
+  contactFail:
+    "Sending failed — your message is still in the form. Check the connection and try again.",
+  contactShort: "Please write a little more so we can help.",
+  contactStatusAria: "Message status",
+  contactRateLimited:
+    "Too many messages just now. Wait a minute and send again — your text is still in the form.",
+  contactStorageUnavailable:
+    "The message could not be stored just now. Try again in a moment — your text is still in the form.",
+  onThisPage: "On this page",
+  // Pricing cards
+  planRecommended: "Recommended",
+  billingToggleLabel: "Billing period",
+  billingMonthly: "Monthly billing",
+  billingYearly: "Yearly billing",
+  billingSave: "Save {amount} compared to monthly",
+  billedYearlyNote: "billed {amount} yearly",
+  priceFree: "free",
+  pricePerMonth: "per month",
+  pricePerMonthEquivalent: "per month equivalent",
+  priceOnce: "once",
+  pricingFaqTitle: "Billing questions",
+  lastChecked: "Checked {date}",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

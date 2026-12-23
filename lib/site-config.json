@@ -734,8 +734,8 @@
     "privacyNote": "Both files are parsed, paired and written entirely in the visitor's browser with FileReader and Blob; no network request is made with subtitle content."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
   "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "b6fb9664f86b4b6745530c1ea67b760cef9131e3eed560565f6433b6d08563ee",

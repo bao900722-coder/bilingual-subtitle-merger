@@ -1,0 +1,16 @@
+// The privacy policy: the shared legal document layout, this page's copy in it.
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { LegalDoc } from "../site/LegalDoc";
+import type { NativeRouteProps } from "./registry";
+
+export function PrivacyPage({ route, content, config }: NativeRouteProps) {
+  return (
+    <>
+      <SiteHeader config={config} path={route.path} />
+      <main id="main">
+        <LegalDoc content={content} config={config} />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

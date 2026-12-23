@@ -35,6 +35,7 @@
       "table": {
         "caption": "Plan limits and billing",
         "columns": [
+          "Plan",
           "Pro monthly",
           "Pro yearly",
           "Lifetime"
@@ -44,7 +45,8 @@
             "cells": [
               "Price",
               "$5/month",
-              "$59/year"
+              "$59/year",
+              "$99 once"
             ],
             "status": "working",
             "recordKey": "pricing-price"
@@ -52,6 +54,7 @@
           {
             "cells": [
               "Batch size",
+              "100 file pairs",
               "100 file pairs",
               "100 file pairs"
             ],
@@ -62,6 +65,7 @@
             "cells": [
               "Max file size",
               "25 MB",
+              "25 MB",
               "25 MB"
             ],
             "status": "working",
@@ -70,6 +74,7 @@
           {
             "cells": [
               "Max cues per track",
+              "80,000",
               "80,000",
               "80,000"
             ],
@@ -80,7 +85,8 @@
             "cells": [
               "Renews",
               "Monthly until cancelled",
-              "Yearly until cancelled"
+              "Yearly until cancelled",
+              "Never"
             ],
             "status": "working",
             "recordKey": "pricing-renewal"
@@ -92,7 +98,7 @@
     {
       "id": "checkout",
       "title": "Checkout",
-      "body": "Checkout runs on Stripe. Your card details go to Stripe's secure checkout, never to this site."
+      "body": "Checkout runs on a hosted payment provider. Your card details go to the provider's secure checkout, never to this site. A Pro subscription renews automatically and can be cancelled any time in the billing portal; Lifetime is a single payment."
     }
   ],
   "faq": [

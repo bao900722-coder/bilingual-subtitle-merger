@@ -1,16 +1,12 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
+/* This site's stylesheet. The geometry is the platform's: app/frame.css sets
+   the page's lines, the spacing and type scale and the control sizes, and the
+   block below names Tailwind colour and radius utilities after the site's CSS
+   variables. The site's look lives in components/native/recipe-styles.ts (the
+   approved recipe: tokens, controls, state gates) plus the site's own classes
+   under this comment — the tool bench, the chrome and the reading styles. */
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -43,3 +39,638 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* ---- shared bits ---- */
+
+.ss-skip {
+  position: absolute;
+  left: 16px;
+  top: -56px;
+  z-index: 60;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ss-skip:focus-visible {
+  top: 12px;
+}
+
+:is(a, button, summary, .ss-down-chip, .ss-quiet, .ss-action-link):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ss-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ss-brand-name {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 700;
+}
+
+/* header links, grouped close together on one row */
+.ss-header nav a {
+  color: var(--text-quiet);
+  text-decoration: none;
+  padding: 10px 4px;
+}
+.ss-header nav a:hover {
+  color: var(--accent);
+}
+.ss-header nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* ---- footer ---- */
+
+.ss-footer-col-title {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+.ss-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.ss-footer-links a {
+  color: var(--text-quiet);
+  text-decoration: none;
+}
+.ss-footer-links a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---- the tool bench ---- */
+
+.ss-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .ss-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.ss-drop-wrap {
+  display: flex;
+}
+.ss-drop-wrap .ss-drop {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+}
+.ss-drop-track {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+.track-a .ss-drop-track {
+  color: var(--accent);
+}
+.track-b .ss-drop-track {
+  color: var(--track-b);
+}
+.ss-drop-hint {
+  color: var(--text-quiet);
+  margin: 0;
+}
+.ss-drop-name {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.ss-drop-error {
+  color: #ffa1a1;
+  margin: 0;
+}
+.ss-drop-remove {
+  background: none;
+  border: 0;
+  color: var(--text-quiet);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px 2px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.ss-drop-remove:hover {
+  color: var(--text);
+}
+.ss-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-family: inherit;
+}
+.ss-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ss-progress {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.ss-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+[data-state="working"] .ss-progress span {
+  width: 65%;
+}
+[data-state="success"] .ss-progress span,
+[data-state="result"] .ss-progress span {
+  width: 100%;
+}
+.ss-stage {
+  min-height: 1.5em;
+  color: var(--text-quiet);
+  font-size: 15px;
+  margin: 8px 0 0;
+}
+.ss-tool-error {
+  color: #ffa1a1;
+  margin: 8px 0 0;
+}
+
+/* ---- the merged result ---- */
+
+.ss-result-title {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  margin: 18px 0 10px;
+}
+.cue-preview {
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+.ss-cue {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 12px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+}
+.ss-cue-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-quiet);
+  font-size: 14px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.cue-line-main,
+.cue-line-second {
+  white-space: pre-line;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.ss-preview-more,
+.ss-stats,
+.ss-stats-note {
+  color: var(--text-quiet);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0 0;
+}
+.ss-down {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ss-down-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--text);
+  background: transparent;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-family: inherit;
+  font-size: 15px;
+  text-decoration: none;
+}
+.ss-down-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ss-down-chip:active {
+  background: var(--surface-alt);
+}
+.ss-quiet {
+  background: none;
+  border: 0;
+  color: var(--text-quiet);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 10px 2px;
+  font-size: 14px;
+  font-family: inherit;
+  margin-top: 6px;
+}
+.ss-quiet:hover {
+  color: var(--text);
+}
+
+/* ---- reading sections ---- */
+
+.ss-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.ss-card h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+.ss-card p {
+  margin: 0;
+  color: var(--text-quiet);
+}
+
+.ss-closing-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+}
+.ss-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 16px;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* the limits table */
+.ss-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ss-table caption {
+  text-align: left;
+  color: var(--text-quiet);
+  font-size: 14px;
+  padding-bottom: 10px;
+}
+.ss-table th,
+.ss-table td {
+  text-align: left;
+  padding: 10px 16px 10px 0;
+  vertical-align: top;
+}
+.ss-table thead th {
+  color: var(--text-quiet);
+  font-size: 14px;
+  border-bottom: 2px solid var(--line);
+}
+.ss-table tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+.ss-col-blank {
+  width: 1px;
+}
+.ss-table-note {
+  color: var(--text-quiet);
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* ---- inner pages: title band, documents, contact, pricing ---- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.ss-page-title {
+  background: var(--surface);
+  padding-block: var(--space-xl);
+  margin-bottom: var(--space-xl-2xl);
+}
+.ss-page-title h1 {
+  margin: 0 0 var(--space-xs);
+}
+.ss-page-title p {
+  margin: 0;
+  color: var(--text-quiet);
+  max-width: 62ch;
+}
+
+/* sections flow with one rhythm; a kit section's own margin steps aside */
+.ss-page-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-section);
+}
+.ss-page-flow > section {
+  margin-block: 0;
+}
+.ss-section-lead {
+  color: var(--text-quiet);
+  max-width: 62ch;
+  margin: var(--space-xs) 0 0;
+}
+
+/* the policy documents: an "on this page" index beside the document column */
+.ss-doc-grid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.ss-doc-toc {
+  position: sticky;
+  top: var(--space-l);
+}
+.ss-doc-toc-label {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-quiet);
+}
+.ss-doc-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.ss-doc-toc a {
+  color: var(--text-quiet);
+  text-decoration: none;
+}
+.ss-doc-toc a:hover {
+  color: var(--accent);
+}
+.ss-doc-body {
+  max-width: 70ch;
+  display: grid;
+  gap: var(--ss-group);
+}
+.ss-doc-body > section {
+  margin-block: 0;
+}
+.ss-doc-item {
+  margin-top: var(--space-s);
+}
+.ss-doc-item h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.ss-doc-item p {
+  margin: 0;
+  color: var(--text-quiet);
+}
+@media (max-width: 960px) {
+  .ss-doc-grid {
+    grid-template-columns: 1fr;
+  }
+  .ss-doc-toc {
+    display: none;
+  }
+}
+
+/* the contact page: the form first, guidance beside it */
+.ss-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .ss-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.ss-contact-form {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+  display: grid;
+  gap: var(--space-s);
+  max-width: 640px;
+}
+.ss-form-field {
+  display: grid;
+  gap: 8px;
+}
+.ss-form-field label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.ss-form-field input,
+.ss-form-field textarea {
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  inline-size: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+.ss-form-field textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+.ss-contact-send {
+  justify-self: start;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 16px;
+  border: 0;
+  cursor: pointer;
+}
+.ss-contact-send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.ss-contact-status {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-quiet);
+}
+.ss-contact-status.is-ok {
+  color: var(--track-b);
+}
+.ss-contact-status.is-bad {
+  color: #ffa1a1;
+}
+.ss-contact-side {
+  display: grid;
+  gap: var(--ss-group);
+}
+.ss-contact-side > section,
+.ss-contact-quiet > section {
+  margin-block: 0;
+}
+.ss-contact-kinds {
+  display: grid;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+.ss-contact-kind h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.ss-contact-kind p {
+  margin: 0;
+  color: var(--text-quiet);
+}
+
+/* the pricing page: plan cards, billing toggle, compare table */
+.ss-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+  align-items: stretch;
+}
+@media (max-width: 960px) {
+  .ss-plans-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.ss-plan {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+.ss-plan h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.ss-plan-featured {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.ss-plan-flag {
+  justify-self: start;
+  margin: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.ss-plan-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ss-plan-figure {
+  font-family: "Anek Latin", sans-serif;
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+}
+.ss-plan-period {
+  color: var(--text-quiet);
+  font-size: 15px;
+}
+.ss-plan-note {
+  margin: 0;
+  color: var(--text-quiet);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ss-plan-body {
+  margin: 0;
+  color: var(--text-quiet);
+  font-size: 15px;
+}
+.ss-plan-body a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ss-plan-body a:hover {
+  color: var(--accent);
+}
+.ss-billing-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-control);
+  padding: 4px;
+  max-width: 320px;
+}
+.ss-billing-btn {
+  min-height: 40px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-quiet);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ss-billing-btn:hover {
+  color: var(--text);
+}
+.ss-billing-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.ss-compare tbody td:nth-child(2) {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+

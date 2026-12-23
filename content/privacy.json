@@ -25,7 +25,7 @@
         },
         {
           "title": "Payment data",
-          "body": "Card details never reach this site. They go to Stripe, the payment processor, which handles the charge under its own privacy policy."
+          "body": "Card details never reach this site. They go to the payment processor over its own secure checkout, which handles the charge under its own privacy policy."
         }
       ]
     },

@@ -18,7 +18,7 @@
     {
       "id": "payments",
       "title": "Subscriptions and payments",
-      "body": "Paid plans are billed through Stripe at the prices shown on the [pricing page](/pricing/). Subscriptions renew until cancelled; cancelling is possible at any time and is described in the pricing FAQ. Refunds follow the [refund policy](/refund/)."
+      "body": "Paid plans are billed through a hosted payment provider at the prices shown on the [pricing page](/pricing/). Subscriptions renew until cancelled; cancelling is possible at any time and is described in the pricing FAQ. Refunds follow the [refund policy](/refund/)."
     },
     {
       "id": "termination",
