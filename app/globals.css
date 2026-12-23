@@ -385,6 +385,18 @@
   font-size: 14px;
   margin-top: 10px;
 }
+/* On a phone the kit pins a table in .ss-scroll to the container's width, which
+   squeezes its columns to a character or two; give it a readable floor and let
+   .ss-scroll scroll the rest (frame.css pins only bare `.ss-scroll > table`). */
+.ss-scroll > .ss-table {
+  min-inline-size: max(100%, 42rem);
+}
+/* Prose links outside .ss-flow/.ss-point (the hero's intro line) keep the
+   underline that tells them apart from the text around them. */
+.ss-hero-intro a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 
 /* ---- inner pages: title band, documents, contact, pricing ---- */
 

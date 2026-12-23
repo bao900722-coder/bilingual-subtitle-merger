@@ -17,7 +17,8 @@
 }
 html{background:var(--background);color:var(--text);font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;}
 h1,h2,h3{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em;line-height:1.15;}
-a{color:var(--accent);}
+a{color:var(--accent-deep);}
+.ss-flow a,.ss-point a{text-decoration:underline;text-underline-offset:.15em;}
  
 .ss-header{background:var(--surface);}
 .ss-footer{background:var(--surface);color:var(--text-soft);}
