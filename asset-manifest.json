@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/entities/preview-pair-clean.svg",
+    "/images/entities/preview-pair-clean-2.svg",
+    "/images/entities/preview-pair-clean-3.svg",
+    "/images/entities/format-srt.svg",
+    "/images/entities/format-vtt.svg",
+    "/images/entities/cmp-price.svg",
+    "/images/entities/cmp-quota.svg",
+    "/images/entities/cmp-expiry.svg",
+    "/images/entities/cmp-local.svg"
+  ],
+  "missing": []
+}

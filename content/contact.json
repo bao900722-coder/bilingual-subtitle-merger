@@ -1,0 +1,46 @@
+{
+  "title": "Contact Bilingual Subtitle Merger",
+  "description": "Write to Bilingual Subtitle Merger about a merge result, a billing question or a privacy request. The message form reaches the site's owner directly.",
+  "h1": "Contact",
+  "heroText": "Bilingual Subtitle Merger is run by its owner, and the form below reaches them directly. Tell us what you need and what you expected, and you will hear back.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Different messages need different details. Include these and your question can be answered on the first reply.",
+      "items": [
+        {
+          "title": "A merge result that looks wrong",
+          "body": "Attach both input files (SRT, a vtt file or any format the tool accepts), say which layout you chose, and show the pair or the subtitle timing you expected instead."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "Give the charge date and amount, and the email you paid with. Questions about what each plan includes are answered on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the email you paid with. What the site stores is set out in the [privacy policy](/privacy/)."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you could not finish. Requests shape what gets built next."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "We cannot add or remove subtitles from a video file, settle copyright questions about content you do not hold rights to, or recover a file you never saved after merging. Nothing is uploaded when you merge, so there is no copy on our side to restore."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Bilingual Subtitle Merger",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}
