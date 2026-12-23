@@ -377,9 +377,7 @@
 .ss-table tbody th {
   font-weight: 600;
   color: var(--text);
-}
-.ss-col-blank {
-  width: 1px;
+  white-space: nowrap;
 }
 .ss-table-note {
   color: var(--text-quiet);
@@ -418,6 +416,9 @@
   margin-bottom: var(--space-xl-2xl);
 }
 .ss-page-title h1 {
+  font-size: var(--text-display);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   margin: 0 0 var(--space-xs);
 }
 .ss-page-title p {
@@ -457,16 +458,13 @@
   margin: 0;
   color: var(--text-quiet);
 }
-/* the contact page: the form first, guidance beside it */.ss-contact-grid {
+/* the contact page: the form leads, the guidance reads below it — one column,
+   so the short form never sits beside a mostly empty grid column */
+.ss-contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--space-xl);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl-2xl);
   align-items: start;
-}
-@media (max-width: 960px) {
-  .ss-contact-grid {
-    grid-template-columns: 1fr;
-  }
 }
 .ss-contact-form {
   background: var(--surface);
@@ -743,6 +741,24 @@
 @media (max-width: 900px) {
   .ss-band-row { grid-template-columns: minmax(0, 1fr); margin-block-end: 40px; }
   .ss-band-main, .ss-band-aside { grid-column: 1; }
+}
+
+/* The same sections with no aside panels flow in one column; the row keeps
+   the band's own bottom rhythm so the page's section spacing is unchanged. */
+.ss-band-flow {
+  margin-block-end: 56px;
+}
+@media (max-width: 900px) {
+  .ss-band-flow { margin-block-end: 40px; }
+}
+
+/* The example pair and its licence credit read below the tool frame, so the
+   first screen carries only the inputs, the run button and the options. */
+.ss-tool-demo {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: var(--space-m);
 }
 
 /* F5 example pair: a quiet secondary button and its licence credit. */

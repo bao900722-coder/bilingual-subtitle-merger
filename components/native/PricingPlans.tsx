@@ -91,7 +91,7 @@ export function PricingPlans({
           <h3>{translator?.title}</h3>
           <div className="ss-plan-state" data-billing="monthly" hidden={billing !== "monthly"}>
             <p className="ss-plan-price">
-              <span className="ss-plan-figure">$3.99</span> <s className="ss-plan-was">$6.99</s>{" "}
+              <span className="ss-plan-figure">$3.99</span>{" "}
               <span className="ss-plan-period">{t.priceFirstMonth}</span>
             </p>
             <p className="ss-plan-note">{formatMessage(t.priceThen, { amount: "$6.99" })}</p>
