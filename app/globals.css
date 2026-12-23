@@ -421,46 +421,7 @@
   margin: var(--space-xs) 0 0;
 }
 
-/* the policy documents: an "on this page" index beside the document column */
-.ss-doc-grid {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: var(--space-xl);
-  align-items: start;
-}
-.ss-doc-toc {
-  position: sticky;
-  top: var(--space-l);
-}
-.ss-doc-toc-label {
-  margin: 0 0 10px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-quiet);
-}
-.ss-doc-toc ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-  font-size: 14px;
-}
-.ss-doc-toc a {
-  color: var(--text-quiet);
-  text-decoration: none;
-}
-.ss-doc-toc a:hover {
-  color: var(--accent);
-}
-.ss-doc-body {
-  max-width: 70ch;
-  display: grid;
-  gap: var(--ss-group);
-}
-.ss-doc-body > section {
-  margin-block: 0;
-}
+/* The policy documents' item rows (h3 + paragraph) inside the kit's reading sections. */
 .ss-doc-item {
   margin-top: var(--space-s);
 }
@@ -472,15 +433,6 @@
   margin: 0;
   color: var(--text-quiet);
 }
-@media (max-width: 960px) {
-  .ss-doc-grid {
-    grid-template-columns: 1fr;
-  }
-  .ss-doc-toc {
-    display: none;
-  }
-}
-
 /* the contact page: the form first, guidance beside it */
 .ss-contact-grid {
   display: grid;
