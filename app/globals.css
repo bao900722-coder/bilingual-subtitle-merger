@@ -351,9 +351,10 @@
   cursor: pointer;
 }
 
-/* the limits table */
+/* the limits table — min-inline-size (never width) so a narrow screen keeps each
+   column at its readable minimum and .ss-scroll scrolls the overflow instead */
 .ss-table {
-  width: 100%;
+  min-inline-size: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }

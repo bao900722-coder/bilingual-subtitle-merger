@@ -146,26 +146,28 @@ function HomeSection({ section, content, t, strip, primaryCta, secondaryCta, pla
 function FactTable({ table, t }: { table: PageTable; t: UiStrings }) {
   return (
     <>
-      <table className="ss-table">
-        {table.caption ? <caption>{table.caption}</caption> : null}
-        <thead>
-          <tr>
-            {(table.columns ?? []).map((column) => (
-              <th scope="col" key={column}>{column}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {(table.rows ?? []).map((row, index) => (
-            <tr key={index}>
-              <th scope="row">{row.cells[0]}</th>
-              {(row.cells.slice(1) ?? []).map((cell, cellIndex) => (
-                <td key={cellIndex}>{cell}</td>
+      <div className="ss-scroll">
+        <table className="ss-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {(table.columns ?? []).map((column) => (
+                <th scope="col" key={column}>{column}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {(table.rows ?? []).map((row, index) => (
+              <tr key={index}>
+                <th scope="row">{row.cells[0]}</th>
+                {(row.cells.slice(1) ?? []).map((cell, cellIndex) => (
+                  <td key={cellIndex}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {table.lastCheckedAt ? (
         <p className="ss-table-note">
           <time dateTime={table.lastCheckedAt}>{formatMessage(t.lastChecked, { date: table.lastCheckedAt })}</time>
