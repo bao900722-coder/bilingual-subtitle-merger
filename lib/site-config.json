@@ -1156,5 +1156,8 @@
       "google_sign_in",
       "live_payment_keys"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-ZPHRY2QYKN"
   }
 }
