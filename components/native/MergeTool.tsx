@@ -60,12 +60,18 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
   const [fileExts, setFileExts] = useState<{ a?: string; b?: string }>({});
   const [state, setState] = useState<ToolState>("idle");
   const [toolError, setToolError] = useState<{ code: string; message: string } | null>(null);
-  const [result, setResult] = useState<{ pairs: Pair[]; stats: MergeStats; auto: boolean } | null>(null);
+  const [result, setResult] = useState<{
+    pairs: Pair[];
+    stats: MergeStats;
+    auto: boolean;
+    note: string | null;
+    tracks: string;
+  } | null>(null);
   const [format, setFormat] = useState<SubKind>("srt");
   const [tolerance, setTolerance] = useState<"auto" | "strict">("auto");
   const [urls, setUrls] = useState<{ srt: string; vtt: string; ass: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const parsedRef = useRef<{ a: ParsedSub; b: ParsedSub } | null>(null);
+  const parsedRef = useRef<{ a: ParsedSub | null; b: ParsedSub | null } | null>(null);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
@@ -95,7 +101,9 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
   const parseA = useMemo(() => parseTrack(texts.a, t.trackAName, fileExts.a), [texts.a, t, fileExts.a]);
   const parseB = useMemo(() => parseTrack(texts.b, t.trackBName, fileExts.b), [texts.b, t, fileExts.b]);
 
-  const ready = Boolean(parseA?.ok && parseB?.ok);
+  const bothReady = Boolean(parseA?.ok && parseB?.ok);
+  /** P17: one readable track is enough to run — the merge uses it alone and the result says which track is missing. */
+  const ready = Boolean(parseA?.ok || parseB?.ok);
 
   /** What the primary waits for, in the page's language: the missing or unreadable track. */
   const waitHint = useMemo(() => {
@@ -107,8 +115,30 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
     return null;
   }, [parseA, parseB, t]);
 
+  /** What a one-track merge says, wherever it is shown (button hint and result note). */
+  const singleNote = (a: ParsedSub | null, b: ParsedSub | null) =>
+    a && b
+      ? null
+      : formatMessage(t.singleTrackNote, {
+          present: a ? t.trackAName : t.trackBName,
+          missing: a ? t.trackBName : t.trackAName,
+        });
+
+  /** The primary's hint when only one track can merge. */
+  const singleHint = useMemo(
+    () =>
+      formatMessage(t.hintOneTrack, {
+        present: parseA?.ok ? t.trackAName : t.trackBName,
+        missing: parseA?.ok ? t.trackBName : t.trackAName,
+      }),
+    [parseA, parseB, t],
+  );
+
+  const tracksLine = (a: ParsedSub | null, b: ParsedSub | null) =>
+    formatMessage(t.tracksLine, { a: a?.cues.length ?? 0, b: b?.cues.length ?? 0 });
+
   const runMerge = () => {
-    if (!parseA?.ok || !parseB?.ok) {
+    if (!ready) {
       const problem = !parseA && !parseB
         ? { code: "missing_inputs", message: t.hintBothMissing }
         : parseA && !parseA.ok
@@ -122,13 +152,15 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
     }
     setToolError(null);
     setState("working");
-    const cues = parseA.parsed.cues.length + parseB.parsed.cues.length;
+    const a = parseA?.ok ? parseA.parsed : null;
+    const b = parseB?.ok ? parseB.parsed : null;
+    const cues = (a?.cues.length ?? 0) + (b?.cues.length ?? 0);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       const snap = tolerance === "auto" ? TOLERANCE_AUTO : TOLERANCE_STRICT;
-      parsedRef.current = { a: parseA.parsed, b: parseB.parsed };
-      const pairs = pairTracks(parseA.parsed.cues, parseB.parsed.cues, snap);
-      setResult({ pairs, stats: mergeStats(pairs), auto: tolerance === "auto" });
+      parsedRef.current = { a, b };
+      const pairs = pairTracks(a?.cues ?? [], b?.cues ?? [], snap);
+      setResult({ pairs, stats: mergeStats(pairs), auto: tolerance === "auto", note: singleNote(a, b), tracks: tracksLine(a, b) });
       setState("success");
     }, Math.min(900, 160 + Math.round(cues / 30)));
   };
@@ -139,7 +171,7 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
     const snap = tolerance === "auto" ? TOLERANCE_AUTO : TOLERANCE_STRICT;
     parsedRef.current = { a, b };
     const pairs = pairTracks(a.cues, b.cues, snap);
-    setResult({ pairs, stats: mergeStats(pairs), auto: tolerance === "auto" });
+    setResult({ pairs, stats: mergeStats(pairs), auto: tolerance === "auto", note: null, tracks: tracksLine(a, b) });
     setState("success");
   };
 
@@ -185,13 +217,13 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
     const saved = parsedRef.current;
     if (!saved) return;
     const snap = value === "auto" ? TOLERANCE_AUTO : TOLERANCE_STRICT;
-    const pairs = pairTracks(saved.a.cues, saved.b.cues, snap);
-    setResult({ pairs, stats: mergeStats(pairs), auto: value === "auto" });
+    const pairs = pairTracks(saved.a?.cues ?? [], saved.b?.cues ?? [], snap);
+    setResult({ pairs, stats: mergeStats(pairs), auto: value === "auto", note: singleNote(saved.a, saved.b), tracks: tracksLine(saved.a, saved.b) });
   };
 
   const applyFix = (pairs: Pair[]) => {
     if (!result) return;
-    setResult({ pairs, stats: mergeStats(pairs), auto: result.auto });
+    setResult({ pairs, stats: mergeStats(pairs), auto: result.auto, note: result.note, tracks: result.tracks });
   };
 
   /** Fresh downloads whenever the pairs change (a hand fix re-encodes both files). */
@@ -348,9 +380,9 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
           onClick={runMerge}
           aria-disabled={!ready || undefined}
           aria-busy={state === "working" || undefined}
-          hint={!ready && state !== "working" ? waitHint : undefined}
+          hint={state !== "working" ? (!ready ? waitHint : !bothReady ? singleHint : undefined) : undefined}
         >
-          {state === "working" ? t.primaryWorking : ready ? t.primaryReady : t.primaryIdle}
+          {state === "working" ? t.primaryWorking : ready && !bothReady ? t.primaryOne : ready ? t.primaryReady : t.primaryIdle}
         </PrimaryAction>
         {state === "working" || state === "success" ? (
           <div className="ss-run-progress">
@@ -481,7 +513,7 @@ function TrackCard({ side, t, label, hint, pasteLabel, fileAria, text, fileName,
 
 type ResultViewProps = {
   t: UiStrings;
-  result: { pairs: Pair[]; stats: MergeStats; auto: boolean };
+  result: { pairs: Pair[]; stats: MergeStats; auto: boolean; note: string | null; tracks: string };
   format: SubKind;
   urls: { srt: string; vtt: string; ass: string } | null;
   onFix: (pairs: Pair[]) => void;
@@ -565,6 +597,10 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain, payOffer 
           unpaired: stats.unpaired,
         })}
       </p>
+      <p className="ss-stats-note ss-tracks-line" role="status">{result.tracks}</p>
+      {result.note ? (
+        <p className="ss-stats-note" role="status">{result.note}</p>
+      ) : null}
       {stats.maxDriftMs > 0 && result.auto ? (
         <p className="ss-stats-note">{formatMessage(t.driftSnapped, { ms: stats.maxDriftMs })}</p>
       ) : null}

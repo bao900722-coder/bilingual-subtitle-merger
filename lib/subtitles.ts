@@ -137,10 +137,21 @@ function parseBlockCues(text: string): SubCue[] {
   return cues;
 }
 
+/**
+ * A subtitle pasted out of JSON, a chat message or a code block sometimes
+ * arrives as an escaped string: literal "\n" sequences and no real newline
+ * at all. When the text holds no real newline, read the escapes as the
+ * line breaks they stand for; text with real newlines is left untouched.
+ */
+function unescapeNewlines(text: string): string {
+  if (text.includes("\n") || !text.includes("\\n")) return text;
+  return text.replace(/\\r\\n|\\n/g, "\n");
+}
+
 /** Parse pasted or loaded subtitle text. Throws SubtitleError("not_subtitle")
  * when nothing readable survives. */
 export function parseSubtitle(raw: string, extHint?: string): ParsedSub {
-  const text = raw.replace(/^\uFEFF/, "");
+  const text = unescapeNewlines(raw.replace(/^\uFEFF/, ""));
   if (!text.trim()) throw new SubtitleError("not_subtitle");
   const kind = detectKind(text, extHint);
   const normalized = text.replace(/\r\n?/g, "\n");
