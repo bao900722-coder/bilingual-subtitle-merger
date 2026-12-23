@@ -421,6 +421,10 @@
   margin: var(--space-xs) 0 0;
 }
 
+/* The kit's page index stays out of the text until its rail is placed and
+   aligned beside the reading column (an unaligned early paint overlaps prose). */
+.ss-index-nav:not([data-placed]) { visibility: hidden; }
+
 /* The policy documents' item rows (h3 + paragraph) inside the kit's reading sections. */
 .ss-doc-item {
   margin-top: var(--space-s);
@@ -433,8 +437,7 @@
   margin: 0;
   color: var(--text-quiet);
 }
-/* the contact page: the form first, guidance beside it */
-.ss-contact-grid {
+/* the contact page: the form first, guidance beside it */.ss-contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--space-xl);

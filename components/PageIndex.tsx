@@ -50,6 +50,14 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       frame = 0;
       const box = nav.current;
       if (!box || !box.getClientRects().length) return;
+      // Until the webfont has settled the reading grid (and with it the rail's
+      // alignment), keep the index out of the text: an early paint can put it
+      // across the prose. `loadingdone` re-runs this and shows it aligned.
+      if (typeof document !== "undefined" && document.fonts && document.fonts.status !== "loaded") {
+        box.style.visibility = "hidden";
+        delete box.dataset.placed;
+        return;
+      }
       if (track && !track.getClientRects().length) {
         box.style.visibility = "hidden";
         return;
@@ -61,6 +69,9 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
       if (!first || !last) return;
       // The rail is the reading sections' own second column, measured, so the index lines up whatever font it has.
       const grid = box.parentElement;
+      // Hide the index until its rail is aligned to the reading grid's own
+      // columns: an unaligned first paint puts it across the prose (terms, 1440).
+      let aligned = false;
       if (track && grid && host) {
         const style = getComputedStyle(track);
         if (/px\s+\S+px/.test(style.gridTemplateColumns)) {
@@ -75,7 +86,14 @@ export function PageIndex({ indexedPage }: { indexedPage: string }) {
           grid.style.gridTemplateColumns = style.gridTemplateColumns;
           grid.style.columnGap = style.columnGap;
         }
+        aligned = true;
       }
+      if (!aligned) {
+        box.style.visibility = "hidden";
+        delete box.dataset.placed;
+        return;
+      }
+      box.dataset.placed = "1";
       const start = first.getBoundingClientRect().top;
       const end = last.getBoundingClientRect().bottom;
       const top = Math.min(Math.max(stickyTop, start), end - box.offsetHeight);
