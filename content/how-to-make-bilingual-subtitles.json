@@ -1,0 +1,115 @@
+{
+  "title": "How to Make Bilingual Subtitles (Free Tool Guide)",
+  "description": "Make bilingual subtitles by merging two matching subtitle files into one dual-language file with the free browser tool. Step-by-step guide for SRT, VTT and ASS.",
+  "h1": "How to Make Bilingual Subtitles",
+  "heroText": "You make bilingual subtitles by merging two files — one per language — into a single file where every cue carries the original line on top and the second language directly beneath it, inside the same time window. This guide walks you through the whole job: preparing the two files, merging them with the free tool, and checking the result before you deliver it.",
+  "ctas": [
+    {
+      "label": "Open the free merger",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See translation plans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-they-are",
+      "title": "What bilingual subtitles are",
+      "body": "A bilingual subtitle file holds two languages in every cue: the original line on top, the second subtitle line directly beneath it, both inside the same start and end times. No special player is needed — the two lines are simply two lines of text in one cue, so any player that shows subtitles shows both. That makes the format useful in three situations: language learning, where you hear the original and can instantly check what you understood; bilingual publishing, where one video serves a two-language audience; and accessibility, where a viewer reads one language better than they hear the other.",
+      "items": [
+        {
+          "title": "Learning",
+          "body": "Original audio with a line-by-line check in your own language — no pausing to look anything up."
+        },
+        {
+          "title": "Publishing",
+          "body": "One file serves both audiences, so nothing drifts out of sync the way two separate subtitle tracks can."
+        },
+        {
+          "title": "Accessibility",
+          "body": "Viewers who read the second language more comfortably than they hear the first still get the full content."
+        }
+      ]
+    },
+    {
+      "id": "step-1-prepare",
+      "title": "Step 1 — Prepare two files with matching timing",
+      "body": "You need one subtitle file per language, and their timing must match: each cue in the second file should start and end at the same moments as the corresponding cue in the original. When the timing drifts — the second file was retimed for a different cut, or everything starts a beat late — the merger still pairs the cues, but it pairs them by timeline overlap: every line of the second file goes to the original cue its own cue overlaps most. A drift of a fraction of a second usually still lands on the right cue. A drift of several seconds shifts lines onto their neighbours, which is exactly what the preview in the next step is there to catch.",
+      "items": [
+        {
+          "title": "Check before you merge",
+          "body": "Open both files in any text editor and compare the first few timestamps. If they read the same, the merge will be clean."
+        },
+        {
+          "title": "If they don't match",
+          "body": "Fix the offset in the source files first, or retime the second file to the original — merging on top of a known offset only moves the problem into the preview."
+        }
+      ]
+    },
+    {
+      "id": "step-2-merge",
+      "title": "Step 2 — Merge the two files",
+      "body": "Drop both files into [the merger on the homepage](/). It reads the two files, pairs their cues, and shows the result as a paired preview: original on top, second language beneath, cue by cue. Scan the preview, and if a line landed on the wrong cue, reassign it with one click. When every cue reads correctly, export the merged file. The whole run happens locally in your browser — nothing is uploaded anywhere. Here is the same cue before and after:",
+      "items": [
+        {
+          "title": "File A — the original",
+          "body": "00:00:07,200 --> 00:00:09,800 — “We open on the harbour.”"
+        },
+        {
+          "title": "File B — the second language",
+          "body": "00:00:07,200 --> 00:00:09,800 — “Abrimos en el puerto.”"
+        },
+        {
+          "title": "The merged cue",
+          "body": "00:00:07,200 --> 00:00:09,800 — “We open on the harbour.” on the first line, “Abrimos en el puerto.” beneath it."
+        }
+      ]
+    },
+    {
+      "id": "output-formats",
+      "title": "Formats in and out",
+      "body": "The inputs can be mixed: an SRT and a VTT merge together as well as two files of the same kind, so you never have to convert a file just to feed the merger. On the way out you can export as SRT, VTT or ASS — pick whichever your player or platform expects, and keep the same choice across a series so every episode behaves the same."
+    },
+    {
+      "id": "step-3-check",
+      "title": "Step 3 — Check the result before delivery",
+      "body": "Give the finished file two checks before you hand it over. First, the paired preview: scan a few cues at the start, the middle and the end for timing offsets — a slow drift often only shows up well into the file — and for any line sitting under the wrong original. Second, play the exported file in a real player rather than trusting the preview alone: open it in the player your audience will use, step through a handful of cues, and confirm both lines render on screen, in the right order, at the right moments. Two minutes here is the difference between a delivery and a rework.",
+      "items": [
+        {
+          "title": "What to look for in the player",
+          "body": "Both lines visible at once, the original above the translation, and no cue lingering after its shot ends."
+        },
+        {
+          "title": "If something is off",
+          "body": "Go back to the preview, fix the cue, and export again — the fix is one click, so a second pass costs you almost nothing."
+        }
+      ]
+    },
+    {
+      "id": "one-language-only",
+      "title": "If you only have one language",
+      "body": "This guide covers merging two files you already have. The free merger combines languages; it does not create the second one. If you have a single-language file and want each line translated for you instead of supplying the second language yourself, [the paid plans on the pricing page](/pricing/) do exactly that — they translate your file and return it merged with the same timing. Start there when the second language doesn't exist yet; come back to the free merger whenever you hold both languages in your hands."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which output format should I choose for which player?",
+      "answer": "SRT is the safe default — nearly every player and platform accepts it. VTT is the choice for the web, where HTML5 players expect it. ASS suits players that support styled subtitles, when you want control over how the two lines look rather than just what they say."
+    },
+    {
+      "question": "Does the merged file keep the original timing?",
+      "answer": "Yes. Every cue in the merged file carries the original file's start and end times. The second file contributes its text only — the merged file runs on the original's clock, so anything already in sync with your video stays in sync."
+    },
+    {
+      "question": "Why do some lines pair with the wrong cue?",
+      "answer": "Almost always timing drift. The merger attaches each line of the second file to the original cue it overlaps most, so when the second file runs a few seconds late or was cut for a different edit, lines slide onto their neighbours. You'll see it immediately in the paired preview, and one click moves a line to the cue it belongs to."
+    },
+    {
+      "question": "Do I need to install anything or create an account?",
+      "answer": "No. The merger runs in the page itself, works on a phone as well as a desktop, and asks for no sign-in at any point in the merge."
+    }
+  ]
+}

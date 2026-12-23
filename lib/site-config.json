@@ -210,6 +210,17 @@
       "copyContractRef": "copy:10fbc8a709a9d62902f3570aa076f4e706c3f379b1c808a18abdb14b80c51b8b",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/how-to-make-bilingual-subtitles/",
+      "contentKey": "how-to-make-bilingual-subtitles",
+      "role": "guide",
+      "title": "How to Make Bilingual Subtitles (Free Tool Guide)",
+      "description": "Make bilingual subtitles by merging two matching subtitle files into one dual-language file with the free browser tool. Step-by-step guide for SRT, VTT and ASS.",
+      "index": true,
+      "navLabel": "Bilingual subtitle guide",
+      "lastModified": "2026-12-23",
+      "canonical": "/how-to-make-bilingual-subtitles/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Bilingual subtitle guide",
+      "href": "/how-to-make-bilingual-subtitles/"
     }
   ],
   "navGroups": [],
