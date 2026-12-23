@@ -32,13 +32,16 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   const primaryCta = content.ctas.find((cta) => cta.primary) ?? content.ctas[0];
   const secondaryCta = content.ctas.find((cta) => cta !== primaryCta);
   const closing = content.sections.find((section) => section.id === CLOSING_SECTION);
+  // The tool's example pair reads here, below the hero intro and off the
+  // first screen: MergeTool portals its demo into this slot once mounted.
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <HeroTool id="merge" title={content.h1} intro={strip(content.heroText)}>
-          <MergeTool t={t} offer={ENTRY_OFFER} />
+          <MergeTool t={t} offer={ENTRY_OFFER} demoSlot=".ss-tool-demo-slot" />
         </HeroTool>
+        <div className="ss-tool-demo-slot" />
         <div className={content.sections.some((section) => ASIDE_SECTIONS.has(section.id)) ? "ss-band-row" : "ss-band-flow"}>
           {content.sections
             .filter((section) => section.id !== CLOSING_SECTION)

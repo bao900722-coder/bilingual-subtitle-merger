@@ -7,6 +7,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { ToolFrame, PrimaryAction, Fields, Field } from "../Layout";
 import { type PaywallOffer } from "../Paywall";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
@@ -54,7 +55,7 @@ type TrackParse =
 
 type ToolState = "idle" | "working" | "success" | "error";
 
-export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
+export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer; demoSlot?: string }) {
   const [texts, setTexts] = useState({ a: SAMPLE_A, b: SAMPLE_B });
   const [fileNames, setFileNames] = useState<{ a?: string; b?: string }>({});
   const [fileExts, setFileExts] = useState<{ a?: string; b?: string }>({});
@@ -293,6 +294,28 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
           : "unsupported_format"
     : undefined;
 
+  // The example pair reads below the page's hero intro, not inside the tool's
+  // first screen: the home page gives the slot (HomePage's ss-tool-demo-slot,
+  // after ss-hero-intro), and the demo portals into it once mounted. Before
+  // hydration and without JavaScript it stays here, below the tool frame.
+  const [demoTarget, setDemoTarget] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setDemoTarget(demoSlot ? (document.querySelector(demoSlot) as HTMLElement | null) : null);
+  }, [demoSlot]);
+  const demoNode = (
+    <div className="ss-tool-demo">
+      <button
+        type="button"
+        className="ss-quiet ss-example"
+        data-shipsite-example="elephants-dream"
+        onClick={() => void loadExample()}
+      >
+        {t.exampleButton}
+      </button>
+      <p className="ss-example-credit">{t.exampleCredit}</p>
+    </div>
+  );
+
   // The tool's DOM-contract root: QA drives the tool through this
   // data-capability + data-operation frame; the kit's ToolFrame inside
   // carries the working state and mounts the site's event kit.
@@ -412,17 +435,7 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
         />
       ) : null}
     </ToolFrame>
-    <div className="ss-tool-demo">
-      <button
-        type="button"
-        className="ss-quiet ss-example"
-        data-shipsite-example="elephants-dream"
-        onClick={() => void loadExample()}
-      >
-        {t.exampleButton}
-      </button>
-      <p className="ss-example-credit">{t.exampleCredit}</p>
-    </div>
+    {demoTarget ? createPortal(demoNode, demoTarget) : demoNode}
     </section>
   );
 }
