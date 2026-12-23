@@ -6,7 +6,7 @@ import type { NativeRouteProps } from "./registry";
 export function TermsPage({ route, content, config }: NativeRouteProps) {
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <LegalDoc content={content} config={config} />
       </main>

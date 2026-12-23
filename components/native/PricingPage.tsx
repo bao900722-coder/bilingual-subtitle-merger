@@ -18,7 +18,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
   const table = compare?.table;
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-page-title">
           <div className="ss-container">

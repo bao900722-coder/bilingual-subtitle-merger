@@ -13,7 +13,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
   const cannotHelp = content.sections.find((section) => section.id === "what-the-site-cannot-help-with");
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-page-title">
           <div className="ss-container">

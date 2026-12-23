@@ -25,7 +25,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   const secondaryCta = content.ctas.find((cta) => cta !== primaryCta);
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <HeroTool title={content.h1} intro={strip(content.heroText)}>
           <MergeTool t={t} />
