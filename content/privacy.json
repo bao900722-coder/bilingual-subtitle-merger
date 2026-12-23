@@ -1,0 +1,48 @@
+{
+  "title": "Privacy Policy",
+  "description": "How Bilingual Subtitle Merger handles your files and data: free merges never leave your device; paid translations send your subtitle file to our server.",
+  "h1": "Privacy Policy",
+  "heroText": "This site handles two kinds of data very differently: the files you merge, and the account and payment details a paid plan creates. This page states what happens to each.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-merges",
+      "title": "Free merges stay on your device",
+      "body": "When you merge subtitles without paying, the work happens in your browser. Your subtitle files are never uploaded to any server, and closing the tab leaves no trace anywhere but your own device."
+    },
+    {
+      "id": "paid-translations",
+      "title": "Paid translations send your file to us",
+      "body": "A translation is done on our server, so the subtitle file you submit for one is sent to the site's server, processed, and used to produce your merged result. Your subtitle sync and timing data is not used to train any model."
+    },
+    {
+      "id": "payments",
+      "title": "Payments and accounts",
+      "body": "Purchases are handled by our payment processor; it receives the payment data needed to take your payment. We do not see your full card details. If you signed in or bought a plan, we keep your account email so we can recognise your plan and answer your messages."
+    },
+    {
+      "id": "sharing",
+      "title": "Sharing and disclosure",
+      "body": "We share data only with the service providers that run this site and take payments, when the law requires it (a valid legal request), and if the site itself is ever transferred as part of a sale. We never sell your data."
+    },
+    {
+      "id": "contact-page",
+      "title": "Questions",
+      "body": "Write through the [contact form](/contact/) for any request about your data, including deletion. This policy is part of the [Terms of Service](/terms/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}

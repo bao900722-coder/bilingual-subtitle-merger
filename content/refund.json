@@ -1,0 +1,33 @@
+{
+  "title": "Refund Policy",
+  "description": "How refunds work at Bilingual Subtitle Merger: mistaken or duplicate charges are refunded; used plan periods and packs are handled case by case.",
+  "h1": "Refund Policy",
+  "heroText": "We refund charges made in error. Write to us and we will sort it out; this page says how.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Send a message through the [contact form](/contact/) with the charge date, the amount, and the email you paid with. We reply before we take any action, so you always know what will happen to your plan."
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "Mistaken charges, duplicate charges and charges after a cancellation you made in time are refunded in full. A period you used, or a pack you spent, is handled case by case: tell us what went wrong with the result and we will find a fair outcome. Unused pack translations never expire, so there is no time pressure on a pack."
+    },
+    {
+      "id": "cancellations",
+      "title": "Cancellations are not refunds",
+      "body": "Cancelling a subscription stops the next charge. It keeps the plan active until the end of the period you already paid for, and that period itself is not refunded. The full conditions sit in the [Terms of Service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}

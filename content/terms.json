@@ -1,0 +1,43 @@
+{
+  "title": "Terms of Service",
+  "description": "The terms for using Bilingual Subtitle Merger: the free merger, paid translation plans, subscriptions, cancellation and acceptable use.",
+  "h1": "Terms of Service",
+  "heroText": "By using Bilingual Subtitle Merger you agree to these terms. They cover the free merger and the paid plans, and they name what happens if they are broken.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "The service",
+      "body": "The site merges two subtitle files into dual language subtitles, free, on your device. Paid plans add translations done on our server, sold as monthly or yearly subscriptions or as a one-time pack, as described on the [pricing page](/pricing/). Every plan returns a merged file ready for subtitle export in SRT and VTT."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Only merge and translate subtitles you have the right to use. Do not use the service to process material you do not hold rights to, and do not attempt to disrupt or overload the service."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and cancellation",
+      "body": "Subscriptions renew automatically at the plan's price until cancelled. Cancelling stops the next charge and keeps the plan active to the end of the paid period. Pack translations never expire. The first month's introductory price applies to new customers for their first month only."
+    },
+    {
+      "id": "termination",
+      "title": "Breach and termination",
+      "body": "If you breach these terms, we may suspend or end your access, cancel purchased translations without refund in cases of misuse, and decline further support. For billing disputes, see the [refund policy](/refund/)."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as is. We are not liable for lost work if you did not keep a copy of your input files: nothing is uploaded during a free merge, so no backup exists on our side."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bilingual Subtitle Merger"
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "title": "Bilingual Subtitle Merger – Merge Two Subtitle Files Online Free",
+  "description": "Bilingual Subtitle Merger joins two subtitle files into one dual-language file, free in your browser. Check every paired line before you export an SRT or VTT file.",
+  "h1": "Bilingual Subtitle Merger",
+  "heroText": "Drop in one subtitle file per language and this bilingual subtitle merger builds a single file where every original line sits with its translation, free and right in your browser. Before you download anything, a subtitle preview shows each merged pair so you can confirm the timing and fix any line that got matched to the wrong cue. The free merge runs on your own device: no sign-in, no account, nothing uploaded. If you only have one language and want the second one generated, AI translation is sold separately on the [pricing plans](/pricing/).",
+  "ctas": [
+    {
+      "label": "Merge two subtitle files now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Need a translation? See plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the merge works",
+      "body": "Four short steps, all on this page. Nothing travels to a server first, so the only time you spend is the time you spend checking pairs.",
+      "steps": [
+        {
+          "title": "Add your two subtitle files",
+          "body": "Drop one srt file or VTT file per language into the page. Mixing formats is fine: one of each merges just as well as two of the same kind."
+        },
+        {
+          "title": "Check the pairing",
+          "body": "The tool aligns the two files by timing overlap and shows each original line with the second subtitle line it matched in the subtitle preview."
+        },
+        {
+          "title": "Fix any wrong pair",
+          "body": "When a translation landed on the wrong cue, move it to the right one. Each correction is a click, and the preview updates so you can keep scanning."
+        },
+        {
+          "title": "Download the merged file",
+          "body": "Export as SRT or VTT, in the stacked layout: original line on top, translation beneath it, inside one timestamp. The file plays anywhere those formats do."
+        }
+      ]
+    },
+    {
+      "id": "prepare-your-files",
+      "title": "Get your files ready",
+      "body": "A clean merge starts with two clean inputs. These four checks take two minutes and prevent almost every messy result.",
+      "items": [
+        {
+          "title": "Use matching timing",
+          "body": "Both subtitle files should describe the same video, timed to the same version of it. A file made for the theatrical cut will not line up with one made for the TV cut."
+        },
+        {
+          "title": "Keep them in SRT or VTT",
+          "body": "The tool accepts an srt file and a VTT file as input and writes the merged result back in either format. Files in other subtitle formats need converting first."
+        },
+        {
+          "title": "Check the encoding",
+          "body": "Files saved in UTF-8 keep accented letters and non-Latin scripts intact. If your source file shows scrambled characters in a text editor, resave it as UTF-8 before merging."
+        },
+        {
+          "title": "Know which file is which",
+          "body": "Decide before you drop them in which file is the original and which is the second language. The stacked layout puts the first file on top of every pair."
+        }
+      ]
+    },
+    {
+      "id": "see-the-result",
+      "title": "See the merged result first",
+      "body": "The point of the preview is that you never export a file you have not read. Below is what a merged pair looks like once two cues are joined.",
+      "items": [
+        {
+          "title": "Stacked layout",
+          "body": "The default output puts the original line on top and the second subtitle line directly beneath it, inside the same cue. This stacked layout is what players and editors render as standard two-line bilingual subtitles."
+        },
+        {
+          "title": "One cue, two lines",
+          "body": "The merged file keeps the original cue's start and end times, so playback timing never moves. You get two lines of text inside one timestamp instead of two overlapping cues."
+        },
+        {
+          "title": "Export as SRT or VTT",
+          "body": "Download the finished file in the format your player or editing suite expects. Both outputs stay plain text, easy to open and correct later."
+        }
+      ],
+      "table": {
+        "caption": "A merged pair as it appears in the subtitle preview",
+        "columns": [
+          "Timestamp",
+          "Line 1 (original)",
+          "Line 2 (translation)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "00:01:12,400 --> 00:01:15,800",
+              "We need to leave before dawn.",
+              "Nous devons partir avant l'aube."
+            ],
+            "status": "working",
+            "recordKey": "preview-pair-clean",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "00:01:16,100 --> 00:01:19,500",
+              "The roads will be watched.",
+              "Les routes seront surveillées."
+            ],
+            "status": "working",
+            "recordKey": "preview-pair-clean-2",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "00:01:20,000 --> 00:01:23,300",
+              "Take the northern pass.",
+              "Prends le col du nord."
+            ],
+            "status": "working",
+            "recordKey": "preview-pair-clean-3",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "supported-formats",
+      "title": "Subtitle formats in and out",
+      "body": "The tool works with the two subtitle formats most players and platforms consume, and it keeps the merge inside them end to end. You can mix inputs — one srt file and one VTT file merge just as well as two of the same kind — and the output format is your choice, not dictated by the inputs.",
+      "table": {
+        "caption": "Supported subtitle formats",
+        "columns": [
+          "Format",
+          "As input",
+          "As output",
+          "Typical use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "SRT (.srt)",
+              "Yes",
+              "Yes",
+              "The most widely supported subtitle format: video players, YouTube and most editing tools read it."
+            ],
+            "status": "working",
+            "recordKey": "format-srt",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "VTT (.vtt)",
+              "Yes",
+              "Yes",
+              "The Web Video Text Tracks format used by HTML5 video and web players."
+            ],
+            "status": "working",
+            "recordKey": "format-vtt",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "timing-mismatch",
+      "title": "When the two files don't line up",
+      "body": "Two subtitles for the same video are rarely broken at the same points. The tool handles that gap automatically, then lets you correct it visually.",
+      "items": [
+        {
+          "title": "Cue alignment by overlap",
+          "body": "Each cue in the second file is matched to the cue in the first file whose timespan it shares most. This overlap-based cue alignment is the approach other merge tools rely on too, including [AllSubConverter's bilingual merger](https://www.allsubconverter.com/bilingual-merger/) (as of 23 Dec 2026)."
+        },
+        {
+          "title": "Different line breaks are normal",
+          "body": "One file may split a sentence into three cues while the other uses two. Overlap alignment still pairs them sensibly, because the cues share time, not sentence structure."
+        },
+        {
+          "title": "Fix pairs by hand",
+          "body": "Where automation guesses wrong, the subtitle preview shows the mismatch and you move the second subtitle line to the correct cue yourself. One correction takes a click, and you re-check the result immediately."
+        }
+      ]
+    },
+    {
+      "id": "local-processing",
+      "title": "Your files stay on your device",
+      "body": "Both subtitle files are read, aligned, merged and written to the downloadable result entirely on your own device. No sign-in, no usage count, and the file you merge is never uploaded.",
+      "items": [
+        {
+          "title": "You can verify it yourself",
+          "body": "Open your browser's network tab while a merge runs: no file leaves your machine. The merge is ordinary page code doing its work where your files already are."
+        },
+        {
+          "title": "The one thing that is uploaded",
+          "body": "AI translation works differently: it sends your subtitle file's text to the site's server to translate it. That paid option is described plainly on [the pricing page](/pricing/); the free merge has no server step."
+        },
+        {
+          "title": "Where data handling is written down",
+          "body": "How the site treats files, account data and checkout records in both cases is set out in the [privacy policy](/privacy/), not buried in a paragraph here."
+        }
+      ]
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who merges bilingual subtitles",
+      "body": "Bilingual subtitles get made for many reasons, and the tool is built for the people who make them often enough to care about the details.",
+      "items": [
+        {
+          "title": "Subtitlers and translators",
+          "body": "Checking a translation against the original goes faster when the two sit in one file. Merge, scan the pairs, correct the odd mismatch, and send the client one deliverable."
+        },
+        {
+          "title": "Language learners",
+          "body": "A stacked layout with your language above and the language you study beneath turns any video into reading practice, without pausing to open a second file."
+        },
+        {
+          "title": "Content creators",
+          "body": "Releasing a video to two audiences? One merged file serves both without choosing between them or doubling your upload metadata."
+        },
+        {
+          "title": "Fan subtitlers",
+          "body": "Volunteer teams shipping a bilingual release need the pair checked line by line. The preview is exactly that check, done before export."
+        }
+      ]
+    },
+    {
+      "id": "need-translation",
+      "title": "Only have one language?",
+      "body": "Merging needs two files, and merging itself will always stay free. When you have just the original, the second language has to be created, and that is the one thing on this site that costs money.",
+      "items": [
+        {
+          "title": "The paid plans",
+          "body": "The Translator plan is $6.99 a month for 30 translations a month, and your first month is $3.99 as a new customer. Full plan details and limits sit on [the pricing page](/pricing/), and the [terms of service](/terms/) carry the billing conditions."
+        },
+        {
+          "title": "Why translation is not free",
+          "body": "Translation is what competitors in this space charge for: [SubtitleFlow's pricing](https://subtitleflow.com/pricing) (as of 23 Dec 2026) starts its paid plans there. The free merge stays free without subsidising anything else."
+        }
+      ]
+    },
+    {
+      "id": "start-merging",
+      "title": "Merge two subtitle files now",
+      "body": "Scroll back up, drop in both files, and read the pairs before you export."
+    }
+  ]
+}
