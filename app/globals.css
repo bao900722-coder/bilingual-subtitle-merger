@@ -671,6 +671,14 @@
 /* Pricing plan cards: each card's checkout fills the card's foot; the struck
    regular price sits beside the intro price. */
 .ss-plan-cta { width: 100%; }
+  .ss-plan-soon {
+    width: 100%;
+    margin: 0;
+    padding: .65rem 0;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--ss-muted, #5b6472);
+  }
 .ss-plan-was { color: var(--text-soft); font-weight: 400; }
 .ss-run-progress { display: grid; gap: 8px; }
 

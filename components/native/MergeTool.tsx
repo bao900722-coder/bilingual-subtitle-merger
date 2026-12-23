@@ -8,7 +8,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ToolFrame, PrimaryAction, Fields, Field } from "../Layout";
-import { OfferCard, type PaywallOffer } from "../Paywall";
+import { type PaywallOffer } from "../Paywall";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import {
   FREE_LIMITS,
@@ -54,7 +54,7 @@ type TrackParse =
 
 type ToolState = "idle" | "working" | "success" | "error";
 
-export function MergeTool({ t, offer }: { t: UiStrings; offer?: PaywallOffer }) {
+export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
   const [texts, setTexts] = useState({ a: SAMPLE_A, b: SAMPLE_B });
   const [fileNames, setFileNames] = useState<{ a?: string; b?: string }>({});
   const [fileExts, setFileExts] = useState<{ a?: string; b?: string }>({});
@@ -64,25 +64,8 @@ export function MergeTool({ t, offer }: { t: UiStrings; offer?: PaywallOffer }) 
   const [format, setFormat] = useState<SubKind>("srt");
   const [tolerance, setTolerance] = useState<"auto" | "strict">("auto");
   const [urls, setUrls] = useState<{ srt: string; vtt: string; ass: string } | null>(null);
-  const [payReady, setPayReady] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const parsedRef = useRef<{ a: ParsedSub; b: ParsedSub } | null>(null);
-
-  // Selling gate: the result-moment offer renders only when the checkout can
-  // actually run — the Worker reports its payment keys bound and selling on.
-  // On a static export (no Worker) the fetch fails and no offer renders.
-  useEffect(() => {
-    let live = true;
-    fetch("/api/pay/status")
-      .then((response) => (response.ok ? (response.json() as Promise<{ selling?: boolean; keysBound?: boolean }>) : null))
-      .then((status) => {
-        if (live) setPayReady(Boolean(status?.selling && status?.keysBound));
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
@@ -399,7 +382,10 @@ export function MergeTool({ t, offer }: { t: UiStrings; offer?: PaywallOffer }) 
           urls={urls}
           onFix={applyFix}
           onDownloadAgain={mergeAgain}
-          payOffer={payReady && offer ? offer : null}
+          /* Free-first launch: nothing is for sale yet, so the paywall's
+             checkout card never shows on the tool (owner-accounts.md
+             free-first rule). Turn this back on when payments go live. */
+          payOffer={null}
         />
       ) : null}
     </ToolFrame>
@@ -603,14 +589,7 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain, payOffer 
           ))}
         </div>
       ) : null}
-      {payOffer ? (
-        <OfferCard
-          moment="result"
-          offer={payOffer}
-          title={t.offerTitle}
-          bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
-        />
-      ) : null}
+      {/* Free-first launch: the paid offer card is off until payments go live. */}
       <button type="button" className="ss-quiet" onClick={onDownloadAgain}>
         {t.mergeAgain}
       </button>

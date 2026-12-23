@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-23 · This site launches free-first: publicSalesAllowed=false (freeFirstLaunch reason no_domain; only Waffo TEST keys exist, no live keys). It shows no sign-in control anywhere (SiteChrome gates AccountArea off when publicSale — why: owner-accounts.md free-first rule + lib/site-config.json freeFirstLaunch; the build check (free_first_entry_points) refuses a Sign in or checkout control, and creating products/prices/webhook while sales are paused violates the payments rules. (from run_65f4a53a-eda)
 
 ## Open issues
 _(none yet)_

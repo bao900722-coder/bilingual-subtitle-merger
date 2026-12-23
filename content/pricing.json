@@ -12,10 +12,7 @@
     {
       "label": "Buy a 10-File Pack",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-10",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [

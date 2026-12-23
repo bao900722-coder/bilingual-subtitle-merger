@@ -6,19 +6,8 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
-import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
-
-/** The paid plans' names as the account area shows them, from the strings. */
-const planNames: Record<string, string> = {
-  translator: "Translator",
-  "translator-annual": "Translator (yearly)",
-  studio: "Studio",
-  "studio-annual": "Studio (yearly)",
-  "pack-10": "10-File Pack",
-  free: "Free",
-};
 
 /** The current path, from the router when available, else the page's currentPath prop; trailing slashes normalized so hrefs compare cleanly. */
 function currentPathOf(pathname: string | null, currentPath?: string): string {
@@ -47,12 +36,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </a>
         ))}
         actions={
-          config.publicSalesAllowed === false ? null : (
-            /* Free-first launch: this site sells nothing yet (site-config
-               publicSalesAllowed false), so no sign-in or account control
-               shows at all — owner-accounts.md free-first rule. */
-            <AccountArea planName={(planId) => planNames[planId] ?? planId} pricingHref="/pricing/" />
-          )
+          /* Free-first launch: this site sells nothing yet (site-config
+             publicSalesAllowed false), so no sign-in or account control
+             shows at all — owner-accounts.md free-first rule. */
+          null
         }
         menuLabel={t.menuOpen}
       />

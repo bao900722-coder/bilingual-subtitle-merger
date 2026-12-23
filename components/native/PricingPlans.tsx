@@ -3,12 +3,14 @@
 // The pricing page's plan cards, composed from the page's approved copy: Free,
 // the two subscription tiers (Translator featured, Studio) switched together
 // by one billing toggle between their monthly and yearly states, and the
-// one-time 10-File Pack. The buy buttons render from /api/pay/status: with the
-// payment keys bound and the plans catalogued, every paid card links its own
-// checkout; without them no checkout control is shown at all. Every price is
-// the pricing contract's own number, the Translator card leading with the
-// entry offer ($3.99 first month, then $6.99 a month).
-import { useEffect, useState, type ReactNode } from "react";
+// one-time 10-File Pack. The site launches free first (site-config
+// publicSalesAllowed false): the paid plans stay on the page with their
+// contract prices, but nothing is for sale today, so each paid card shows
+// "Coming soon" instead of a checkout control. When payments go live, these
+// become the plans' own checkout links. Every price is the pricing contract's
+// own number, the Translator card leading with the entry offer ($3.99 first
+// month, then $6.99 a month).
+import { useState, type ReactNode } from "react";
 import { inline } from "../Layout";
 import { uiStringsFor, formatMessage } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
@@ -44,42 +46,19 @@ export function PricingPlans({
 }) {
   const t = uiStringsFor(language);
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
-  const [selling, setSelling] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/pay/status")
-      .then((r) => (r.ok ? (r.json() as Promise<{ ready?: boolean }>) : { ready: false }))
-      .then((s) => {
-        if (alive) setSelling(Boolean(s.ready));
-      })
-      .catch(() => {
-        if (alive) setSelling(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
   const items = plans.items ?? [];
   const translator = items[0];
   const translatorYearly = items[1];
   const studio = items[2];
   const studioYearly = items[3];
   const pack = items[4];
-  const checkout = (plan: string, offer: string, label: string) =>
-    selling ? (
-      <a
-        className="ss-primary ss-plan-cta"
-        href={`/api/pay/checkout?plan=${encodeURIComponent(plan)}`}
-        data-shipsite-checkout=""
-        data-product={plan}
-        data-shipsite-cta=""
-        data-shipsite-moment="page"
-        data-shipsite-offer={offer}
-        rel="nofollow"
-      >
-        {label}
-      </a>
-    ) : null;
+  // Free-first launch: no checkout control anywhere. Each paid card keeps its
+  // prices and shows that buying opens later, per the free-first rule.
+  const checkout = (plan: string, offer: string, label: string) => (
+    <p className="ss-plan-soon" data-plan={plan} data-offer={offer}>
+      {label} — Coming soon
+    </p>
+  );
   return (
     <section id={plans.id}>
       <div className="ss-plans-head">
@@ -153,7 +132,7 @@ export function PricingPlans({
           </p>
           <p className="ss-plan-note">{formatMessage(t.packPerFileNote, { price: "$0.70" })}</p>
           <p className="ss-plan-body">{planInline(pack?.body ?? "")}</p>
-          {packCta ? checkout(packCta.plan, "pack-10", packCta.label) : null}
+          {checkout("pack-10", "pack-10", packCta?.label ?? "Buy a 10-File Pack")}
         </article>
       </div>
     </section>
