@@ -47,6 +47,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
                   <caption>{table.caption}</caption>
                   <thead>
                     <tr>
+                      <th scope="col" />
                       {table.columns.map((column) => (
                         <th scope="col" key={column}>
                           {column}

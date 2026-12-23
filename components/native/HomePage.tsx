@@ -1,9 +1,10 @@
-// The home page, composed to the approved comp: the merge tool is the first
-// screen (HeroTool holds the one headline line and the tool; its intro reads
-// below), the material then flows in one reading column with three trust
-// panels set beside it, and the page closes back at the tool. Sections come
-// from content/home.json in the array's order; the comp's row is a layout on
-// that order, not a re-ordering.
+// The home page: the merge tool is the first screen (HeroTool holds the one
+// headline line and the tool; its intro reads below), the material then flows
+// in one reading column, and the page closes back at the tool. Sections come
+// from content/home.json in the array's order. When copy ever sets aside
+// panels again (ASIDE_SECTIONS below), they return to the comp's row layout;
+// with none, the row would only reserve an empty side column, so the page
+// stays one column.
 import { HeroTool, Section, Points, Cards, Closing, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { MergeTool } from "./MergeTool";
@@ -21,7 +22,7 @@ function stripUnroutedLinks(text: string, routes: readonly string[]): string {
 
 // The approved comp sets these three beside the reading column; the rest of
 // the sections flow in the column and the closing comes after the row.
-const ASIDE_SECTIONS = new Set(["timing-mismatch", "local-processing", "need-translation"]);
+const ASIDE_SECTIONS = new Set<string>([]);
 const CLOSING_SECTION = "start-merging";
 
 export function HomePage({ route, content, config }: NativeRouteProps) {
@@ -38,7 +39,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <HeroTool id="merge" title={content.h1} intro={strip(content.heroText)}>
           <MergeTool t={t} offer={ENTRY_OFFER} />
         </HeroTool>
-        <div className="ss-band-row">
+        <div className={content.sections.some((section) => ASIDE_SECTIONS.has(section.id)) ? "ss-band-row" : "ss-band-flow"}>
           {content.sections
             .filter((section) => section.id !== CLOSING_SECTION)
             .map((section) => (
@@ -145,27 +146,28 @@ function HomeSection({ section, content, t, strip, primaryCta, secondaryCta, pla
 function FactTable({ table, t }: { table: PageTable; t: UiStrings }) {
   return (
     <>
-      <table className="ss-table">
-        {table.caption ? <caption>{table.caption}</caption> : null}
-        <thead>
-          <tr>
-            <th scope="col" className="ss-col-blank" />
-            {(table.columns ?? []).map((column) => (
-              <th scope="col" key={column}>{column}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {(table.rows ?? []).map((row, index) => (
-            <tr key={index}>
-              <th scope="row">{row.cells[0]}</th>
-              {(row.cells.slice(1) ?? []).map((cell, cellIndex) => (
-                <td key={cellIndex}>{cell}</td>
+      <div className="ss-scroll">
+        <table className="ss-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {(table.columns ?? []).map((column) => (
+                <th scope="col" key={column}>{column}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {(table.rows ?? []).map((row, index) => (
+              <tr key={index}>
+                <th scope="row">{row.cells[0]}</th>
+                {(row.cells.slice(1) ?? []).map((cell, cellIndex) => (
+                  <td key={cellIndex}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {table.lastCheckedAt ? (
         <p className="ss-table-note">
           <time dateTime={table.lastCheckedAt}>{formatMessage(t.lastChecked, { date: table.lastCheckedAt })}</time>

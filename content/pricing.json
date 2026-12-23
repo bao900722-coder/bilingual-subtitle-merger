@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Translator",
-          "body": "$3.99 for your first month, ~~$6.99~~, then $6.99/mo. 30 translations a month. For a channel that localizes a few videos each month."
+          "body": "30 translations a month. For a channel that localizes a few videos each month."
         },
         {
           "title": "Translator yearly",
@@ -31,7 +31,7 @@
         },
         {
           "title": "Studio",
-          "body": "$14.99/mo. 120 translations a month. For teams producing dual language subtitles in volume."
+          "body": "120 translations a month. For teams producing dual language subtitles in volume."
         },
         {
           "title": "Studio yearly",
@@ -58,11 +58,11 @@
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$6.99/mo (first month $3.99)",
-              "$14.99/mo",
-              "$7 once"
+              "Billing",
+              "Free forever",
+              "Monthly or yearly",
+              "Monthly or yearly",
+              "One-time, never expire"
             ],
             "status": "working",
             "recordKey": "cmp-price",

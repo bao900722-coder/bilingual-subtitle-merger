@@ -122,9 +122,9 @@ const primary = {
   lastChecked: "Checked {date}",
   priceThen: "then {amount} a month",
   packPerFileNote: "{price} per file",
-  buyTranslatorIntro: "Start Translator — $3.99 first month",
+  buyTranslatorIntro: "Start Translator",
   buyTranslatorYearly: "Translator yearly — $69",
-  buyStudioMonthly: "Start Studio — $14.99 a month",
+  buyStudioMonthly: "Start Studio",
   buyStudioYearly: "Studio yearly — $149",
   // Result-moment paywall card (the pricing contract's entry offer)
   offerTitle: "Only have one language file?",

@@ -367,14 +367,6 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
         />
       </div>
       <div className="ss-run">
-        <button
-          type="button"
-          className="ss-quiet ss-example"
-          data-shipsite-example="elephants-dream"
-          onClick={() => void loadExample()}
-        >
-          {t.exampleButton}
-        </button>
         <PrimaryAction
           data-jtbd-action="merge"
           onClick={runMerge}
@@ -404,7 +396,6 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
             {toolError.message}
           </p>
         ) : null}
-        <p className="ss-example-credit">{t.exampleCredit}</p>
       </div>
       {result ? (
         <ResultView
@@ -421,6 +412,17 @@ export function MergeTool({ t }: { t: UiStrings; offer?: PaywallOffer }) {
         />
       ) : null}
     </ToolFrame>
+    <div className="ss-tool-demo">
+      <button
+        type="button"
+        className="ss-quiet ss-example"
+        data-shipsite-example="elephants-dream"
+        onClick={() => void loadExample()}
+      >
+        {t.exampleButton}
+      </button>
+      <p className="ss-example-credit">{t.exampleCredit}</p>
+    </div>
     </section>
   );
 }
