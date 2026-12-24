@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-23 · This site launches free-first: publicSalesAllowed=false (freeFirstLaunch reason no_domain; only Waffo TEST keys exist, no live keys). It shows no sign-in control anywhere (SiteChrome gates AccountArea off when publicSale — why: owner-accounts.md free-first rule + lib/site-config.json freeFirstLaunch; the build check (free_first_entry_points) refuses a Sign in or checkout control, and creating products/prices/webhook while sales are paused violates the payments rules. (from run_65f4a53a-eda)
 
 ## Open issues
+- 2026-12-24 · QA keeps finding: commerce:free-first-residue:/ — this site launches free first (sign-in and payments are not connected yet), but / still offers a Sign in control (data-shipsite-google-login ×1). Remove them from the pag — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0680d8a6-15c-infra-qa)
 - 2026-12-24 · Sign-in waits on the owner only: the new Google OAuth client must list the Authorized redirect URIs, then the OAuth Client Secret re-saves in Studio. URIs = <origin>/api/auth/google/callback for subtitlemerger.online (+w — why: Owner request orq_rgb3e7ni2o (redirect_uri_missing on secret save); Worker bindings checked 2026-12-24 show secret_text:GOOGLE_CLIENT_ID on both, no GOOGLE_CLIENT_SECRET; redirect_uri derived from backend/api.mjs:162. (from run_99f21e59-fc5)
 
 ## Lessons

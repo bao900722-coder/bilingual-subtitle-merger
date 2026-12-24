@@ -860,6 +860,3 @@
   font-weight: 600;
   font-size: 14px;
 }
-/* The header's account area: rendered in the drawer's link list for the phone menu,
-   hidden inside the desktop nav row where .ss-header-actions already carries it. */
-.ss-header-nav .ss-header-account-drawer { display: none; }
