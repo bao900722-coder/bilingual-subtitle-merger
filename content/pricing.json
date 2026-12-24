@@ -1,5 +1,5 @@
 {
-  "title": "Pricing – Free Merger, Paid Translation Plans",
+  "title": "Subtitle Merger Pricing – Free Merger, Paid Translation Plans",
   "description": "Merging two subtitle files is free and runs on your device. Plans start at $6.99 a month for 30 translations, or a $7 pack of 10 that never expire.",
   "h1": "Simple pricing",
   "heroText": "The merger is free: merge subtitles on your own device with no sign-in and nothing uploaded. The paid plans are for the second step — when you want each line translated for you instead of supplying the second language yourself.",
@@ -104,8 +104,7 @@
             "recordKey": "cmp-local",
             "observedAt": "2026-12-23"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {

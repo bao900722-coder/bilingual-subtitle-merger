@@ -678,6 +678,9 @@
 /* The run row: one primary control with its states (idle/ready/working). */
 .ss-run { display: grid; gap: 10px; margin-top: 2px; }
 .ss-run > .ss-primary { width: 100%; }
+/* The run control is a button, not a banner: normal control height at every
+   state (the hero keeps the kit's 3.5rem control size, not taller). */
+.ss-run .ss-action .ss-primary { padding-block: 0.5rem; }
 
 /* Pricing plan cards: each card's checkout fills the card's foot; the struck
    regular price sits beside the intro price. */
@@ -692,6 +695,21 @@
   }
 .ss-plan-was { color: var(--text-soft); font-weight: 400; }
 .ss-run-progress { display: grid; gap: 8px; }
+
+/* With the result on the page the whole merge loop fits one desktop viewport
+   (P4): inputs and upload zones fold down, the preview keeps a smaller
+   window, the download row and "clear" stay inside the fold. Rest state and
+   every other tool keep their full sizes. */
+.ss-tool-scope[data-state="success"] .ss-sub-input { min-height: 0; height: 84px; }
+.ss-tool-scope[data-state="success"] .ss-drop { min-height: 0; }
+.ss-tool-scope[data-state="success"] .ss-result-title { margin: 12px 0 8px; }
+.ss-tool-scope[data-state="success"] .cue-preview { max-height: 128px; }
+.ss-tool-scope[data-state="success"] .ss-preview-more,
+.ss-tool-scope[data-state="success"] .ss-stats,
+.ss-tool-scope[data-state="success"] .ss-stats-note { margin: 8px 0 0; }
+.ss-tool-scope[data-state="success"] .ss-down { margin-top: 8px; }
+.ss-tool-scope[data-state="success"] .ss-down-chip { padding: 8px 16px; }
+.ss-tool-scope[data-state="success"] .ss-quiet { padding: 6px 2px; margin-top: 2px; }
 
 /* Pasted subtitle text (one textarea per track). */
 .ss-sub-input {
