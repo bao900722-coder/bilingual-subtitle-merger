@@ -453,6 +453,44 @@
   text-underline-offset: 0.15em;
 }
 
+/* One reading measure across the site: prose and the narrower intros join
+   the same 48rem column, so right edges stop jumping between blocks and no
+   reading line runs past about 90 characters. Legal pages keep their own
+   book measure (.ss-legal p outranks this rule). */
+.ss-flow > :where(p, ul, ol, dl, blockquote),
+.ss-hero-intro > :where(p, ul),
+.ss-page-title p,
+.ss-section-lead {
+  max-inline-size: min(var(--ss-measure), 48rem);
+}
+/* Headings take the kit's lead width, not the full container. */
+.ss-page-title h1 {
+  max-inline-size: var(--ss-lead);
+}
+
+/* The tool example's visible answer: the sample output is shown in place,
+   not only reachable through the example button, and labelled apart from
+   the visitor's own actions. */
+.ss-example-output {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-s);
+}
+.ss-example-output figcaption {
+  margin: 0 0 var(--space-xs);
+  color: var(--text-quiet);
+  font-size: 13px;
+}
+.ss-example-output pre {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* ---- inner pages: title band, documents, contact, pricing ---- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -876,6 +914,7 @@
   color: var(--text-quiet);
   font-size: 13px;
   line-height: 1.5;
+  max-inline-size: 60ch;
 }
 
 /* Low-confidence pairs (drift over 350 ms): a flag on the pair row and a note above the preview. */

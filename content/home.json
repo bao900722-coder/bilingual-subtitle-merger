@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the merge works",
-      "body": "Four short steps, all on this page. Nothing travels to a server first, so the only time you spend is the time you spend checking pairs.",
+      "body": "Four short steps, all on this page. Nothing travels to a server first, so the only time you spend is the time you spend checking pairs. Unlike a converter that re-times your file, this bilingual subtitle merger keeps the original timestamps exactly, so the merged pair drops into the same player without re-syncing.",
       "steps": [
         {
           "title": "Add your two subtitle files",
@@ -162,7 +162,27 @@
     {
       "id": "timing-mismatch",
       "title": "When the two files don't line up",
-      "body": "Two subtitles for the same video are rarely broken at the same points. The tool handles that gap automatically, then lets you correct it visually.",
+      "body": "Two subtitles for the same video are rarely broken at the same points. Because this bilingual subtitle merger pairs cues by shared time rather than by line numbers, the small drift between two releases of the same cut absorbs itself — and a cue it cannot place, you correct visually in the preview.",
+      "table": {
+        "caption": "One sentence, two cue splits — overlap alignment still pairs them",
+        "columns": ["English file", "Second-language file", "What the merger does"],
+        "rows": [
+          {
+            "cells": [
+              "00:00:41,000 --> 00:00:44,500 — the whole sentence in one cue",
+              "00:00:41,200 --> 00:00:42,900 — the sentence's first half",
+              "Paired: 1.7 s of shared time, the most of any cue in the file"
+            ]
+          },
+          {
+            "cells": [
+              "(the same English cue continues)",
+              "00:00:43,000 --> 00:00:44,400 — the sentence's second half",
+              "Also paired into that cue, stacked beneath the first half"
+            ]
+          }
+        ]
+      },
       "items": [
         {
           "title": "Cue alignment by overlap",
@@ -181,7 +201,17 @@
     {
       "id": "local-processing",
       "title": "Your files stay on your device",
-      "body": "Both subtitle files are read, aligned, merged and written to the downloadable result entirely on your own device. No sign-in, no usage count, and the file you merge is never uploaded.",
+      "body": "Both subtitle files are read, aligned, merged and written to the downloadable result entirely on your own device. No sign-in, no usage count, and the file you merge is never uploaded. The bilingual subtitle merger is ordinary page code: the table below is the whole story, and only the paid AI translation ever reaches a server.",
+      "table": {
+        "caption": "Where each step of a merge runs",
+        "columns": ["Step", "Where it runs", "What leaves your device"],
+        "rows": [
+          { "cells": ["Read the two files", "Your browser", "Nothing"] },
+          { "cells": ["Pair cues by shared time", "Your browser", "Nothing"] },
+          { "cells": ["Merge and write the result", "Your browser", "Nothing"] },
+          { "cells": ["AI translation (paid option)", "The site's server", "The subtitle text only"] }
+        ]
+      },
       "items": [
         {
           "title": "You can verify it yourself",

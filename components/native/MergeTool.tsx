@@ -41,6 +41,15 @@ const SAMPLE_B = "1\n00:00:01,000 --> 00:00:03,000\nHola mundo\n\n2\n00:00:04,00
 
 const PREVIEW_ROWS = 2;
 
+/** The example control's visible answer: the real pipeline on the spec's
+ * sample pair, truncated to its first merged cues, so the sample shows what
+ * a merge returns before it is pressed. */
+const SAMPLE_RESULT = (() => {
+  const a = parseSubtitle(SAMPLE_A);
+  const b = parseSubtitle(SAMPLE_B);
+  return renderSrt(pairTracks(a.cues, b.cues, TOLERANCE_AUTO)).trim().split("\n\n").slice(0, 2).join("\n\n");
+})();
+
 /** Pairs matched with more drift than this carry the low-confidence flag (PRD s2). */
 const LOW_CONFIDENCE_MS = 350;
 
@@ -315,6 +324,10 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
         {t.exampleButton}
       </button>
       <p className="ss-example-credit">{t.exampleCredit}</p>
+      <figure className="ss-example-output" data-demo-result>
+        <figcaption>{t.exampleOutputLabel}</figcaption>
+        <pre>{SAMPLE_RESULT}</pre>
+      </figure>
     </div>
   );
 

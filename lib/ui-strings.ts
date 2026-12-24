@@ -70,6 +70,7 @@ const primary = {
   exampleButton: "Try a real example pair",
   exampleCredit:
     "Example: “Elephants Dream” © Blender Foundation, subtitles from Wikimedia Commons TimedText (CC BY-SA).",
+  exampleOutputLabel: "Sample output — the first merged cues the tool returns",
   exampleFailed: "The example could not be loaded — check the connection and try again.",
   lowconfMark: "These lines matched with {ms} ms of timing drift",
   lowconfNote: "{count} pairs matched with more than 350 ms of timing drift — check them below.",

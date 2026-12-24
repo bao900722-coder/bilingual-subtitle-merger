@@ -124,10 +124,13 @@ function HomeSection({ section, content, t, strip, primaryCta, secondaryCta, pla
       );
     case "see-the-result":
     case "supported-formats":
+    case "timing-mismatch":
+    case "local-processing":
       return (
         <Section id={section.id} title={section.title} lead={strip(section.body)} className={placement}>
           {section.id === "see-the-result" ? <Points items={points} /> : null}
           {section.table ? <FactTable table={section.table} t={t} /> : null}
+          {section.id === "timing-mismatch" || section.id === "local-processing" ? <Points items={points} /> : null}
         </Section>
       );
     case "start-merging":
