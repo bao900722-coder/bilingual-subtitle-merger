@@ -14,10 +14,11 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-24 · 2026-12-24 owner asked to connect Google sign-in: the header shows the Google sign-in entry (data-shipsite-google-login → GET /api/auth/google/start; AccountArea in SiteChrome), which supersedes the earlier free-first "n — why: Owner chat orq_r1d6l8i1k3 ("接谷歌登录") and orq_rsip6e2msy ("显示的是不需要登录啊，需要接进来啊"); backend/api.mjs already served /api/auth/google/start→callback. (from run_7f5b33d7-7e9)
 - 2026-12-23 · This site launches free-first: publicSalesAllowed=false (freeFirstLaunch reason no_domain; only Waffo TEST keys exist, no live keys). It shows no sign-in control anywhere (SiteChrome gates AccountArea off when publicSale — why: owner-accounts.md free-first rule + lib/site-config.json freeFirstLaunch; the build check (free_first_entry_points) refuses a Sign in or checkout control, and creating products/prices/webhook while sales are paused violates the payments rules. (from run_65f4a53a-eda)
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · Sign-in waits on the owner only: the new Google OAuth client must list the Authorized redirect URIs, then the OAuth Client Secret re-saves in Studio. URIs = <origin>/api/auth/google/callback for subtitlemerger.online (+w — why: Owner request orq_rgb3e7ni2o (redirect_uri_missing on secret save); Worker bindings checked 2026-12-24 show secret_text:GOOGLE_CLIENT_ID on both, no GOOGLE_CLIENT_SECRET; redirect_uri derived from backend/api.mjs:162. (from run_99f21e59-fc5)
 
 ## Lessons
 - 2026-12-24 · TRANSLATION_API_BASE 在 wrangler.toml 是普通 var（不是 secret），对它 wrangler secret put 会报 binding 冲突 10053；后端现已优先读 owner 的 LLM_BASE_URL/LLM_API_KEY/LLM_MODEL secrets。下个 release 部署后要 wrangler secret delete TRANSLATION_API_KEY 和 T — why: check_site_setup 判 TRANSLATION_API_KEY 为 owner 未添加的名字；但线上版仍读 TRANSLATION_API_*，release 上线前删掉会让 live 翻译断 key，必须部署后再删。 (from run_eb1d16f1-ce1)
