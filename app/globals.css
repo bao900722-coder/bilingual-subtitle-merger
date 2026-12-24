@@ -824,6 +824,10 @@
 }
 .ss-example:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
 .ss-example:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Phone: the example is the demo's main control — keep it comfortably tappable and obvious. */
+@media (max-width: 720px) {
+  .ss-example { min-height: 44px; padding: 10px 18px; }
+}
 .ss-example-credit {
   margin: 0;
   color: var(--text-quiet);

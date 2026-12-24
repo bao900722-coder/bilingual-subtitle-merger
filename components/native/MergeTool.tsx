@@ -212,6 +212,8 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
     parsedRef.current = null;
   };
 
+  const altFormats = (["srt", "vtt", "ass"] as SubKind[]).filter((kind) => kind !== format);
+
   /** A tolerance change re-pairs the loaded tracks at once, so the result follows the setting. */
   const changeTolerance = (value: "auto" | "strict") => {
     setTolerance(value);
@@ -334,31 +336,45 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
       error={frameError}
       optionsLabel={t.moreOptionsLabel}
       options={
-        <Fields columns={2}>
-          <Field label={t.outputFormatLabel} htmlFor="merge-format">
-            <select
-              id="merge-format"
-              className="ss-tool-select"
-              value={format}
-              onChange={(event) => setFormat(event.target.value as SubKind)}
-            >
-              <option value="srt">{t.formatSrt}</option>
-              <option value="vtt">{t.formatVtt}</option>
-              <option value="ass">{t.formatAss}</option>
-            </select>
-          </Field>
-          <Field label={t.toleranceLabel} htmlFor="merge-tolerance">
-            <select
-              id="merge-tolerance"
-              className="ss-tool-select"
-              value={tolerance}
-              onChange={(event) => changeTolerance(event.target.value === "strict" ? "strict" : "auto")}
-            >
-              <option value="auto">{t.toleranceAuto}</option>
-              <option value="strict">{t.toleranceStrict}</option>
-            </select>
-          </Field>
-        </Fields>
+        <>
+          <Fields columns={2}>
+            <Field label={t.outputFormatLabel} htmlFor="merge-format">
+              <select
+                id="merge-format"
+                className="ss-tool-select"
+                value={format}
+                onChange={(event) => setFormat(event.target.value as SubKind)}
+              >
+                <option value="srt">{t.formatSrt}</option>
+                <option value="vtt">{t.formatVtt}</option>
+                <option value="ass">{t.formatAss}</option>
+              </select>
+            </Field>
+            <Field label={t.toleranceLabel} htmlFor="merge-tolerance">
+              <select
+                id="merge-tolerance"
+                className="ss-tool-select"
+                value={tolerance}
+                onChange={(event) => changeTolerance(event.target.value === "strict" ? "strict" : "auto")}
+              >
+                <option value="auto">{t.toleranceAuto}</option>
+                <option value="strict">{t.toleranceStrict}</option>
+              </select>
+            </Field>
+          </Fields>
+          {result && urls ? (
+            <div className="ss-down">
+              {altFormats.map((kind) => (
+                <a className="ss-down-chip ss-down-alt" key={kind} href={urls[kind]} download={`bilingual.${kind}`}>
+                  {formatMessage(t.downloadAlt, { name: `bilingual.${kind}` })}
+                </a>
+              ))}
+              <button type="button" className="ss-quiet ss-again" onClick={mergeAgain}>
+                {t.mergeAgain}
+              </button>
+            </div>
+          ) : null}
+        </>
       }
     >
       <div className="ss-pair">
@@ -427,7 +443,6 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
           format={format}
           urls={urls}
           onFix={applyFix}
-          onDownloadAgain={mergeAgain}
           /* Free-first launch: nothing is for sale yet, so the paywall's
              checkout card never shows on the tool (owner-accounts.md
              free-first rule). Turn this back on when payments go live. */
@@ -532,13 +547,11 @@ type ResultViewProps = {
   format: SubKind;
   urls: { srt: string; vtt: string; ass: string } | null;
   onFix: (pairs: Pair[]) => void;
-  onDownloadAgain: () => void;
   payOffer: PaywallOffer | null;
 };
 
-function ResultView({ t, result, format, urls, onFix, onDownloadAgain, payOffer }: ResultViewProps) {
+function ResultView({ t, result, format, urls, onFix, payOffer }: ResultViewProps) {
   const { pairs, stats } = result;
-  const others: SubKind[] = (["srt", "vtt", "ass"] as SubKind[]).filter((kind) => kind !== format);
   const lowConfCount = pairs.filter(
     (pair) => pair.main && pair.second && Math.abs(pair.driftMs ?? 0) > LOW_CONFIDENCE_MS,
   ).length;
@@ -628,24 +641,15 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain, payOffer 
           {t.fixHint}
         </p>
       ) : null}
-      {/* The actions share one row so the whole loop keeps to one desktop
-          screen (P4). */}
+      {/* The primary download keeps the whole loop on one desktop screen
+          (P4); the alternate formats and "start over" live in the collapsed
+          "More options" block above. */}
       <div className="ss-down">
         {urls ? (
-          <>
-            <a className="ss-down-chip" href={urls[format]} download={`bilingual.${format}`}>
-              {formatMessage(t.download, { name: `bilingual.${format}` })}
-            </a>
-            {others.map((kind) => (
-              <a className="ss-down-chip ss-down-alt" key={kind} href={urls[kind]} download={`bilingual.${kind}`}>
-                {formatMessage(t.downloadAlt, { name: `bilingual.${kind}` })}
-              </a>
-            ))}
-          </>
+          <a className="ss-down-chip" href={urls[format]} download={`bilingual.${format}`}>
+            {formatMessage(t.download, { name: `bilingual.${format}` })}
+          </a>
         ) : null}
-        <button type="button" className="ss-quiet ss-again" onClick={onDownloadAgain}>
-          {t.mergeAgain}
-        </button>
       </div>
     </div>
   );

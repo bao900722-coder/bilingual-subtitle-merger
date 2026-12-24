@@ -49,6 +49,7 @@
       "body": "The difference is how many translations you get and what you pay for them. Merging itself is the same free tool in every case.",
       "table": {
         "caption": "Plan comparison",
+        "lastCheckedAt": "2026-12-23",
         "columns": [
           "Free",
           "Translator",
@@ -138,6 +139,13 @@
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/pricing/#webpage",
+        "url": "https://site.example/pricing/",
+        "name": "Pricing",
+        "dateModified": "2026-12-23"
+      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
