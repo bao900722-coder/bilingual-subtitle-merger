@@ -6,6 +6,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -36,10 +37,16 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </a>
         ))}
         actions={
-          /* Free-first launch: this site sells nothing yet (site-config
-             publicSalesAllowed false), so no sign-in or account control
-             shows at all — owner-accounts.md free-first rule. */
-          null
+          /* 2026-12-24 owner ask (orq_r1d6l8i1k3 / orq_rsip6e2msy,
+             .shipsite/memory.md): connect Google sign-in — the header shows
+             the Google sign-in entry (AccountArea → GET /api/auth/google/
+             start), which supersedes the earlier free-first "no sign-in
+             control" rule. AccountArea gates itself on the backend's sign-in
+             readiness (GET /api/auth/config → sign_in_ready), so it stays
+             silent until Google OAuth answers; selling (checkout,
+             publicSalesAllowed false) stays off, and free use stays
+             independent of sign-in. */
+          <AccountArea />
         }
         menuLabel={t.menuOpen}
       />
