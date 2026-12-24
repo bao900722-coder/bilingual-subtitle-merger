@@ -131,6 +131,25 @@ const primary = {
   offerBullet1: "The Translator plan writes the second language from one subtitle file, then merges both",
   offerBullet2: "30 AI translations a month, with line-by-line editing before the merge",
   offerBullet3: "Watermark-free bilingual SRT, VTT and ASS export",
+  // The server-side translation lane (paid, signed-in users; /api/translate)
+  translateTitle: "AI translation",
+  translateLead: "Hand over one subtitle file, pick the target language, and get the second language written and merged into a bilingual file.",
+  translateFreeNote: "AI translation is part of the paid plans. The bilingual merge above stays free — everything runs in your browser, no account needed.",
+  translateSeePlans: "See plans and prices",
+  translateFileLabel: "Subtitle file (SRT or VTT)",
+  translateLangLabel: "Translate to",
+  translateRun: "Translate and merge",
+  translateWorking: "Translating {count} cues…",
+  translateDone: "{count} cues translated — {remaining} left in your plan this month.",
+  translateDonePack: "{count} cues translated — {remaining} left in your pack.",
+  translateDownload: "Download bilingual file",
+  translateAnother: "Translate another file",
+  translateErrAuthRequired: "Sign in with your paid account to translate.",
+  translateErrQuotaExceeded: "Your plan's translation quota is used up for this month.",
+  translateErrFileTooLarge: "That file is over your plan's {limit} limit.",
+  translateErrNotConfigured: "Translation is not connected yet. Please try again later.",
+  translateErrFailed: "The translation did not finish. Nothing was charged — please try again.",
+  translateErrInvalid: "Choose an SRT or VTT file and a target language first.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
