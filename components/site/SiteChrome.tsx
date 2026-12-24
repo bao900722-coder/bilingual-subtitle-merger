@@ -6,6 +6,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -30,12 +31,21 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             logo={config.brandLogo ? <img src={config.brandLogo} alt="" width={26} height={26} /> : undefined}
           />
         }
-        links={config.nav.map((item) => (
-          <a key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined}>
-            {item.label}
-          </a>
-        ))}
-        actions={null}
+        links={
+          <>
+            {config.nav.map((item) => (
+              <a key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))}
+            {/* The account area rides in the drawer's link list; on the desktop row the shared rule in
+                app/globals.css hides the wrapper, where actions={<AccountArea />} already sits. */}
+            <div className="ss-header-account-drawer">
+              <AccountArea layout="list" />
+            </div>
+          </>
+        }
+        actions={<AccountArea />}
         menuLabel={t.menuOpen}
       />
     </>
