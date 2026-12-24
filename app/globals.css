@@ -460,7 +460,8 @@
 .ss-flow > :where(p, ul, ol, dl, blockquote),
 .ss-hero-intro > :where(p, ul),
 .ss-page-title p,
-.ss-section-lead {
+.ss-section-lead,
+.ss-faq-answer {
   max-inline-size: min(var(--ss-measure), 48rem);
 }
 /* Headings take the kit's lead width, not the full container. */
