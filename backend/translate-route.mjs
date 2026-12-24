@@ -105,7 +105,8 @@ export async function handleTranslate(request, env, { fetchImpl } = {}) {
   const user = await userFor(request, env);
   if (!user) return json({ error: "auth_required" }, 401);
 
-  if (!env.TRANSLATION_API_KEY) return json({ error: "translation_not_configured" }, 503);
+  if (!env.LLM_API_KEY && !env.TRANSLATION_API_KEY)
+    return json({ error: "translation_not_configured" }, 503);
 
   let body;
   try {
@@ -137,10 +138,12 @@ export async function handleTranslate(request, env, { fetchImpl } = {}) {
   }
 
   try {
+    // The owner's provider lives in the LLM_* secrets (DeepSeek per P25); the
+    // legacy TRANSLATION_API_* bindings are only fallbacks.
     const translate = makeTranslator({
-      base: env.TRANSLATION_API_BASE || undefined,
-      key: env.TRANSLATION_API_KEY,
-      model: env.TRANSLATION_API_MODEL || undefined,
+      base: env.LLM_BASE_URL || env.TRANSLATION_API_BASE || undefined,
+      key: env.LLM_API_KEY || env.TRANSLATION_API_KEY,
+      model: env.LLM_MODEL || env.TRANSLATION_API_MODEL || undefined,
       fetchImpl: fetchImpl ?? fetch,
     });
     const translated = await translate(collectLines(parsed.blocks), targetLang);

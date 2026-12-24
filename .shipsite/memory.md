@@ -20,5 +20,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-24 · TRANSLATION_API_BASE 在 wrangler.toml 是普通 var（不是 secret），对它 wrangler secret put 会报 binding 冲突 10053；后端现已优先读 owner 的 LLM_BASE_URL/LLM_API_KEY/LLM_MODEL secrets。下个 release 部署后要 wrangler secret delete TRANSLATION_API_KEY 和 T — why: check_site_setup 判 TRANSLATION_API_KEY 为 owner 未添加的名字；但线上版仍读 TRANSLATION_API_*，release 上线前删掉会让 live 翻译断 key，必须部署后再删。 (from run_eb1d16f1-ce1)
 - 2026-12-23 · visual_recipe.css 里不能写 data: URI（下拉箭头等）：平台会整条剥掉。箭头/小图标改在 kit 标记里用内联 SVG 画，CSS 只写 appearance:none 和状态配色。 — why: 本轮 check_design 提示 data: 载荷被替换为 none，设计里画的下拉箭头不会渲染。 (from run_df6d1167-e7f-design)
 - 2026-12-23 · capability_bindings 的 text-transform 参数名是 pipeline（配 sourceInput），不是 steps；tool_specs 验收用例的文件 base64 必须逐字节验算，字母表含 '+'，一个错字符整条被拒且报错不指明错在哪。 — why: contact-message 与 drift-pair 各卡多轮：参数名错和手算 base64 多处编码错（O、空格混入）导致 findings 逐字不变，直到逐字节重算才通过。 (from run_fe014f86-771-design)
