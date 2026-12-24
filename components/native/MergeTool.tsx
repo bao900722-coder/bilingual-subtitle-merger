@@ -39,7 +39,7 @@ import { cuesToSrtText, looksLikeStl, parseStlBytes, timelineSpan } from "../../
 const SAMPLE_A = "1\n00:00:01,000 --> 00:00:03,000\nHello world\n\n2\n00:00:04,000 --> 00:00:06,000\nGood night\n";
 const SAMPLE_B = "1\n00:00:01,000 --> 00:00:03,000\nHola mundo\n\n2\n00:00:04,000 --> 00:00:06,500\nBuenas noches\n";
 
-const PREVIEW_ROWS = 8;
+const PREVIEW_ROWS = 2;
 
 /** Pairs matched with more drift than this carry the low-confidence flag (PRD s2). */
 const LOW_CONFIDENCE_MS = 350;
@@ -562,17 +562,17 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain, payOffer 
               key={`${pair.start}-${index}`}
               style={{ "--i": index } as CSSProperties}
             >
-              {merged && Math.abs(pair.driftMs ?? 0) > LOW_CONFIDENCE_MS ? (
-                <span className="ss-cue-flag" title={formatMessage(t.lowconfMark, { ms: pair.driftMs ?? 0 })}>
-                  !
-                </span>
-              ) : null}
               <span className="ss-cue-time">
                 {formatSrtTime(pair.start)}
                 {"\n"}
                 {formatSrtTime(pair.end)}
               </span>
               <span className="ss-cue-lines">
+                {merged && Math.abs(pair.driftMs ?? 0) > LOW_CONFIDENCE_MS ? (
+                  <span className="ss-cue-flag" title={formatMessage(t.lowconfMark, { ms: pair.driftMs ?? 0 })}>
+                    !
+                  </span>
+                ) : null}
                 {pair.main ? (
                   <span className="cue-line-main track-a">{pair.main.join("\n")}</span>
                 ) : null}
@@ -628,22 +628,25 @@ function ResultView({ t, result, format, urls, onFix, onDownloadAgain, payOffer 
           {t.fixHint}
         </p>
       ) : null}
-      {urls ? (
-        <div className="ss-down">
-          <a className="ss-down-chip" href={urls[format]} download={`bilingual.${format}`}>
-            {formatMessage(t.download, { name: `bilingual.${format}` })}
-          </a>
-          {others.map((kind) => (
-            <a className="ss-down-chip ss-down-alt" key={kind} href={urls[kind]} download={`bilingual.${kind}`}>
-              {formatMessage(t.downloadAlt, { name: `bilingual.${kind}` })}
+      {/* The actions share one row so the whole loop keeps to one desktop
+          screen (P4). */}
+      <div className="ss-down">
+        {urls ? (
+          <>
+            <a className="ss-down-chip" href={urls[format]} download={`bilingual.${format}`}>
+              {formatMessage(t.download, { name: `bilingual.${format}` })}
             </a>
-          ))}
-        </div>
-      ) : null}
-      {/* Free-first launch: the paid offer card is off until payments go live. */}
-      <button type="button" className="ss-quiet" onClick={onDownloadAgain}>
-        {t.mergeAgain}
-      </button>
+            {others.map((kind) => (
+              <a className="ss-down-chip ss-down-alt" key={kind} href={urls[kind]} download={`bilingual.${kind}`}>
+                {formatMessage(t.downloadAlt, { name: `bilingual.${kind}` })}
+              </a>
+            ))}
+          </>
+        ) : null}
+        <button type="button" className="ss-quiet ss-again" onClick={onDownloadAgain}>
+          {t.mergeAgain}
+        </button>
+      </div>
     </div>
   );
 }

@@ -237,33 +237,40 @@
   margin: 18px 0 10px;
 }
 .cue-preview {
-  padding: 8px;
+  padding: 6px;
   display: grid;
-  gap: 8px;
+  gap: 6px;
   align-content: start;
   max-height: 280px;
   overflow-y: auto;
 }
+/* One cue row: time | the two lines | its hand fix, so each row stays one
+   compact strip and the whole result loop fits a 1440x900 screen (P4). */
 .ss-cue {
   display: grid;
-  grid-template-columns: 104px 1fr;
-  gap: 12px;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
   background: var(--surface-alt);
   border-radius: var(--radius-control);
-  padding: 10px 12px;
+  padding: 6px 10px;
 }
 .ss-cue-time {
   font-variant-numeric: tabular-nums;
   color: var(--text-quiet);
-  font-size: 14px;
+  font-size: 12.5px;
+  line-height: 1.25;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 .cue-line-main,
 .cue-line-second {
-  white-space: pre-line;
-  font-size: 15px;
-  overflow-wrap: anywhere;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  line-height: 1.35;
 }
 .ss-preview-more,
 .ss-stats,
@@ -313,6 +320,12 @@
 }
 .ss-quiet:hover {
   color: var(--text);
+}
+/* the "clear" action sits at the right end of the download row (P4: one
+   screen — it keeps to the row instead of stacking below it) */
+.ss-down .ss-quiet {
+  margin: 0 0 0 auto;
+  align-self: center;
 }
 
 /* ---- reading sections ---- */
@@ -700,16 +713,16 @@
    (P4): inputs and upload zones fold down, the preview keeps a smaller
    window, the download row and "clear" stay inside the fold. Rest state and
    every other tool keep their full sizes. */
-.ss-tool-scope[data-state="success"] .ss-sub-input { min-height: 0; height: 84px; }
+.ss-tool-scope[data-state="success"] .ss-sub-input { min-height: 0; height: 64px; }
 .ss-tool-scope[data-state="success"] .ss-drop { min-height: 0; }
 .ss-tool-scope[data-state="success"] .ss-result-title { margin: 12px 0 8px; }
-.ss-tool-scope[data-state="success"] .cue-preview { max-height: 128px; }
+/* once the result itself shows, the 100% bar and its "done" line fold away */
+.ss-tool-scope[data-state="success"] .ss-run-progress { display: none; }
 .ss-tool-scope[data-state="success"] .ss-preview-more,
 .ss-tool-scope[data-state="success"] .ss-stats,
-.ss-tool-scope[data-state="success"] .ss-stats-note { margin: 8px 0 0; }
-.ss-tool-scope[data-state="success"] .ss-down { margin-top: 8px; }
+.ss-tool-scope[data-state="success"] .ss-stats-note { margin: 6px 0 0; }
+.ss-tool-scope[data-state="success"] .ss-down { margin-top: 6px; }
 .ss-tool-scope[data-state="success"] .ss-down-chip { padding: 8px 16px; }
-.ss-tool-scope[data-state="success"] .ss-quiet { padding: 6px 2px; margin-top: 2px; }
 
 /* Pasted subtitle text (one textarea per track). */
 .ss-sub-input {
@@ -736,10 +749,10 @@
 .ss-tool-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Per-cue hand fixes. */
-.ss-cue-fix { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.ss-cue-fix { display: flex; gap: 8px; align-items: center; }
 .ss-fix-btn {
-  appearance: none; border: 0; background: none; padding: 4px 6px; min-height: 28px;
-  font: inherit; font-size: 14px; font-weight: 600; color: var(--secondary-ink);
+  appearance: none; border: 0; background: none; padding: 2px 6px; min-height: 26px;
+  font: inherit; font-size: 13.5px; font-weight: 600; color: var(--secondary-ink);
   text-decoration: underline; text-underline-offset: 2px; cursor: pointer; border-radius: 4px;
 }
 .ss-fix-btn:hover { color: var(--accent-ink); }
