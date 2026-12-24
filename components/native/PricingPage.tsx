@@ -6,6 +6,7 @@
 import { Section, Faq, inline } from "../Layout";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { PricingPlans } from "./PricingPlans";
+import { TranslatePanel } from "./TranslatePanel";
 import { uiStringsFor, formatMessage } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -40,6 +41,11 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
               packCta={packCta ? { label: packCta.label, plan: packCta.product ?? "pack-10" } : undefined}
             />
           ) : null}
+          {/* the paid translator's entry: a signed-in paid plan uploads, picks a
+              language and downloads the bilingual file; everyone else (every
+              visitor while the site launches free-first) sees the free-merger
+              note and the way to the plans above. */}
+          <TranslatePanel t={t} />
           {compare && table ? (
             <Section id={compare.id} title={compare.title}>
               <div className="ss-scroll">

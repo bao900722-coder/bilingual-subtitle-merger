@@ -1150,14 +1150,15 @@
   ],
   "footerNote": "Bilingual Subtitle Merger is an independent site run by its owner and is not affiliated with any subtitle tool or player named on it. Free merges run on your own device; paid translations send your file to our server.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "live_payment_keys"
-    ]
+    ],
+    "reviewPricing": true
   },
   "analyticsTags": {
-    "ga4": "G-ZPHRY2QYKN"
+    "ga4": "G-ZPHRY2QYKN",
+    "clarity": "zxwtdtv4v5"
   }
 }

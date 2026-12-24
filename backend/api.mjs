@@ -9,6 +9,7 @@
 // /api/pay/status reports the wiring.
 import { WaffoPancake } from "@waffo/pancake-ts";
 import { randomUUID } from "node:crypto";
+import { handleTranslate } from "./translate-route.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
 const HINT_COOKIE = "shipsite_session_hint";
@@ -19,16 +20,9 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days, same as the session rows
 // The merge itself is free for everyone (50 MB per track, on the device); the
 // paid tiers sell AI translation: a monthly translation quota, a bigger
 // 100 MB file limit on Studio with batch 20, and the one-time Pack of 10
-// translations that never expires. No cue cap: the contract fixes none.
-const MIB = 1024 * 1024;
-const LIMITS = {
-  free: { translations_per_month: 0, max_file_bytes: 50 * MIB },
-  translator: { translations_per_month: 30, max_file_bytes: 50 * MIB },
-  "translator-annual": { translations_per_month: 30, max_file_bytes: 50 * MIB },
-  studio: { translations_per_month: 120, max_file_bytes: 100 * MIB, batch_size: 20 },
-  "studio-annual": { translations_per_month: 110, max_file_bytes: 100 * MIB, batch_size: 20 },
-  "pack-10": { translations_total: 10, max_file_bytes: 50 * MIB },
-};
+// translations that never expires. The limits live in ./limits.mjs so the
+// /api/translate route reads the same single source.
+import { LIMITS } from "./limits.mjs";
 // Catalog prices (USD) from the pricing contract; used to record the approved
 // amount on each order before the redirect. Translator's $3.99 first month is
 // a promotion applied at the provider at go-live, not a separate tier.
@@ -525,11 +519,14 @@ const ROUTES = {
   "POST /api/pay/webhook": (request, env) => payWebhook(request, env),
   "GET /api/pay/portal": (request, env) => payPortal(request, env),
   "GET /api/pay/status": (request, env) => payStatus(env),
+  "POST /api/translate": (request, env) => handleTranslate(request, env),
   "POST /api/_site/contact": (request, env) => siteContact(request, env),
   "POST /api/_site/events": (request, env) => siteEvents(request, env),
 };
 
 export async function handleApi(request, env) {
+  // handleTranslate comes from ./translate-route.mjs (kept SDK-free so the
+  // test runner can load it on its own); everything else lives here.
   const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
   const route = ROUTES[`${request.method} ${path}`];
   if (!route) return json({ error: "not_found" }, 404);
