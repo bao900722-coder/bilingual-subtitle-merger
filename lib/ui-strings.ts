@@ -120,6 +120,7 @@ const primary = {
   planFreeBody: "Full merging with hand pairing and SRT, VTT and ASS downloads — no AI translations.",
   pricingFaqTitle: "Billing questions",
   lastChecked: "Checked {date}",
+  lastUpdated: "Last updated {date}",
   priceThen: "then {amount} a month",
   packPerFileNote: "{price} per file",
   buyTranslatorIntro: "Start Translator",

@@ -17,7 +17,7 @@ export function LegalDoc({ content }: { content: PageContent; config?: SiteConfi
         </div>
       </div>
       {content.sections.map((section) => (
-        <Section id={section.id} title={section.title} key={section.id}>
+        <Section id={section.id} title={section.title} className="ss-legal" key={section.id}>
           {inline(section.body)}
           {(section.items ?? []).map((item) => (
             <div className="ss-doc-item" key={item.title}>

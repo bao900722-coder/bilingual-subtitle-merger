@@ -398,11 +398,53 @@
   font-size: 14px;
   margin-top: 10px;
 }
+.ss-figure {
+  margin-block: var(--space-m) 0;
+}
+.ss-figure img {
+  max-inline-size: 100%;
+  height: auto;
+}
+.ss-figure figcaption {
+  color: var(--text-quiet);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.ss-page-updated {
+  color: var(--text-quiet);
+  font-size: 14px;
+  margin-top: 10px;
+}
 /* On a phone the kit pins a table in .ss-scroll to the container's width, which
    squeezes its columns to a character or two; give it a readable floor and let
    .ss-scroll scroll the rest (frame.css pins only bare `.ss-scroll > table`). */
 .ss-scroll > .ss-table {
   min-inline-size: max(100%, 42rem);
+}
+/* Header cells keep one line: a squeezed column wraps "As input" into two
+   lines on a phone, so give every header a floor and let .ss-scroll take
+   the overflow instead. */
+.ss-table thead th {
+  min-inline-size: 6rem;
+}
+/* The tool sits in one card: its controls keep a visible edge against the
+   band at every width, also on a phone where nothing else frames them. */
+.ss-tool-scope {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+}
+/* Chromium lays out and paints the closed fold's children as real boxes
+   (they spilled past the card's edge at 390px), so hide them ourselves:
+   only the summary shows until the fold opens. */
+.ss-tool-more:not([open]) > :not(summary) {
+  display: none;
+}
+/* Policy documents read at a book measure: at the kit's full reading width
+   the legal paragraphs ran about 94 characters a line. */
+.ss-legal p {
+  max-width: 55ch;
 }
 /* Prose links outside .ss-flow/.ss-point (the hero's intro line) keep the
    underline that tells them apart from the text around them. */
@@ -684,6 +726,7 @@
   --secondary-ink: #27476b;
   --ok: #0d7d72;
   --bad: #b3261e;
+  --line-strong: #7d8d98;
   --track-a: #0d7d72;
   --track-b: #35608c;
 }
@@ -728,7 +771,7 @@
 .ss-sub-input {
   width: 100%; min-height: 132px; resize: vertical;
   background: var(--surface); color: var(--text);
-  border: 1px solid var(--line); border-radius: var(--radius-control);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-control);
   padding: 10px 12px; font-size: 14px; line-height: 1.5;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;

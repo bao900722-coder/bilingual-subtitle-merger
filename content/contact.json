@@ -4,6 +4,7 @@
   "h1": "Contact",
   "heroText": "Bilingual Subtitle Merger is run by its owner, and the form below reaches them directly. Tell us what you need and what you expected, and you will hear back.",
   "ctas": [],
+  "dateModified": "2026-12-23",
   "sections": [
     {
       "id": "what-to-write",
@@ -37,6 +38,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
+    "dateModified": "2026-12-23",
     "headline": "Contact Bilingual Subtitle Merger",
     "publisher": {
       "@type": "Organization",

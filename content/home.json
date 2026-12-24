@@ -200,7 +200,7 @@
     {
       "id": "who-its-for",
       "title": "Who merges bilingual subtitles",
-      "body": "Bilingual subtitles get made for many reasons, and the tool is built for the people who make them often enough to care about the details.",
+      "body": "Bilingual subtitles get made for many reasons, and the tool is built for the people who make them often enough to care about the details. This bilingual subtitle merger is built for that habit — you read every pair on screen before the export, so nothing ships unread.",
       "items": [
         {
           "title": "Subtitlers and translators",

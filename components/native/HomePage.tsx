@@ -15,9 +15,11 @@ import type { PageContent, PageSection, PageTable } from "../../lib/content";
 
 const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
-/** Copy whose target page ships after this launch renders its words only — a dead link must not ship. */
+/** Copy whose target page ships after this launch renders its words only — a dead link must not ship. Outbound sources (http/https) are links already, not pages to ship. */
 function stripUnroutedLinks(text: string, routes: readonly string[]): string {
-  return text.replace(MARKDOWN_LINK, (match, label: string, href: string) => (routes.includes(href) ? match : label));
+  return text.replace(MARKDOWN_LINK, (match, label: string, href: string) =>
+    routes.includes(href) || /^https?:\/\//i.test(href) ? match : label,
+  );
 }
 
 // The approved comp sets these three beside the reading column; the rest of
@@ -100,6 +102,16 @@ function HomeSection({ section, content, t, strip, primaryCta, secondaryCta, pla
     case "who-its-for":
       return (
         <Section id={section.id} title={section.title} lead={strip(section.body)} className={placement}>
+          <figure className="ss-figure">
+            <img
+              src="/images/merge-moment.png"
+              alt="Two rounded bars of different lengths, one teal and one slate blue, aligned into a single stacked cue with an empty timestamp chip"
+              width={1200}
+              height={750}
+              loading="lazy"
+            />
+            <figcaption>Two timelines of different cuts, snapped into one cue.</figcaption>
+          </figure>
           <Cards>
             {(section.items ?? []).map((item) => (
               <article className="ss-card" key={item.title}>

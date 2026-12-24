@@ -8,7 +8,8 @@
     "/images/entities/cmp-price.svg",
     "/images/entities/cmp-quota.svg",
     "/images/entities/cmp-expiry.svg",
-    "/images/entities/cmp-local.svg"
+    "/images/entities/cmp-local.svg",
+    "/images/merge-moment.png"
   ],
   "missing": []
 }
