@@ -72,6 +72,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://subtitlemerger.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_bbc93850-d1d"
 WAFFO_STORE_ID = "STO_7InIFdVGgs68rrFTUL15ou"
