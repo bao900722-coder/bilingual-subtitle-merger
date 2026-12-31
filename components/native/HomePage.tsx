@@ -6,8 +6,9 @@
 // with none, the row would only reserve an empty side column, so the page
 // stays one column.
 import { HeroTool, Section, Points, Cards, Closing, inline } from "../Layout";
+import { RelatedSubtitleTools } from "./RelatedSubtitleTools";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { MergeTool } from "./MergeTool";
+import { HomeWorkspace } from "./HomeWorkspace";
 import { uiStringsFor, formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { ENTRY_OFFER } from "../../lib/offers";
 import type { NativeRouteProps } from "./registry";
@@ -18,7 +19,7 @@ const MARKDOWN_LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 /** Copy whose target page ships after this launch renders its words only — a dead link must not ship. Outbound sources (http/https) are links already, not pages to ship. */
 function stripUnroutedLinks(text: string, routes: readonly string[]): string {
   return text.replace(MARKDOWN_LINK, (match, label: string, href: string) =>
-    routes.includes(href) || /^https?:\/\//i.test(href) ? match : label,
+    routes.includes(href.split("#")[0]) || /^https?:\/\//i.test(href) ? match : label,
   );
 }
 
@@ -40,36 +41,33 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <HeroTool id="merge" title={content.h1} intro={strip(content.heroText)}>
-          <MergeTool t={t} offer={ENTRY_OFFER} demoSlot=".ss-tool-demo-slot" />
+        <HeroTool id="merge" title={<><span className="ss-hero-title">Bilingual Subtitle Merger</span><span className="ss-hero-subtitle">Merge two SRT or VTT tracks into one bilingual file — or translate one.</span></>}>
+          <HomeWorkspace t={t} offer={ENTRY_OFFER} />
         </HeroTool>
-        <div className="ss-tool-demo-slot" />
-        <div className={content.sections.some((section) => ASIDE_SECTIONS.has(section.id)) ? "ss-band-row" : "ss-band-flow"}>
-          {content.sections
-            .filter((section) => section.id !== CLOSING_SECTION)
-            .map((section) => (
-              <HomeSection
-                key={section.id}
-                section={section}
-                content={content}
-                t={t}
-                strip={strip}
-                primaryCta={primaryCta}
-                secondaryCta={secondaryCta}
-                placement={ASIDE_SECTIONS.has(section.id) ? "ss-band-aside" : "ss-band-main"}
-              />
-            ))}
+        <div className="ss-tool-demo-slot ss-container" />
+        <div className="ss-home-guide ss-container">
+          <section id="how-it-works" className="ss-guide-section">
+            <h2>How to merge subtitles</h2>
+            <ol className="ss-guide-steps">
+              <li><span>01</span><h3>Add two files</h3><p>Choose or paste one subtitle track for each language.</p></li>
+              <li><span>02</span><h3>Review the pairs</h3><p>Merge the tracks, check their timing and correct any mismatches.</p></li>
+              <li><span>03</span><h3>Download</h3><p>Save your bilingual subtitles as SRT, VTT or ASS.</p></li>
+            </ol>
+          </section>
+          <section id="supported-formats" className="ss-guide-section ss-guide-formats">
+            <div><h2>Subtitle formats</h2><p>You can <a href="/merge-srt-files/">merge SRT files</a>, <a href="/merge-vtt-files/">merge WebVTT files</a> or mix formats. Download the result as SRT, VTT or ASS.</p></div>
+            <a href="#merge">Start merging <span aria-hidden="true">↗</span></a>
+          </section>
+          <section className="ss-guide-section ss-guide-faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <div className="ss-guide-answers">
+              <article><h3>Do my files leave my device?</h3><p>The free merger processes files in your browser. Read our <a href="/privacy/">privacy policy</a> for details.</p></article>
+              <article><h3>What if the subtitles do not line up?</h3><p>Use files timed to the same video. Review the paired lines and adjust any mismatches before downloading.</p></article>
+              <article><h3>Can I translate a subtitle file?</h3><p>Use <a href="/ai-subtitle-translator/">AI Subtitle Translator</a> to create a second language from one subtitle file.</p></article>
+            </div>
+          </section>
+          <RelatedSubtitleTools currentPath={route.path} />
         </div>
-        {closing ? (
-          <HomeSection
-            section={closing}
-            content={content}
-            t={t}
-            strip={strip}
-            primaryCta={primaryCta}
-            secondaryCta={secondaryCta}
-          />
-        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
@@ -102,16 +100,6 @@ function HomeSection({ section, content, t, strip, primaryCta, secondaryCta, pla
     case "who-its-for":
       return (
         <Section id={section.id} title={section.title} lead={strip(section.body)} className={placement}>
-          <figure className="ss-figure">
-            <img
-              src="/images/merge-moment.png"
-              alt="Two rounded bars of different lengths, one teal and one slate blue, aligned into a single stacked cue with an empty timestamp chip"
-              width={1200}
-              height={750}
-              loading="lazy"
-            />
-            <figcaption>Two timelines of different cuts, snapped into one cue.</figcaption>
-          </figure>
           <Cards>
             {(section.items ?? []).map((item) => (
               <article className="ss-card" key={item.title}>

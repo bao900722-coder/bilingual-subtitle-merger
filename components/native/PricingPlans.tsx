@@ -10,7 +10,7 @@
 // become the plans' own checkout links. Every price is the pricing contract's
 // own number, the Translator card leading with the entry offer ($3.99 first
 // month, then $6.99 a month).
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { inline } from "../Layout";
 import { uiStringsFor, formatMessage } from "../../lib/ui-strings";
 import type { PageSection } from "../../lib/content";
@@ -52,13 +52,21 @@ export function PricingPlans({
   const studio = items[2];
   const studioYearly = items[3];
   const pack = items[4];
-  // Free-first launch: no checkout control anywhere. Each paid card keeps its
-  // prices and shows that buying opens later, per the free-first rule.
-  const checkout = (plan: string, offer: string, label: string) => (
-    <p className="ss-plan-soon" data-plan={plan} data-offer={offer}>
-      {label} — Coming soon
-    </p>
-  );
+  const [salesReady, setSalesReady] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/pay/status", { cache: "no-store", signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((status) => setSalesReady(status?.ready === true))
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  const checkout = (plan: string, offer: string, label: string) => salesReady ? (
+    <a className="ss-plan-cta" data-shipsite-checkout="true" data-plan={plan} data-offer={offer}
+      href={`/api/pay/checkout?plan=${encodeURIComponent(plan)}`}>
+      {label}
+    </a>
+  ) : <p className="ss-plan-soon" data-plan={plan} data-offer={offer}>{label} — Coming soon</p>;
   return (
     <section id={plans.id}>
       <div className="ss-plans-head">
@@ -91,12 +99,12 @@ export function PricingPlans({
           <h3>{translator?.title}</h3>
           <div className="ss-plan-state" data-billing="monthly" hidden={billing !== "monthly"}>
             <p className="ss-plan-price">
-              <span className="ss-plan-figure">$3.99</span>{" "}
-              <span className="ss-plan-period">{t.priceFirstMonth}</span>
+              <span className="ss-plan-figure">$6.99</span>{" "}
+              <span className="ss-plan-period">{t.pricePerMonth}</span>
             </p>
-            <p className="ss-plan-note">{formatMessage(t.priceThen, { amount: "$6.99" })}</p>
+
             <p className="ss-plan-body">{planInline(translator?.body ?? "")}</p>
-            {checkout("translator", "translator-intro", t.buyTranslatorIntro)}
+            {checkout("translator", "translator", t.buyTranslatorIntro)}
           </div>
           <div className="ss-plan-state" data-billing="yearly" hidden={billing !== "yearly"}>
             <p className="ss-plan-price">

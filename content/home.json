@@ -1,8 +1,8 @@
 {
-  "title": "Bilingual Subtitle Merger – Merge Two Subtitle Files Online Free",
-  "description": "Bilingual Subtitle Merger joins two subtitle files into one dual-language file, free in your browser. Check every paired line before you export an SRT or VTT file.",
+  "title": "Bilingual Subtitle Merger – Merge SRT & VTT Files Online Free",
+  "description": "Merge two subtitle files into one bilingual SRT or VTT file, free in your browser. Check each paired line before you export the merged subtitles.",
   "h1": "Bilingual Subtitle Merger",
-  "heroText": "Drop in one subtitle file per language and this bilingual subtitle merger builds a single file where every original line sits with its translation, free and right in your browser. Before you download anything, a subtitle preview shows each merged pair so you can confirm the timing and fix any line that got matched to the wrong cue. The free merge runs on your own device: no sign-in, no account, nothing uploaded. If you only have one language and want the second one generated, AI translation is sold separately on the [pricing plans](/pricing/).",
+  "heroText": "Merge two subtitle files into one bilingual subtitle file in your browser. Preview the paired lines, adjust mismatches, and download your result. Subtitle merging is free and your files stay on your device. [AI subtitle translation](/pricing/#translate) is being prepared.",
   "ctas": [
     {
       "label": "Merge two subtitle files now",
@@ -49,8 +49,8 @@
           "body": "Both subtitle files should describe the same video, timed to the same version of it. A file made for the theatrical cut will not line up with one made for the TV cut."
         },
         {
-          "title": "Keep them in SRT or VTT",
-          "body": "The tool accepts an srt file and a VTT file as input and writes the merged result back in either format. Files in other subtitle formats need converting first."
+          "title": "Choose your subtitle files",
+          "body": "SRT, VTT, ASS and other supported subtitle formats can be mixed. Choose SRT, VTT or ASS for the merged download."
         },
         {
           "title": "Check the encoding",
@@ -124,7 +124,7 @@
     {
       "id": "supported-formats",
       "title": "Subtitle formats in and out",
-      "body": "The tool works with the two subtitle formats most players and platforms consume, and it keeps the merge inside them end to end. You can mix inputs — one srt file and one VTT file merge just as well as two of the same kind — and the output format is your choice, not dictated by the inputs.",
+      "body": "Combine subtitle tracks in SRT, VTT, ASS and other supported formats. Choose SRT, VTT or ASS for the merged file.",
       "table": {
         "caption": "Supported subtitle formats",
         "columns": [
@@ -165,7 +165,11 @@
       "body": "Two subtitles for the same video are rarely broken at the same points. Because this bilingual subtitle merger pairs cues by shared time rather than by line numbers, the small drift between two releases of the same cut absorbs itself — and a cue it cannot place, you correct visually in the preview.",
       "table": {
         "caption": "One sentence, two cue splits — overlap alignment still pairs them",
-        "columns": ["English file", "Second-language file", "What the merger does"],
+        "columns": [
+          "English file",
+          "Second-language file",
+          "What the merger does"
+        ],
         "rows": [
           {
             "cells": [
@@ -204,12 +208,40 @@
       "body": "Both subtitle files are read, aligned, merged and written to the downloadable result entirely on your own device. No sign-in, no usage count, and the file you merge is never uploaded. The bilingual subtitle merger is ordinary page code: the table below is the whole story, and only the paid AI translation ever reaches a server.",
       "table": {
         "caption": "Where each step of a merge runs",
-        "columns": ["Step", "Where it runs", "What leaves your device"],
+        "columns": [
+          "Step",
+          "Where it runs",
+          "What leaves your device"
+        ],
         "rows": [
-          { "cells": ["Read the two files", "Your browser", "Nothing"] },
-          { "cells": ["Pair cues by shared time", "Your browser", "Nothing"] },
-          { "cells": ["Merge and write the result", "Your browser", "Nothing"] },
-          { "cells": ["AI translation (paid option)", "The site's server", "The subtitle text only"] }
+          {
+            "cells": [
+              "Read the two files",
+              "Your browser",
+              "Nothing"
+            ]
+          },
+          {
+            "cells": [
+              "Pair cues by shared time",
+              "Your browser",
+              "Nothing"
+            ]
+          },
+          {
+            "cells": [
+              "Merge and write the result",
+              "Your browser",
+              "Nothing"
+            ]
+          },
+          {
+            "cells": [
+              "AI translation (paid option)",
+              "The site's server",
+              "The subtitle text only"
+            ]
+          }
         ]
       },
       "items": [
@@ -230,7 +262,7 @@
     {
       "id": "who-its-for",
       "title": "Who merges bilingual subtitles",
-      "body": "Bilingual subtitles get made for many reasons, and the tool is built for the people who make them often enough to care about the details. This bilingual subtitle merger is built for that habit — you read every pair on screen before the export, so nothing ships unread.",
+      "body": "Create bilingual subtitles for translation, language learning, and video publishing. Review each matched pair before downloading.",
       "items": [
         {
           "title": "Subtitlers and translators",

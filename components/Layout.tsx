@@ -155,11 +155,12 @@ type ToolFrameBase = {
   state?: "idle" | "working" | "success" | "result" | "error";
   /** With state error: a short code of the site's own (too_large, unsupported_format, timeout, provider_error), never the error's text. */
   error?: string;
+  showOptions?: boolean;
   className?: string;
 };
 
 /** The tool: one bounded frame; input and result side by side or stacked by the frame's own width, options folded. */
-export function ToolFrame({ id, label, input, result, options, optionsLabel, children, state, error, className }: ToolFrameProps) {
+export function ToolFrame({ id, label, input, result, options, optionsLabel, showOptions, children, state, error, className }: ToolFrameProps) {
   const split = Boolean(input && result && typeof result !== "string" && typeof result !== "number");
   return (
     <section id={id} aria-label={label} className={join("ss-tool", className)} data-operation="" data-state={state} data-error={state === "error" ? error : undefined}>
@@ -171,7 +172,9 @@ export function ToolFrame({ id, label, input, result, options, optionsLabel, chi
         </div>
       ) : null}
       {children}
-      {options ? (
+      {options && showOptions ? (
+        <div className="ss-tool-settings"><div className="ss-tool-part">{options}</div></div>
+      ) : options ? (
         <details className="ss-tool-more">
           <summary>{optionsLabel}</summary>
           <div className="ss-tool-part">{options}</div>

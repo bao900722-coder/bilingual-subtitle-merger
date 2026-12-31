@@ -43,7 +43,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-bbc93850-d1d-bilingual-subti.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://bilingual-subtitle-merger-preview.bao900722.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_bbc93850-d1d"
 WAFFO_STORE_ID = "STO_7InIFdVGgs68rrFTUL15ou"
@@ -71,12 +71,15 @@ enabled = true
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[env.production.triggers]
+crons = []
+
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://subtitlemerger.online"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_bbc93850-d1d"
 WAFFO_STORE_ID = "STO_7InIFdVGgs68rrFTUL15ou"
-SHIPSITE_PUBLIC_SALES = "false"
+SHIPSITE_PUBLIC_SALES = "true"
 TRANSLATION_API_BASE = "https://api.openai.com/v1"
 
 [[env.production.d1_databases]]

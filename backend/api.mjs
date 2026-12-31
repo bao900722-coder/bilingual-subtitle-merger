@@ -1,3 +1,4 @@
+import { applyPaymentEvent } from "./waffo-events.mjs";
 // backend/api.mjs — the site's own Worker API: Google sign-in, the Waffo
 // checkout plumbing, the contact-form store, and the site's event sink.
 // Every answer is JSON unless a browser navigation is explicitly redirected
@@ -10,6 +11,7 @@
 import { WaffoPancake } from "@waffo/pancake-ts";
 import { randomUUID } from "node:crypto";
 import { handleTranslate } from "./translate-route.mjs";
+import { isTranslationTester } from "./translation-access.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
 const HINT_COOKIE = "shipsite_session_hint";
@@ -207,7 +209,7 @@ async function googleCallback(request, env) {
     });
     if (!profileRes.ok) return bounce("google_sign_in_failed");
     const profile = await profileRes.json();
-    if (!profile.email || profile.email_verified === false) return bounce("google_email_unverified");
+    if (!profile.email || profile.email_verified !== true) return bounce("google_email_unverified");
     const now = new Date().toISOString();
     const found = await env.DB
       .prepare("SELECT id FROM users WHERE google_sub = ?1 OR email = ?2")
@@ -267,6 +269,7 @@ async function authMe(request, env) {
     user: { email: user.email, name: user.name, picture: user.picture },
     plan,
     subscription: plan !== "free",
+    translationTest: isTranslationTester(user, env),
   });
 }
 
@@ -304,7 +307,11 @@ async function payCheckout(request, env) {
   const tier = new URL(request.url).searchParams.get("plan") ?? "";
   if (!sellingEnabled(env) || !payKeys(env)) return json({ error: "payment_not_connected" }, 503);
   const user = await userFor(request, env);
-  if (!user) return json({ error: "unauthenticated" }, 401);
+  if (!user) {
+    const login = new URL("/api/auth/google/start", request.url);
+    login.searchParams.set("returnTo", `/api/pay/checkout?plan=${encodeURIComponent(tier)}`);
+    return Response.redirect(login, 303);
+  }
   if (!LIMITS[tier] || tier === "free" || !TIER_PRICES[tier]) return json({ error: "unknown_plan" }, 400);
   const client = payClient(env);
   // The product (and its price) is created on the payment platform at go-live
@@ -319,6 +326,10 @@ async function payCheckout(request, env) {
   const session = await client.checkout.createSession({
     productId,
     currency: "USD",
+    buyerEmail: user.email,
+    orderMerchantExternalId: orderId,
+    metadata: { siteOrderId: orderId },
+    successUrl: `https://subtitlemerger.online/api/pay/return?order=${orderId}`,
   });
   const now = new Date().toISOString();
   await env.DB
@@ -332,7 +343,7 @@ async function payCheckout(request, env) {
       user.id,
       tier,
       tier === "translator-annual" || tier === "studio-annual" ? "yearly" : tier === "pack-10" ? "onetime" : "monthly",
-      String(session.checkoutSessionId ?? ""),
+      String(session.sessionId ?? ""),
       TIER_PRICES[tier],
       JSON.stringify({ checkoutUrl: String(session.checkoutUrl ?? "") }),
       now
@@ -375,47 +386,7 @@ async function payWebhook(request, env) {
   } catch {
     return json({ error: "invalid_signature" }, 400); // nothing is written on an unverifiable event
   }
-  const type = String(event?.type ?? "");
-  const order = (event?.data && typeof event.data === "object" ? event.data.order ?? event.data : {}) ?? {};
-  const providerOrderId = String(order.id ?? order.orderId ?? "");
-  // Only this site's own store's orders may grant anything.
-  const storeId = String(order.storeId ?? order.store ?? "");
-  if (storeId && env.WAFFO_STORE_ID && storeId !== env.WAFFO_STORE_ID) return json({ ok: true });
-  if (!providerOrderId) return json({ ok: true }); // unrelated notification: acknowledged, no side effects
-  const row = await env.DB
-    .prepare("SELECT * FROM pay_orders WHERE provider = 'waffo' AND provider_order_id = ?1")
-    .bind(providerOrderId)
-    .first()
-    .catch(() => null);
-  if (!row) return json({ ok: true });
-  const now = new Date().toISOString();
-  const paid = /paid|succeeded|completed/.test(type) || String(order.status ?? "") === "paid";
-  const refunded = /refund/.test(type);
-  if (paid && row.status === "pending") {
-    // Atomic idempotent grant: only a pending order flips, so retries and
-    // duplicate callbacks grant once.
-    const granted = await env.DB
-      .prepare("UPDATE pay_orders SET status = 'paid', updated_at = ?2 WHERE id = ?1 AND status = 'pending'")
-      .bind(row.id, now)
-      .run();
-    if ((granted.meta?.changes ?? 0) > 0 && row.user_id) {
-      await env.DB
-        .prepare("UPDATE users SET plan = ?2, subscription_active = 1 WHERE id = ?1")
-        .bind(row.user_id, row.tier_id)
-        .run();
-    }
-  } else if (refunded && row.status === "paid") {
-    await env.DB
-      .prepare("UPDATE pay_orders SET status = 'refunded', updated_at = ?2 WHERE id = ?1 AND status = 'paid'")
-      .bind(row.id, now)
-      .run();
-    if (row.user_id) {
-      await env.DB
-        .prepare("UPDATE users SET plan = 'free', subscription_active = 0 WHERE id = ?1")
-        .bind(row.user_id)
-        .run();
-    }
-  }
+  await applyPaymentEvent(env.DB, event, env.WAFFO_STORE_ID, env.SHIPSITE_ENVIRONMENT === "production");
   return json({ ok: true });
 }
 

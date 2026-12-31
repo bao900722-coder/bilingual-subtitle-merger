@@ -2,15 +2,15 @@
   "title": "Bilingual Subtitle Merger",
   "description": "Merge two subtitle files into one bilingual SRT, VTT or ASS file in your browser. Preview and fix the pairing line by line before you export — free, local, no sign-up.",
   "brandName": "Bilingual Subtitle Merger",
-  "domain": "bilingual-subtitle-merger.shipsite-preview.dev",
+  "domain": "subtitlemerger.online",
   "language": "en",
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Bilingual Subtitle Merger – Merge Two Subtitle Files Online Free",
-      "description": "Bilingual Subtitle Merger joins two subtitle files into one dual-language file, free in your browser. Check every paired line before you export an SRT or VTT file.",
+      "title": "Bilingual Subtitle Merger – Merge SRT & VTT Files Online Free",
+      "description": "Merge two subtitle files into one bilingual SRT or VTT file, free in your browser. Check each paired line before you export the merged subtitles.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:3eda5e414fc08be32645ad7fb7e0387383e4c96ce576d8b2d1520ba136c8658c",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-31"
     },
     {
       "path": "/pricing/",
@@ -210,6 +210,83 @@
       "copyContractRef": "copy:10fbc8a709a9d62902f3570aa076f4e706c3f379b1c808a18abdb14b80c51b8b",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/merge-srt-files/",
+      "contentKey": "merge-srt-files",
+      "title": "Merge SRT Files Online – Free Bilingual SRT Merger",
+      "description": "Merge two SRT subtitle tracks by timestamp, review paired lines and download a bilingual SRT file in your browser.",
+      "index": true,
+      "canonical": "/merge-srt-files/",
+      "navLabel": "Merge SRT Files",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/merge-vtt-files/",
+      "contentKey": "merge-vtt-files",
+      "title": "Merge VTT Files Online – WebVTT Subtitle Merger",
+      "description": "Combine WebVTT subtitle tracks, check cue timing and download a bilingual VTT file in your browser.",
+      "index": true,
+      "canonical": "/merge-vtt-files/",
+      "navLabel": "Merge VTT Files",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/ai-subtitle-translator/",
+      "contentKey": "ai-subtitle-translator",
+      "title": "AI Subtitle Translator – Translate SRT and VTT Subtitles",
+      "description": "Translate an SRT or VTT file into your chosen language and download a bilingual subtitle file with the original timing.",
+      "index": true,
+      "canonical": "/ai-subtitle-translator/",
+      "navLabel": "AI Subtitle Translator",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "publicExposure": true
+    },
+    {
+      "path": "/subtitle-cleaner/",
+      "contentKey": "subtitle-cleaner",
+      "title": "Subtitle Cleaner Online – Free SRT & VTT Cleanup",
+      "description": "Remove unwanted formatting, sound descriptions or speaker labels from SRT and VTT. Review each change before saving as SRT.",
+      "index": true,
+      "canonical": "/subtitle-cleaner/",
+      "navLabel": "Subtitle Cleaner",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/subtitle-duplicate-remover/",
+      "contentKey": "subtitle-duplicate-remover",
+      "title": "Subtitle Duplicate Remover Online – Free Repeated Cue Cleanup",
+      "description": "Find consecutive repeats in SRT or VTT. Set the maximum gap, review individual matches and export a corrected SRT.",
+      "index": true,
+      "canonical": "/subtitle-duplicate-remover/",
+      "navLabel": "Subtitle Duplicate Remover",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
+    },
+    {
+      "path": "/subtitle-splitter/",
+      "contentKey": "subtitle-splitter",
+      "title": "Subtitle Splitter Online – Free SRT File Splitter",
+      "description": "Cut an SRT or VTT file at a video timestamp, by cue count or into equal parts. Save the results as SRT files.",
+      "index": true,
+      "canonical": "/subtitle-splitter/",
+      "navLabel": "Subtitle Splitter",
+      "routeArchetype": "tool",
+      "coverageMode": "direct_screen",
+      "publicExposure": true,
+      "lastModified": "2026-12-31"
     }
   ],
   "nav": [
@@ -1114,6 +1191,18 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Merge SRT Files",
+          "href": "/merge-srt-files/"
+        },
+        {
+          "label": "Merge VTT Files",
+          "href": "/merge-vtt-files/"
+        },
+        {
+          "label": "AI Subtitle Translator",
+          "href": "/ai-subtitle-translator/"
         }
       ]
     },

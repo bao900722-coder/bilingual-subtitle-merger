@@ -64,8 +64,8 @@ type TrackParse =
 
 type ToolState = "idle" | "working" | "success" | "error";
 
-export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer; demoSlot?: string }) {
-  const [texts, setTexts] = useState({ a: SAMPLE_A, b: SAMPLE_B });
+export function MergeTool({ t, demoSlot, preferredFormat }: { t: UiStrings; offer?: PaywallOffer; demoSlot?: string; preferredFormat?: "srt" | "vtt" }) {
+  const [texts, setTexts] = useState({ a: "", b: "" });
   const [fileNames, setFileNames] = useState<{ a?: string; b?: string }>({});
   const [fileExts, setFileExts] = useState<{ a?: string; b?: string }>({});
   const [state, setState] = useState<ToolState>("idle");
@@ -77,7 +77,7 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
     note: string | null;
     tracks: string;
   } | null>(null);
-  const [format, setFormat] = useState<SubKind>("srt");
+  const [format, setFormat] = useState<SubKind>(preferredFormat ?? "srt");
   const [tolerance, setTolerance] = useState<"auto" | "strict">("auto");
   const [urls, setUrls] = useState<{ srt: string; vtt: string; ass: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -221,6 +221,17 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
     parsedRef.current = null;
   };
 
+  const loadFormatSample = () => {
+    if (!preferredFormat) return;
+    const convert = (sample: string) => preferredFormat === "vtt"
+      ? "WEBVTT\n\n" + sample.replace(/,/g, ".")
+      : sample;
+    mergeAgain();
+    setTexts({ a: convert(SAMPLE_A), b: convert(SAMPLE_B) });
+    setFileExts({ a: preferredFormat, b: preferredFormat });
+    setFileNames({ a: `original.${preferredFormat}`, b: `translation.${preferredFormat}` });
+  };
+
   const altFormats = (["srt", "vtt", "ass"] as SubKind[]).filter((kind) => kind !== format);
 
   /** A tolerance change re-pairs the loaded tracks at once, so the result follows the setting. */
@@ -324,10 +335,6 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
         {t.exampleButton}
       </button>
       <p className="ss-example-credit">{t.exampleCredit}</p>
-      <figure className="ss-example-output" data-demo-result>
-        <figcaption>{t.exampleOutputLabel}</figcaption>
-        <pre>{SAMPLE_RESULT}</pre>
-      </figure>
     </div>
   );
 
@@ -348,6 +355,7 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
       state={frameState}
       error={frameError}
       optionsLabel={t.moreOptionsLabel}
+      showOptions
       options={
         <>
           <Fields columns={2}>
@@ -390,6 +398,9 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
         </>
       }
     >
+      {preferredFormat && <button type="button" className="ss-translate-sample" onClick={loadFormatSample}>
+        Try a {preferredFormat.toUpperCase()} example
+      </button>}
       <div className="ss-pair">
         <TrackCard
           side="a"
@@ -449,6 +460,7 @@ export function MergeTool({ t, demoSlot }: { t: UiStrings; offer?: PaywallOffer;
           </p>
         ) : null}
       </div>
+      <p className="ss-workspace-privacy">Your subtitle files stay on your device.</p>
       {result ? (
         <ResultView
           t={t}
@@ -531,11 +543,11 @@ function TrackCard({ side, t, label, hint, pasteLabel, fileAria, text, fileName,
         <p className="ss-drop-error" id={`track-${side}-error`} role="alert">
           {error}
         </p>
-      ) : (
+      ) : fileName || parse?.ok ? (
         <p className="ss-drop-name" id={`track-${side}-name`}>
           {fileName ?? (parse?.ok ? parsedChip(t, parse.parsed) : hint)}
         </p>
-      )}
+      ) : null}
       <label className="ss-file ss-secondary">
         {t.chooseFile}
         <input

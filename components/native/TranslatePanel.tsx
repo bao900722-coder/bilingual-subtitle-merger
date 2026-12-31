@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Section } from "../Layout";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { SubtitleFilePicker } from "./SubtitleFilePicker";
 
 const TARGET_LANGS = [
   "English", "Spanish", "French", "German", "Portuguese (Brazil)", "Italian",
@@ -15,7 +16,7 @@ const TARGET_LANGS = [
   "Indonesian", "Vietnamese", "Thai", "Turkish", "Polish", "Russian",
 ];
 
-type Me = { signedIn?: boolean; plan?: string; subscription?: boolean };
+type Me = { signedIn?: boolean; plan?: string; subscription?: boolean; translationTest?: boolean };
 type RunState = "idle" | "working" | "done" | "error";
 
 export function TranslatePanel({ t }: { t: UiStrings }) {
@@ -29,6 +30,21 @@ export function TranslatePanel({ t }: { t: UiStrings }) {
   const [error, setError] = useState<string | null>(null);
   const [download, setDownload] = useState<{ url: string; name: string } | null>(null);
   const urlRef = useRef<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const selectFile = (next: File | null) => {
+    setFile(next);
+    setError(null);
+    setState("idle");
+    setDownload(null);
+  };
+
+  const useSample = () => {
+    if (inputRef.current) inputRef.current.value = "";
+    selectFile(new File([
+      "1\n00:00:01,000 --> 00:00:03,000\nWelcome to the studio.\n\n2\n00:00:04,000 --> 00:00:06,000\nWe start recording now.\n"
+    ], "sample.srt", { type: "text/plain" }));
+  };
 
   // The account state alone decides which face this panel shows; an anonymous
   // visitor (or a failed probe) is simply a free visitor.
@@ -53,7 +69,7 @@ export function TranslatePanel({ t }: { t: UiStrings }) {
     [],
   );
 
-  const paid = Boolean(me?.signedIn && me?.subscription && me?.plan && me.plan !== "free");
+  const paid = Boolean(me?.signedIn && (me.translationTest || (me.subscription && me.plan && me.plan !== "free")));
 
   const run = async () => {
     if (!file) {
@@ -116,15 +132,15 @@ export function TranslatePanel({ t }: { t: UiStrings }) {
         </>
       ) : (
         <div className="ss-run">
+          {me.translationTest && !me.subscription ? (
+            <p className="ss-translate-note">{t.translateTestAccess}</p>
+          ) : null}
+          <p className="ss-translate-steps">{t.translateSteps}</p>
           <div className="ss-field">
             <label htmlFor="translate-file">{t.translateFileLabel}</label>
-            <input
-              id="translate-file"
-              className="ss-file-input"
-              type="file"
-              accept=".srt,.vtt,text/plain"
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-            />
+            <SubtitleFilePicker inputRef={inputRef} id="translate-file" fileName={file?.name}
+              disabled={state === "working"} onChange={selectFile} />
+            <button type="button" className="ss-translate-sample" onClick={useSample} disabled={state === "working"}>{t.translateSample}</button>
           </div>
           <div className="ss-field">
             <label htmlFor="translate-lang">{t.translateLangLabel}</label>
@@ -132,6 +148,7 @@ export function TranslatePanel({ t }: { t: UiStrings }) {
               id="translate-lang"
               className="ss-tool-select"
               value={lang}
+              disabled={state === "working"}
               onChange={(event) => setLang(event.target.value)}
             >
               {TARGET_LANGS.map((name) => (
@@ -141,9 +158,10 @@ export function TranslatePanel({ t }: { t: UiStrings }) {
               ))}
             </select>
           </div>
-          <button type="button" className="ss-primary" onClick={run} disabled={state === "working"}>
+          <button type="button" className="ss-primary" onClick={run} disabled={!file || state === "working"}>
             {t.translateRun}
           </button>
+          <p className="ss-translate-note">{t.translatePrivacy}</p>
           {state === "working" ? (
             <div className="ss-run-progress" role="status">
               <span className="ss-stage">{t.translateWorking.replace("{count}", "…")}</span>

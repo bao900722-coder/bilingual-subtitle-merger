@@ -6,6 +6,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 
@@ -37,8 +38,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
                 {item.label}
               </a>
             ))}
+            <a href="/ai-subtitle-translator/" aria-current={path === "/ai-subtitle-translator" ? "page" : undefined}>AI translation</a>
           </>
         }
+        actions={<AccountArea />}
         menuLabel={t.menuOpen}
       />
     </>

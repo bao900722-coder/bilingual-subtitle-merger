@@ -29,6 +29,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
             <p>{inline(content.heroText)}</p>
             <p className="ss-title-actions">
               <a className="ss-primary" href="/">{content.ctas[0]?.label}</a>
+              {" "}<a href="/ai-subtitle-translator/">Open AI Subtitle Translator</a>
             </p>
           </div>
         </div>

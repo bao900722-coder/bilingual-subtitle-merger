@@ -138,6 +138,29 @@ test("free plan answers 402 quota_exceeded", async () => {
   assert.equal(calls.length, 0);
 });
 
+test("configured tester can translate without a subscription, with a separate cap", async () => {
+  const db = fakeDb({ session: paidUser("free") });
+  const calls = [];
+  const res = await handleTranslate(req(SRT), env(db, { TRANSLATION_TEST_EMAIL: "U@example.com" }), { fetchImpl: provider(calls) });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).remaining, 9);
+  assert.equal(db.state.usageCharged, 1);
+  assert.equal(calls.length, 1);
+
+  const exhausted = fakeDb({ session: paidUser("free"), usage: { used: 10 } });
+  const denied = await handleTranslate(req(SRT), env(exhausted, { TRANSLATION_TEST_EMAIL: "u@example.com" }), { fetchImpl: provider(calls) });
+  assert.equal(denied.status, 402);
+  assert.equal(calls.length, 1);
+});
+
+test("test access does not apply to a different account", async () => {
+  const db = fakeDb({ session: paidUser("free") });
+  const calls = [];
+  const res = await handleTranslate(req(SRT), env(db, { TRANSLATION_TEST_EMAIL: "other@example.com" }), { fetchImpl: provider(calls) });
+  assert.equal(res.status, 402);
+  assert.equal(calls.length, 0);
+});
+
 test("a lapsed subscription (subscription_active 0) counts as free", async () => {
   const user = paidUser("translator");
   user.subscription_active = 0;

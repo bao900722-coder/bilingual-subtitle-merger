@@ -9,6 +9,7 @@
 //   401 auth_required            413 file_too_large
 //   402 quota_exceeded           503 translation_not_configured
 import { LIMITS, currentPeriod, isPackTier } from "./limits.mjs";
+import { isTranslationTester, TEST_TRANSLATION_LIMITS } from "./translation-access.mjs";
 import { parseCueFile, collectLines, buildBilingual, renderCueFile, makeTranslator, SubtitleParseError, TranslationError } from "./translate.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
@@ -49,20 +50,22 @@ async function userFor(request, env) {
 
 // The active paid plan behind this user, or "free". A recurring tier also
 // needs subscription_active — the webhook resets both together on a lapse.
-function planOf(user) {
+function planOf(user, env) {
   const plan = LIMITS[user?.plan] ? user.plan : "free";
-  if (plan !== "free" && !isPackTier(plan) && !user.subscription_active) return "free";
-  return plan;
+  const active = plan !== "free" && !isPackTier(plan) && !user.subscription_active ? "free" : plan;
+  return active === "free" && isTranslationTester(user, env) ? "translation-test" : active;
 }
+
+const limitsFor = (plan) => plan === "translation-test" ? TEST_TRANSLATION_LIMITS : LIMITS[plan];
 
 // { ok, used, limit, period? } — fail closed: when the quota store cannot be
 // read, nothing is translated, never billed blind.
 async function quotaFor(env, userId, plan) {
-  const limits = LIMITS[plan];
+  const limits = limitsFor(plan);
   try {
     if (isPackTier(plan)) {
       const row = await env.DB.prepare("SELECT total, used FROM translation_grants WHERE user_id = ?1").bind(userId).first();
-      const total = limits.translations_total;
+      const total = Number(row?.total ?? 0);
       const used = Number(row?.used ?? 0);
       return { ok: used < total, used, limit: total };
     }
@@ -118,8 +121,8 @@ export async function handleTranslate(request, env, { fetchImpl } = {}) {
   const targetLang = typeof body?.targetLang === "string" ? body.targetLang.trim().slice(0, 60) : "";
   if (!text.trim() || !targetLang) return json({ error: "invalid_request" }, 400);
 
-  const plan = planOf(user);
-  const limits = LIMITS[plan];
+  const plan = planOf(user, env);
+  const limits = limitsFor(plan);
   const bytes = new TextEncoder().encode(text).length;
   if (bytes > limits.max_file_bytes) {
     return json({ error: "file_too_large", max_file_bytes: limits.max_file_bytes }, 413);

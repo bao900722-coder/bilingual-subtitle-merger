@@ -16,8 +16,8 @@
 /** Every string the site's code uses, in the primary language. */
 const primary = {
   // Merge tool
-  trackALabel: "Track A · original language",
-  trackBLabel: "Track B · second language",
+  trackALabel: "01  Original language · top line",
+  trackBLabel: "02  Second language · bottom line",
   trackAName: "Track A",
   trackBName: "Track B",
   trackAHint: "Paste or drop a subtitle file — SRT, VTT, ASS, LRC and more",
@@ -135,7 +135,11 @@ const primary = {
   offerBullet3: "Watermark-free bilingual SRT, VTT and ASS export",
   // The server-side translation lane (paid, signed-in users; /api/translate)
   translateTitle: "AI translation",
-  translateLead: "Hand over one subtitle file, pick the target language, and get the second language written and merged into a bilingual file.",
+  translateLead: "Upload one subtitle file and choose a language. AI translates each line and returns a bilingual file with the original timing.",
+  translateSample: "Use sample subtitles",
+  translateSteps: "1. Choose an SRT or VTT file, or try the sample. 2. Select a language. 3. Translate and download.",
+  translatePrivacy: "Translation sends subtitle text to the server and AI provider.",
+  translateTestAccess: "Test access · Up to 10 translations per month, 1 MB per file.",
   translateFreeNote: "AI translation is part of the paid plans. The bilingual merge above stays free — everything runs in your browser, no account needed.",
   translateSeePlans: "See plans and prices",
   translateFileLabel: "Subtitle file (SRT or VTT)",
