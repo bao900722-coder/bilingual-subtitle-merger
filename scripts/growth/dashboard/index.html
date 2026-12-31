@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>运营数据 · Subtitle Merger</title><link rel="stylesheet" href="/ops/style.css"><script src="/ops/app.js" defer></script></head>
+<body><main>
+<header><div><a class="home" href="https://subtitlemerger.online/" target="_blank" rel="noopener">访问 Subtitle Merger ↗</a><h1>运营数据</h1><p>本机面板 · 访问、搜索、外链与转化表现 · <a href="/ops/connections/">数据源连接</a></p></div><div class="period" aria-label="统计周期"><button data-days="7" class="active">近 7 天</button><button data-days="28">近 28 天</button><button data-days="90">近 90 天</button></div></header>
+<section id="gate" class="panel" hidden></section>
+<div id="dashboard" hidden>
+<div id="summary" class="summary"></div>
+<section class="panel"><div class="section-head"><h2>访问趋势</h2><span id="range"></span></div><div id="chart"></div><p class="muted">页面浏览为匿名上报次数，无法据此计算独立访客。</p></section>
+<div class="grid">
+<section class="panel"><h2>访问来源</h2><div id="sources"></div></section>
+<section class="panel"><h2>热门页面</h2><div id="pages"></div></section>
+<section class="panel"><h2>Google 搜索</h2><div id="search"></div></section>
+<section class="panel"><h2>GA4 分析</h2><div id="ga4"></div></section>
+<section class="panel"><h2>Microsoft Clarity</h2><div id="clarity"></div></section>
+<section class="panel"><h2>外链</h2><div id="links"></div><h3>投稿渠道</h3><div id="backlink-channels"></div><p class="muted">每天 09:15 检查。仅对支持自动投稿的渠道提交，其余需人工操作。</p><form id="link-form"><label for="link-url">登记来源页</label><div class="input-row"><input id="link-url" type="url" placeholder="https://example.org/listing" required><button>保存</button></div><p id="link-message" class="muted" role="status"></p></form></section>
+<section class="panel"><h2>工具使用与报错</h2><div id="funnel"></div></section>
+<section class="panel"><h2>订单与收入</h2><div id="orders"></div><p class="muted">仅统计数据库中已支付状态的订单。</p></section>
+</div></div>
+<footer>Subtitle Merger · 私有运营面板</footer>
+</main></body></html>

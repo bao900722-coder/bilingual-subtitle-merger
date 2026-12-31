@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据源连接 · Subtitle Merger</title><link rel="stylesheet" href="/ops/style.css"><script src="/ops/connections.js" defer></script></head>
+<body><main>
+<header><div><a class="home" href="/ops/">← 返回运营面板</a><h1>数据源连接</h1><p>凭据保存在 VM 的受限配置目录中。</p></div></header>
+<section class="panel"><h2>Google Search Console 与 GA4</h2><p id="google-status" class="muted">读取状态中</p>
+<ol><li>在 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud</a> 启用 Search Console API、Google Analytics Data API。自动发现 GA4 属性还需 Analytics Admin API。</li>
+<li>创建 OAuth 客户端，应用类型选择“桌面应用”，下载 JSON。配置 OAuth 同意屏幕后将登录账号加入测试用户（如适用）。</li>
+<li>选择 JSON 并授权只读访问。</li></ol>
+<div class="input-row"><input id="client-file" type="file" accept=".json,application/json"><button id="save-client">保存客户端</button></div>
+<p><a id="google-auth" href="/auth/google/start" hidden>使用 Google 授权 ↗</a></p>
+<p id="search-write-status" class="muted"></p><p><a href="/auth/google/start?purpose=search-write">授权 Search Console 站点地图管理 ↗</a></p>
+<form id="properties"><label for="ga-property">GA4 数字属性 ID（自动发现失败时填写）</label><div class="input-row"><input id="ga-property" inputmode="numeric" placeholder="例如 123456789"><button>保存属性</button></div>
+<label for="gsc-site">Search Console 资源</label><select id="gsc-site"><option value="">授权后自动发现</option></select></form></section>
+<section class="panel"><h2>Microsoft Clarity</h2><p id="clarity-status" class="muted"></p>
+<p>打开 <a href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Clarity</a>，选择本站项目，在 Settings → Data Export 生成 API token。</p>
+<form id="clarity-form"><label for="clarity-token">项目 API token</label><div class="input-row"><input id="clarity-token" type="password" autocomplete="off" required placeholder="仅输入本机面板"><button>保存并验证</button></div></form></section>
+<section class="panel"><button id="sync">立即同步</button><p id="message" role="status" class="muted"></p></section>
+</main></body></html>
