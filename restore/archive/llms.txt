@@ -1,0 +1,41 @@
+# Bilingual Subtitle Merger
+
+> Merge two subtitle files into one bilingual SRT, VTT or ASS file in your browser. Preview and fix the pairing line by line before you export — free, local, no sign-up.
+
+## Pages
+
+- [Bilingual Subtitle Merger – Merge Two Subtitle Files Online Free](https://subtitlemerger.online/): Merge two SRT or VTT subtitle files into one bilingual file for free. Preview timing, fix mismatched lines, and download your subtitles online.
+- [Subtitle Merger Pricing – Free Merger, Paid Translation Plans](https://subtitlemerger.online/pricing/): Merging two subtitle files is free and runs on your device. Plans start at $6.99 a month for 30 translations, or a $7 pack of 10 that never expire.
+- [Contact Bilingual Subtitle Merger](https://subtitlemerger.online/contact/): Write to Bilingual Subtitle Merger about a merge result, a billing question or a privacy request. The message form reaches the site's owner directly.
+- [Privacy Policy](https://subtitlemerger.online/privacy/): How Bilingual Subtitle Merger handles your files and data: free merges never leave your device; paid translations send your subtitle file to our server.
+- [Terms of Service](https://subtitlemerger.online/terms/): The terms for using Bilingual Subtitle Merger: the free merger, paid translation plans, subscriptions, cancellation and acceptable use.
+- [Cookie Policy — Bilingual Subtitle Merger](https://subtitlemerger.online/cookies/): Cookie Policy for Bilingual Subtitle Merger: data practices, commitments, and how to reach the operator.
+- [Refund Policy](https://subtitlemerger.online/refund/): How refunds work at Bilingual Subtitle Merger: mistaken or duplicate charges are refunded; used plan periods and packs are handled case by case.
+- [Merge SRT Files Online – Free Bilingual SRT Merger](https://subtitlemerger.online/merge-srt-files/): Merge two SRT subtitle tracks by timestamp, review paired lines and download a bilingual SRT file in your browser.
+- [Merge VTT Files Online – WebVTT Subtitle Merger](https://subtitlemerger.online/merge-vtt-files/): Combine WebVTT subtitle tracks, check cue timing and download a bilingual VTT file in your browser.
+- [AI Subtitle Translator – Translate SRT and VTT Subtitles](https://subtitlemerger.online/ai-subtitle-translator/): Translate an SRT or VTT file into your chosen language and download a bilingual subtitle file with the original timing.
+- [Shift Subtitles Online – Fix SRT & VTT Timing](https://subtitlemerger.online/shift-subtitles/): Move every SRT or VTT cue earlier or later by the same number of milliseconds.
+- [SRT to VTT Converter – Free WebVTT Export](https://subtitlemerger.online/srt-to-vtt/): Turn an SRT file into WebVTT for a web player. Preview the timestamps and both languages before downloading.
+- [VTT to SRT Converter – Download SubRip Captions](https://subtitlemerger.online/vtt-to-srt/): Convert WebVTT captions into numbered SRT cues for a video editor or offline player.
+- [SRT & VTT to TXT – Extract Subtitle Text Online](https://subtitlemerger.online/subtitle-to-text/): Remove timestamps and cue numbers from SRT or VTT files. Save the dialogue as a UTF-8 text file.
+- [Subtitle Sync – Fix SRT & VTT Drift with Two Points](https://subtitlemerger.online/subtitle-sync/): Match two lines to the video to correct timing drift across an entire SRT or WebVTT track.
+- [Join SRT Files in Sequence – Combine Two Video Parts](https://subtitlemerger.online/join-srt-files/): Append the second subtitle file after the first video segment and renumber every cue in one SRT file.
+- [Bilingual Subtitle Splitter Online – Free Dual Subtitle Separation](https://subtitlemerger.online/bilingual-subtitle-splitter/): Separate two languages into timed SRT files. Review each line and download both tracks together or separately.
+- [Subtitle Splitter Online – Free SRT File Splitter](https://subtitlemerger.online/subtitle-splitter/): Cut an SRT or VTT file at a video timestamp, by cue count or into equal parts. Save the results as SRT files.
+- [ASS to SRT Converter Online – Free Dialogue Export](https://subtitlemerger.online/ass-to-srt/): Extract timed dialogue from ASS or SSA subtitles. Choose which events to keep and download a plain SRT file.
+- [SRT to ASS Converter Online – Free Subtitle Styling](https://subtitlemerger.online/srt-to-ass/): Style an SRT track with a font, outline, background and separate colors for bilingual lines. Preview your settings before export.
+- [Subtitle Cleaner Online – Free SRT & VTT Cleanup](https://subtitlemerger.online/subtitle-cleaner/): Remove unwanted formatting, sound descriptions or speaker labels from SRT and VTT. Review each change before saving as SRT.
+- [Subtitle Duplicate Remover Online – Free Repeated Cue Cleanup](https://subtitlemerger.online/subtitle-duplicate-remover/): Find consecutive repeats in SRT or VTT. Set the maximum gap, review individual matches and export a corrected SRT.
+- [Subtitle Tools – Merge, Convert, Sync & Edit Online](https://subtitlemerger.online/tools/): Find tools to merge, split, convert, sync, clean or translate subtitles and create captions from audio or video.
+- [Subtitle Quality Checker – Check SRT & VTT Reading Speed](https://subtitlemerger.online/subtitle-quality-checker/): Check SRT and VTT subtitles for reading speed, long lines, overlaps and timing issues. Review adjustable thresholds and download a CSV report.
+- [Subtitle Frame Rate Converter – Retiming SRT & VTT](https://subtitlemerger.online/subtitle-frame-rate-converter/): Retime SRT and VTT subtitles for a different video frame rate. Choose source and target fps, preview timestamps and download the converted file.
+- [Extract Subtitles from Video – Save Embedded Tracks as SRT](https://subtitlemerger.online/extract-subtitles-from-video/): Find embedded text subtitle tracks in a video and export a selected track as an SRT file.
+- [Audio to SRT Converter – Transcribe English Audio](https://subtitlemerger.online/audio-to-srt/): Turn English audio recordings up to ten minutes into editable SRT captions with local speech recognition.
+- [Video to SRT Converter – Transcribe English Video](https://subtitlemerger.online/video-to-srt/): Create an SRT subtitle file from spoken English in a video up to ten minutes. Review the generated captions before downloading.
+- [Video to VTT Converter – Create WebVTT Captions](https://subtitlemerger.online/video-to-vtt/): Generate editable WebVTT captions from English video speech for a web video player.
+- [Hardcoded Subtitle Extractor – Video OCR to SRT](https://subtitlemerger.online/hardcoded-subtitle-extractor/): Read burned-in subtitles from short videos using local OCR and export approximate SRT captions.
+- [Live Caption Generator – Microphone Captions to SRT](https://subtitlemerger.online/live-caption-generator/): Generate live captions from your microphone in a supported browser and download the recognized speech as SRT or VTT.
+
+## Optional
+
+- [Full text of every page](https://subtitlemerger.online/llms-full.txt)

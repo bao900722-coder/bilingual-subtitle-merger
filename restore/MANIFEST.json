@@ -1,0 +1,2730 @@
+{
+  "generatedAt": "2026-12-31T11:14:30.700Z",
+  "origin": "https://subtitlemerger.online",
+  "config": {
+    "concurrency": 4,
+    "timeoutMs": 15000,
+    "fileLimitBytes": 41943040,
+    "totalLimitBytes": 209715200,
+    "scanLimitBytesPerFile": 16777216,
+    "maxRedirects": 5
+  },
+  "sitemapRoutes": [
+    {
+      "route": "/",
+      "loc": "https://subtitlemerger.online/"
+    },
+    {
+      "route": "/pricing",
+      "loc": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "route": "/contact",
+      "loc": "https://subtitlemerger.online/contact/"
+    },
+    {
+      "route": "/privacy",
+      "loc": "https://subtitlemerger.online/privacy/"
+    },
+    {
+      "route": "/terms",
+      "loc": "https://subtitlemerger.online/terms/"
+    },
+    {
+      "route": "/cookies",
+      "loc": "https://subtitlemerger.online/cookies/"
+    },
+    {
+      "route": "/refund",
+      "loc": "https://subtitlemerger.online/refund/"
+    },
+    {
+      "route": "/merge-srt-files",
+      "loc": "https://subtitlemerger.online/merge-srt-files/"
+    },
+    {
+      "route": "/merge-vtt-files",
+      "loc": "https://subtitlemerger.online/merge-vtt-files/"
+    },
+    {
+      "route": "/ai-subtitle-translator",
+      "loc": "https://subtitlemerger.online/ai-subtitle-translator/"
+    },
+    {
+      "route": "/shift-subtitles",
+      "loc": "https://subtitlemerger.online/shift-subtitles/"
+    },
+    {
+      "route": "/srt-to-vtt",
+      "loc": "https://subtitlemerger.online/srt-to-vtt/"
+    },
+    {
+      "route": "/vtt-to-srt",
+      "loc": "https://subtitlemerger.online/vtt-to-srt/"
+    },
+    {
+      "route": "/subtitle-to-text",
+      "loc": "https://subtitlemerger.online/subtitle-to-text/"
+    },
+    {
+      "route": "/subtitle-sync",
+      "loc": "https://subtitlemerger.online/subtitle-sync/"
+    },
+    {
+      "route": "/join-srt-files",
+      "loc": "https://subtitlemerger.online/join-srt-files/"
+    },
+    {
+      "route": "/bilingual-subtitle-splitter",
+      "loc": "https://subtitlemerger.online/bilingual-subtitle-splitter/"
+    },
+    {
+      "route": "/subtitle-splitter",
+      "loc": "https://subtitlemerger.online/subtitle-splitter/"
+    },
+    {
+      "route": "/ass-to-srt",
+      "loc": "https://subtitlemerger.online/ass-to-srt/"
+    },
+    {
+      "route": "/srt-to-ass",
+      "loc": "https://subtitlemerger.online/srt-to-ass/"
+    },
+    {
+      "route": "/subtitle-cleaner",
+      "loc": "https://subtitlemerger.online/subtitle-cleaner/"
+    },
+    {
+      "route": "/subtitle-duplicate-remover",
+      "loc": "https://subtitlemerger.online/subtitle-duplicate-remover/"
+    },
+    {
+      "route": "/tools",
+      "loc": "https://subtitlemerger.online/tools/"
+    },
+    {
+      "route": "/subtitle-quality-checker",
+      "loc": "https://subtitlemerger.online/subtitle-quality-checker/"
+    },
+    {
+      "route": "/subtitle-frame-rate-converter",
+      "loc": "https://subtitlemerger.online/subtitle-frame-rate-converter/"
+    },
+    {
+      "route": "/extract-subtitles-from-video",
+      "loc": "https://subtitlemerger.online/extract-subtitles-from-video/"
+    },
+    {
+      "route": "/audio-to-srt",
+      "loc": "https://subtitlemerger.online/audio-to-srt/"
+    },
+    {
+      "route": "/video-to-srt",
+      "loc": "https://subtitlemerger.online/video-to-srt/"
+    },
+    {
+      "route": "/video-to-vtt",
+      "loc": "https://subtitlemerger.online/video-to-vtt/"
+    },
+    {
+      "route": "/hardcoded-subtitle-extractor",
+      "loc": "https://subtitlemerger.online/hardcoded-subtitle-extractor/"
+    },
+    {
+      "route": "/live-caption-generator",
+      "loc": "https://subtitlemerger.online/live-caption-generator/"
+    }
+  ],
+  "routeCount": 31,
+  "expectedRouteCount": 31,
+  "files": [
+    {
+      "url": "https://subtitlemerger.online/sitemap.xml",
+      "path": "restore/archive/sitemap.xml",
+      "bytes": 4537,
+      "sha256": "6ff321be13e3e49193aed05f1734c32dfdd4099c655292566c58deda865ec689",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/robots.txt",
+      "path": "restore/archive/robots.txt",
+      "bytes": 127,
+      "sha256": "18d2f9c6332f384ad2db9935ac11b660247dbb381374a739dc490431e0fc6e5f",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/favicon.svg",
+      "path": "restore/archive/favicon.svg",
+      "bytes": 339,
+      "sha256": "0c8688b67d34b6fc76fb7d64609ae32ae4ba6af381f67f7834e9b9f82db551f6",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/site.webmanifest",
+      "path": "restore/archive/site.webmanifest",
+      "bytes": 491,
+      "sha256": "5bbed0bacaef9601d99318983f8d3c29697486fed4aef0c6724047c5b0c6f600",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/llms.txt",
+      "path": "restore/archive/llms.txt",
+      "bytes": 7069,
+      "sha256": "f92b4289fed8ca2d6af8a6f2e20d320fc4174b0520760bf6515fa2db68906a81",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/icon.svg",
+      "path": "restore/archive/icon.svg",
+      "bytes": 339,
+      "sha256": "0c8688b67d34b6fc76fb7d64609ae32ae4ba6af381f67f7834e9b9f82db551f6",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/",
+      "path": "restore/archive/licenses/ffmpeg/index.html",
+      "bytes": 7220,
+      "sha256": "4571b4b0cb5d84788b16cd3a2078a3af6e48faea784b9037942f6c27665b059a",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/llms-full.txt",
+      "path": "restore/archive/llms-full.txt",
+      "bytes": 35726,
+      "sha256": "5116a905c9a8a856fc00eeec8afa6125747a1f1f22b0a3c470c51145262e27f9",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/manifest.json",
+      "path": "restore/archive/licenses/ffmpeg/manifest.json",
+      "bytes": 10629,
+      "sha256": "b5cb5513cda195c59f73db0d2fded209f3a2907fa60b40632d20200a2115cce0",
+      "source": "seed"
+    },
+    {
+      "url": "https://subtitlemerger.online/__next._tree.txt",
+      "path": "restore/archive/__next._tree.txt",
+      "bytes": 409,
+      "sha256": "98de0dc030096a80f35b2dc9fecf28e24dbbb61494abe3d37fde88c37e471e4d",
+      "route": "/",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/index.txt",
+      "path": "restore/archive/index.txt",
+      "bytes": 61470,
+      "sha256": "1a3859889e82810aa8c21df65530a32f3a228c96a28ce5b1cc40a5b792e77c04",
+      "route": "/",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/__next._full.txt",
+      "path": "restore/archive/__next._full.txt",
+      "bytes": 61470,
+      "sha256": "1a3859889e82810aa8c21df65530a32f3a228c96a28ce5b1cc40a5b792e77c04",
+      "route": "/",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/pricing/",
+      "path": "restore/archive/pricing/index.html",
+      "bytes": 89419,
+      "sha256": "16b9747a437a30de8be5dcda811b6c4738206f860694170fc53fc1cfafe17944",
+      "route": "/pricing",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/",
+      "path": "restore/archive/index.html",
+      "bytes": 87597,
+      "sha256": "fe282ea0cfc2fe2b98e884ef35c630548522e59fee4eca9a052b6ade4353da56",
+      "route": "/",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/pricing/__next._full.txt",
+      "path": "restore/archive/pricing/__next._full.txt",
+      "bytes": 64228,
+      "sha256": "a662768659daebac27bbabe290ed9fd026f0dbd9a9a854de136abf5fe930b8d4",
+      "route": "/pricing",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/pricing/__next._tree.txt",
+      "path": "restore/archive/pricing/__next._tree.txt",
+      "bytes": 517,
+      "sha256": "ed0262b449c2e9fc8ceaba9239e68cfc0fdc9c20e88aa3d9192bbb59880c65a2",
+      "route": "/pricing",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/__next.__PAGE__.txt",
+      "path": "restore/archive/__next.__PAGE__.txt",
+      "bytes": 60877,
+      "sha256": "1b54290e66e461cb4abd98570c8d5bc420c919b41640e347e9a60b99f0070e47",
+      "route": "/",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/contact/",
+      "path": "restore/archive/contact/index.html",
+      "bytes": 77776,
+      "sha256": "5771eabf3a715c4c40ad9668d9b0ff835aeb15cbebce8f55f178fcf0e591529b",
+      "route": "/contact",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/contact/index.txt",
+      "path": "restore/archive/contact/index.txt",
+      "bytes": 59036,
+      "sha256": "9051590f069d39e92bc63596d6842e6deacaa52b9a5b72844060a6a8af4f30f0",
+      "route": "/contact",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/pricing/index.txt",
+      "path": "restore/archive/pricing/index.txt",
+      "bytes": 64228,
+      "sha256": "a662768659daebac27bbabe290ed9fd026f0dbd9a9a854de136abf5fe930b8d4",
+      "route": "/pricing",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/pricing/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/pricing/__next.$c$path.__PAGE__.txt",
+      "bytes": 62990,
+      "sha256": "3a93b03da0ba788e9266fe702745a9991408a87abbc39bca83bb1b95f59541a5",
+      "route": "/pricing",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/contact/__next._tree.txt",
+      "path": "restore/archive/contact/__next._tree.txt",
+      "bytes": 517,
+      "sha256": "e84766e003c4f76aab3d4b81b215ca2ad41a76aeb4cb77424d604bb8cb888214",
+      "route": "/contact",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/contact/__next._full.txt",
+      "path": "restore/archive/contact/__next._full.txt",
+      "bytes": 59036,
+      "sha256": "9051590f069d39e92bc63596d6842e6deacaa52b9a5b72844060a6a8af4f30f0",
+      "route": "/contact",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/privacy/",
+      "path": "restore/archive/privacy/index.html",
+      "bytes": 73757,
+      "sha256": "8526e8cc6d5eb022264e24aae2e198c84586daaa7db7a7e46e3931720ddbedea",
+      "route": "/privacy",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/contact/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/contact/__next.$c$path.__PAGE__.txt",
+      "bytes": 57861,
+      "sha256": "f6c77715aaf6f406164cf6c746c9d762bb7304f148e324ebf93902bb78e409c3",
+      "route": "/contact",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/privacy/__next._tree.txt",
+      "path": "restore/archive/privacy/__next._tree.txt",
+      "bytes": 517,
+      "sha256": "7f8555dd2725f70e075fa2e6f5650db41202f8c94873cad0a061cc31ae4498c8",
+      "route": "/privacy",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/privacy/__next._full.txt",
+      "path": "restore/archive/privacy/__next._full.txt",
+      "bytes": 54746,
+      "sha256": "3a47cddfd0e6d25abb90676aa76768db4796afcc2b34300d79510fc20541a7f0",
+      "route": "/privacy",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/privacy/index.txt",
+      "path": "restore/archive/privacy/index.txt",
+      "bytes": 54746,
+      "sha256": "3a47cddfd0e6d25abb90676aa76768db4796afcc2b34300d79510fc20541a7f0",
+      "route": "/privacy",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/terms/",
+      "path": "restore/archive/terms/index.html",
+      "bytes": 71854,
+      "sha256": "5ba09cd037575edfef2ae2a0daf7fe5fb85ec44c99f9031bed8005afe936a910",
+      "route": "/terms",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/terms/index.txt",
+      "path": "restore/archive/terms/index.txt",
+      "bytes": 53534,
+      "sha256": "254f845661d2e4578c7113096f38f155a022e475d5c26060b577a10a78dc9ac4",
+      "route": "/terms",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/terms/__next._full.txt",
+      "path": "restore/archive/terms/__next._full.txt",
+      "bytes": 53534,
+      "sha256": "254f845661d2e4578c7113096f38f155a022e475d5c26060b577a10a78dc9ac4",
+      "route": "/terms",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/privacy/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/privacy/__next.$c$path.__PAGE__.txt",
+      "bytes": 53495,
+      "sha256": "a5633fb59aaad014afa564c648d28bf9d6a13450417d4ab2a6f69e6ea5e70451",
+      "route": "/privacy",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/cookies/",
+      "path": "restore/archive/cookies/index.html",
+      "bytes": 67166,
+      "sha256": "baefb377d1be3fba6f6db95caca9f50621ec1de9e4146c6c58e9824b40f07b9c",
+      "route": "/cookies",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/cookies/index.txt",
+      "path": "restore/archive/cookies/index.txt",
+      "bytes": 50768,
+      "sha256": "89ab3e11c8081b03e2999273d59ad4e41228acc81c7793c3d291cc9043edd88e",
+      "route": "/cookies",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/terms/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/terms/__next.$c$path.__PAGE__.txt",
+      "bytes": 52237,
+      "sha256": "eb668de68937ed4d5e86fbc86e08352f8bedbdeca50df743a53d094e9dc075ad",
+      "route": "/terms",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/cookies/__next._full.txt",
+      "path": "restore/archive/cookies/__next._full.txt",
+      "bytes": 50768,
+      "sha256": "89ab3e11c8081b03e2999273d59ad4e41228acc81c7793c3d291cc9043edd88e",
+      "route": "/cookies",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/cookies/__next._tree.txt",
+      "path": "restore/archive/cookies/__next._tree.txt",
+      "bytes": 517,
+      "sha256": "f7895571f835625e40ac04bc31da2d7fcfb4093d7e7474dbe82e5cd299c25575",
+      "route": "/cookies",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/terms/__next._tree.txt",
+      "path": "restore/archive/terms/__next._tree.txt",
+      "bytes": 515,
+      "sha256": "9016c41f6c97334303b76b256968bcfb70b4183b7166890c779fd06344fff2f5",
+      "route": "/terms",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/refund/",
+      "path": "restore/archive/refund/index.html",
+      "bytes": 68419,
+      "sha256": "afa1d49b1655b2e3dd8b9c70fc875323a63c52a84ebfe73f15325f197dde68eb",
+      "route": "/refund",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/refund/index.txt",
+      "path": "restore/archive/refund/index.txt",
+      "bytes": 51486,
+      "sha256": "89a9e204c3281ab50936d7d4f3b7a7aaba689e0eac8763119ac90dc7f90afdf7",
+      "route": "/refund",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/cookies/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/cookies/__next.$c$path.__PAGE__.txt",
+      "bytes": 49649,
+      "sha256": "d2ddfe92aed9b7599728faec7c9d8a3a5a03bc1831d9fbdd65c68bbbd2c71201",
+      "route": "/cookies",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/refund/__next._tree.txt",
+      "path": "restore/archive/refund/__next._tree.txt",
+      "bytes": 516,
+      "sha256": "57ef36d9b0fd6eee637567c7e0bdc075d9190bcd26837d0b9834f6465c642d9c",
+      "route": "/refund",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-srt-files/",
+      "path": "restore/archive/merge-srt-files/index.html",
+      "bytes": 83892,
+      "sha256": "0e1b6d27fb03cd767f565290d387d31dd07e5da23ad96d1971c100151a919dc8",
+      "route": "/merge-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/refund/__next._full.txt",
+      "path": "restore/archive/refund/__next._full.txt",
+      "bytes": 51486,
+      "sha256": "89a9e204c3281ab50936d7d4f3b7a7aaba689e0eac8763119ac90dc7f90afdf7",
+      "route": "/refund",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-srt-files/index.txt",
+      "path": "restore/archive/merge-srt-files/index.txt",
+      "bytes": 60671,
+      "sha256": "04c9a0df86ccd29bbf76233f29df0938b39b3b42d136fdc820bd2194d1e92383",
+      "route": "/merge-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-srt-files/__next._tree.txt",
+      "path": "restore/archive/merge-srt-files/__next._tree.txt",
+      "bytes": 525,
+      "sha256": "afa6d6d79592e9cd21dd15c654822bbf2511a1f97afa2f129548fbcc2cebd0e9",
+      "route": "/merge-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-vtt-files/",
+      "path": "restore/archive/merge-vtt-files/index.html",
+      "bytes": 81884,
+      "sha256": "659d43d25dba88922478417d212e447a9fd5c39ae2f17d0b75542f593b1443dc",
+      "route": "/merge-vtt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/refund/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/refund/__next.$c$path.__PAGE__.txt",
+      "bytes": 50234,
+      "sha256": "620af5ed679400edbc915018b9ab3203bff17550e2ba4f19a359dc54b607b12c",
+      "route": "/refund",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-srt-files/__next._full.txt",
+      "path": "restore/archive/merge-srt-files/__next._full.txt",
+      "bytes": 60671,
+      "sha256": "04c9a0df86ccd29bbf76233f29df0938b39b3b42d136fdc820bd2194d1e92383",
+      "route": "/merge-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-vtt-files/index.txt",
+      "path": "restore/archive/merge-vtt-files/index.txt",
+      "bytes": 59538,
+      "sha256": "ea9c7eef8798217ee16122564b1bea1222997f38e3ef152e63ac3096eeb43846",
+      "route": "/merge-vtt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-srt-files/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/merge-srt-files/__next.$c$path.__PAGE__.txt",
+      "bytes": 59622,
+      "sha256": "8823b2cf0e5a4b8eb561be78a3ccf7cda0180a7b45dbdca12336734b70e909c4",
+      "route": "/merge-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-vtt-files/__next._tree.txt",
+      "path": "restore/archive/merge-vtt-files/__next._tree.txt",
+      "bytes": 525,
+      "sha256": "04d3b502666dc44a1ab0c6b85d77f86d1f85dc2016b56a8d01b65464dc88ee00",
+      "route": "/merge-vtt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-vtt-files/__next._full.txt",
+      "path": "restore/archive/merge-vtt-files/__next._full.txt",
+      "bytes": 59538,
+      "sha256": "ea9c7eef8798217ee16122564b1bea1222997f38e3ef152e63ac3096eeb43846",
+      "route": "/merge-vtt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ai-subtitle-translator/__next._full.txt",
+      "path": "restore/archive/ai-subtitle-translator/__next._full.txt",
+      "bytes": 54632,
+      "sha256": "b671f96e6eaa198485db473561d3ad4a9bfc56e9f59fab9c59378186177875be",
+      "route": "/ai-subtitle-translator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ai-subtitle-translator/index.txt",
+      "path": "restore/archive/ai-subtitle-translator/index.txt",
+      "bytes": 54632,
+      "sha256": "b671f96e6eaa198485db473561d3ad4a9bfc56e9f59fab9c59378186177875be",
+      "route": "/ai-subtitle-translator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ai-subtitle-translator/__next._tree.txt",
+      "path": "restore/archive/ai-subtitle-translator/__next._tree.txt",
+      "bytes": 532,
+      "sha256": "dfb99e7e03b7798055e8d5372e0ce099cea982abc8dd1c7291dd0de627ae0149",
+      "route": "/ai-subtitle-translator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ai-subtitle-translator/",
+      "path": "restore/archive/ai-subtitle-translator/index.html",
+      "bytes": 76029,
+      "sha256": "5c9c5552ff756a5a39caecb0a278117318f3ec717ae6abd8951adfdd47ee1e4c",
+      "route": "/ai-subtitle-translator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/merge-vtt-files/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/merge-vtt-files/__next.$c$path.__PAGE__.txt",
+      "bytes": 58489,
+      "sha256": "5137e809e8210139d27522b2f812b37d94af329e4b9eecd7e7914718ee833079",
+      "route": "/merge-vtt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/shift-subtitles/index.txt",
+      "path": "restore/archive/shift-subtitles/index.txt",
+      "bytes": 52606,
+      "sha256": "cdee4911c39d2c7b68f393c4924ffe16eadfd897cfbace2c567e1cbfab6cae51",
+      "route": "/shift-subtitles",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/shift-subtitles/",
+      "path": "restore/archive/shift-subtitles/index.html",
+      "bytes": 71724,
+      "sha256": "d3656c23297f03c67a416bc2ca3edb22bc2297cb0170c44e6f5463f887260c18",
+      "route": "/shift-subtitles",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/shift-subtitles/__next._tree.txt",
+      "path": "restore/archive/shift-subtitles/__next._tree.txt",
+      "bytes": 525,
+      "sha256": "cca13aa4fbb485270ed5f5d22fe8d88dc4e9662f017d934665b4897ea3054f25",
+      "route": "/shift-subtitles",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-vtt/",
+      "path": "restore/archive/srt-to-vtt/index.html",
+      "bytes": 70529,
+      "sha256": "f7d3d48c4bb27fe0544dbfd04583945a77322400cf82f2b673554bbee1b55965",
+      "route": "/srt-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ai-subtitle-translator/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/ai-subtitle-translator/__next.$c$path.__PAGE__.txt",
+      "bytes": 53576,
+      "sha256": "6263b7e6fe39e60a81f8338781c3e48c48203caa4bfa7c0795f74853f01d7d1f",
+      "route": "/ai-subtitle-translator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/shift-subtitles/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/shift-subtitles/__next.$c$path.__PAGE__.txt",
+      "bytes": 51557,
+      "sha256": "80799c3351f581dae251a3fe0b1d13343685465a57be619bc90518aad2943aa6",
+      "route": "/shift-subtitles",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-vtt/__next._full.txt",
+      "path": "restore/archive/srt-to-vtt/__next._full.txt",
+      "bytes": 52026,
+      "sha256": "dd9b2cc241d3434b22c3691af2f59871c86ea5ea9cf7fc503038a76c8d7c1fa5",
+      "route": "/srt-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-vtt/index.txt",
+      "path": "restore/archive/srt-to-vtt/index.txt",
+      "bytes": 52026,
+      "sha256": "dd9b2cc241d3434b22c3691af2f59871c86ea5ea9cf7fc503038a76c8d7c1fa5",
+      "route": "/srt-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-vtt/__next._tree.txt",
+      "path": "restore/archive/srt-to-vtt/__next._tree.txt",
+      "bytes": 520,
+      "sha256": "ee24b4303bc242990734011533616c1b00a748c7fcdf47213e371041d6e7e334",
+      "route": "/srt-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/vtt-to-srt/",
+      "path": "restore/archive/vtt-to-srt/index.html",
+      "bytes": 70286,
+      "sha256": "b1bab2c3446b3157fe68e20eacb55bca6a0b81cb388c9e861116eb34d8043659",
+      "route": "/vtt-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/vtt-to-srt/index.txt",
+      "path": "restore/archive/vtt-to-srt/index.txt",
+      "bytes": 51904,
+      "sha256": "545d154dee48ccd645d45b40e7b56e957c76bd0eea81ac7e5560e84e947c9c08",
+      "route": "/vtt-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-vtt/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/srt-to-vtt/__next.$c$path.__PAGE__.txt",
+      "bytes": 50982,
+      "sha256": "a987a96b8eb5c422c90928c8f725a23e0287967a409ca154faa6b3ef2af56c85",
+      "route": "/srt-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/vtt-to-srt/__next._full.txt",
+      "path": "restore/archive/vtt-to-srt/__next._full.txt",
+      "bytes": 51904,
+      "sha256": "545d154dee48ccd645d45b40e7b56e957c76bd0eea81ac7e5560e84e947c9c08",
+      "route": "/vtt-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/vtt-to-srt/__next._tree.txt",
+      "path": "restore/archive/vtt-to-srt/__next._tree.txt",
+      "bytes": 520,
+      "sha256": "eabfb6c64de83c2fa200e643234798b60652423ebf65e3f899c8ddbc3552ccb0",
+      "route": "/vtt-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/shift-subtitles/__next._full.txt",
+      "path": "restore/archive/shift-subtitles/__next._full.txt",
+      "bytes": 52606,
+      "sha256": "cdee4911c39d2c7b68f393c4924ffe16eadfd897cfbace2c567e1cbfab6cae51",
+      "route": "/shift-subtitles",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-to-text/",
+      "path": "restore/archive/subtitle-to-text/index.html",
+      "bytes": 70780,
+      "sha256": "a3724019bbe4498c342cfcd31fa1857c84b7f8854542cb870ef70d1b24dcf676",
+      "route": "/subtitle-to-text",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/vtt-to-srt/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/vtt-to-srt/__next.$c$path.__PAGE__.txt",
+      "bytes": 50860,
+      "sha256": "3e0abbf32ad373734885459da092c7bf42c0bfb44b279677e9fe956c0754794e",
+      "route": "/vtt-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-to-text/index.txt",
+      "path": "restore/archive/subtitle-to-text/index.txt",
+      "bytes": 52126,
+      "sha256": "2982fdc8cc6eeea17e14bf7ca27a3051b4ca8712758dab7515bdabe6e83bfc27",
+      "route": "/subtitle-to-text",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-to-text/__next._full.txt",
+      "path": "restore/archive/subtitle-to-text/__next._full.txt",
+      "bytes": 52126,
+      "sha256": "2982fdc8cc6eeea17e14bf7ca27a3051b4ca8712758dab7515bdabe6e83bfc27",
+      "route": "/subtitle-to-text",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-to-text/__next._tree.txt",
+      "path": "restore/archive/subtitle-to-text/__next._tree.txt",
+      "bytes": 526,
+      "sha256": "eb3e9b09e2010fe7ee8dbc1c7db79872f157dfdada42db42376f0c840a85c5a1",
+      "route": "/subtitle-to-text",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-sync/",
+      "path": "restore/archive/subtitle-sync/index.html",
+      "bytes": 73213,
+      "sha256": "0e9f4bc4b75675d71eb150b55096026b201536799f92a70aebe23fd954a5e2ae",
+      "route": "/subtitle-sync",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-sync/__next._tree.txt",
+      "path": "restore/archive/subtitle-sync/__next._tree.txt",
+      "bytes": 523,
+      "sha256": "73b1a3134bf3f46a9cded98d7366210bd4ab32106701bfb9470e7404bdab001a",
+      "route": "/subtitle-sync",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-sync/__next._full.txt",
+      "path": "restore/archive/subtitle-sync/__next._full.txt",
+      "bytes": 53082,
+      "sha256": "3e468d572a235d98727524e33126e475c6a2158fc0645f1653e51a0a108a4c58",
+      "route": "/subtitle-sync",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-sync/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/subtitle-sync/__next.$c$path.__PAGE__.txt",
+      "bytes": 52035,
+      "sha256": "363e1a75f3242cf74adaf560e87644395f0c7bbd04fbd812dfc0c79c68a0e995",
+      "route": "/subtitle-sync",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-to-text/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/subtitle-to-text/__next.$c$path.__PAGE__.txt",
+      "bytes": 51076,
+      "sha256": "df46c1602e5478bfe7da09e784e00e1d3732fbe986892a3d523f98f642caf53b",
+      "route": "/subtitle-to-text",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-sync/index.txt",
+      "path": "restore/archive/subtitle-sync/index.txt",
+      "bytes": 53082,
+      "sha256": "3e468d572a235d98727524e33126e475c6a2158fc0645f1653e51a0a108a4c58",
+      "route": "/subtitle-sync",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/join-srt-files/__next._tree.txt",
+      "path": "restore/archive/join-srt-files/__next._tree.txt",
+      "bytes": 524,
+      "sha256": "f09d41597f84e346274bee10eb28b0029cb6a97c2c68d90eb9c756beb98247e9",
+      "route": "/join-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/join-srt-files/__next._full.txt",
+      "path": "restore/archive/join-srt-files/__next._full.txt",
+      "bytes": 52529,
+      "sha256": "099a3e11eff9d1876dfdec22a3741aaff9e785ce4f54987d54079b77cd4f16ce",
+      "route": "/join-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/bilingual-subtitle-splitter/",
+      "path": "restore/archive/bilingual-subtitle-splitter/index.html",
+      "bytes": 72210,
+      "sha256": "3d8a95899bea0eafbadf095025c8b3b69408d624313716c8552a05aa8ec5fb2e",
+      "route": "/bilingual-subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/join-srt-files/index.txt",
+      "path": "restore/archive/join-srt-files/index.txt",
+      "bytes": 52529,
+      "sha256": "099a3e11eff9d1876dfdec22a3741aaff9e785ce4f54987d54079b77cd4f16ce",
+      "route": "/join-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/join-srt-files/",
+      "path": "restore/archive/join-srt-files/index.html",
+      "bytes": 72231,
+      "sha256": "c3513ed8f7b486a199a7cd6bf60b39496f2abe42d5f249cc1537e87cec785693",
+      "route": "/join-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/bilingual-subtitle-splitter/__next._tree.txt",
+      "path": "restore/archive/bilingual-subtitle-splitter/__next._tree.txt",
+      "bytes": 537,
+      "sha256": "bec5e22115f64a993bb01587d320e61105fa566c6e901efe6e44598a879782f8",
+      "route": "/bilingual-subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/join-srt-files/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/join-srt-files/__next.$c$path.__PAGE__.txt",
+      "bytes": 51481,
+      "sha256": "76c4064ebba64ff41b2541e0b7de68a5a3f5c40e792095b8393116b9964d606b",
+      "route": "/join-srt-files",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-splitter/",
+      "path": "restore/archive/subtitle-splitter/index.html",
+      "bytes": 58865,
+      "sha256": "91952f1c14d7a90575a495dc3a9867288bad9f4d8a6c54e7a345a8eba1f9ba19",
+      "route": "/subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/bilingual-subtitle-splitter/index.txt",
+      "path": "restore/archive/bilingual-subtitle-splitter/index.txt",
+      "bytes": 52747,
+      "sha256": "48c622b00f17f2ae95a0b318f747f1f097cf825cf08e0781c4a46de4c6730b94",
+      "route": "/bilingual-subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/bilingual-subtitle-splitter/__next._full.txt",
+      "path": "restore/archive/bilingual-subtitle-splitter/__next._full.txt",
+      "bytes": 52747,
+      "sha256": "48c622b00f17f2ae95a0b318f747f1f097cf825cf08e0781c4a46de4c6730b94",
+      "route": "/bilingual-subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-splitter/__next._tree.txt",
+      "path": "restore/archive/subtitle-splitter/__next._tree.txt",
+      "bytes": 527,
+      "sha256": "3d25c3d0d700715717b51fa4d34f58c9e9cc5c0d3b84694d436ed2a6bb723240",
+      "route": "/subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-splitter/index.txt",
+      "path": "restore/archive/subtitle-splitter/index.txt",
+      "bytes": 52329,
+      "sha256": "cbeee19d473778bdb9533bce1440f729d836c9ec0c0a4bcd1e23858008dbf941",
+      "route": "/subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ass-to-srt/",
+      "path": "restore/archive/ass-to-srt/index.html",
+      "bytes": 70829,
+      "sha256": "f7bc65ddbc5b50d249fd1ef3826710bd28e771d38558f09f55b25355f9fd423b",
+      "route": "/ass-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-splitter/__next._full.txt",
+      "path": "restore/archive/subtitle-splitter/__next._full.txt",
+      "bytes": 52329,
+      "sha256": "cbeee19d473778bdb9533bce1440f729d836c9ec0c0a4bcd1e23858008dbf941",
+      "route": "/subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/bilingual-subtitle-splitter/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/bilingual-subtitle-splitter/__next.$c$path.__PAGE__.txt",
+      "bytes": 51686,
+      "sha256": "f4026bb3f12074dcf3b8ec41f7a9d2b368ffecd27a718d8ffed5b1a63f37c5eb",
+      "route": "/bilingual-subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ass-to-srt/__next._full.txt",
+      "path": "restore/archive/ass-to-srt/__next._full.txt",
+      "bytes": 52034,
+      "sha256": "1bb34c1036fae8364a7f9219a9ed4c810db0370326f198b5efa6d4b0e26720e6",
+      "route": "/ass-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ass-to-srt/__next._tree.txt",
+      "path": "restore/archive/ass-to-srt/__next._tree.txt",
+      "bytes": 520,
+      "sha256": "5fa8db241e58ddedad38a07ef8b3f1debd5a8471e0c08e8eba03b7b72ad20176",
+      "route": "/ass-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ass-to-srt/index.txt",
+      "path": "restore/archive/ass-to-srt/index.txt",
+      "bytes": 52034,
+      "sha256": "1bb34c1036fae8364a7f9219a9ed4c810db0370326f198b5efa6d4b0e26720e6",
+      "route": "/ass-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-splitter/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/subtitle-splitter/__next.$c$path.__PAGE__.txt",
+      "bytes": 51278,
+      "sha256": "52328a1fb093c1c350ebbd80a2c758104b21b4c971f19be99a25876191482706",
+      "route": "/subtitle-splitter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-ass/",
+      "path": "restore/archive/srt-to-ass/index.html",
+      "bytes": 72040,
+      "sha256": "5c988b49460c85854f455276e488ed2de5a8eeeb5befd8d86f44725955eaf671",
+      "route": "/srt-to-ass",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-ass/index.txt",
+      "path": "restore/archive/srt-to-ass/index.txt",
+      "bytes": 52175,
+      "sha256": "00107cf011eb70f43caee3a15da862b7503fcdc18ad38aa79cf64c0af36f93ec",
+      "route": "/srt-to-ass",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-ass/__next._tree.txt",
+      "path": "restore/archive/srt-to-ass/__next._tree.txt",
+      "bytes": 520,
+      "sha256": "cc8d6fba18f97478b878f51e18ba1476e5ab4d3d7eb121f4bf734f06f414b569",
+      "route": "/srt-to-ass",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-ass/__next._full.txt",
+      "path": "restore/archive/srt-to-ass/__next._full.txt",
+      "bytes": 52175,
+      "sha256": "00107cf011eb70f43caee3a15da862b7503fcdc18ad38aa79cf64c0af36f93ec",
+      "route": "/srt-to-ass",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/srt-to-ass/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/srt-to-ass/__next.$c$path.__PAGE__.txt",
+      "bytes": 51131,
+      "sha256": "f223c5b62bf1b677d345761811daf5d11b9e3450af0c696c23b52c234372cf5b",
+      "route": "/srt-to-ass",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/ass-to-srt/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/ass-to-srt/__next.$c$path.__PAGE__.txt",
+      "bytes": 50990,
+      "sha256": "d3c9c5e8971f96d23d8175e2c6292f60da6433276c56aca39ce70d93d6d0e2cb",
+      "route": "/ass-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-cleaner/__next._full.txt",
+      "path": "restore/archive/subtitle-cleaner/__next._full.txt",
+      "bytes": 52718,
+      "sha256": "7824c59eea7ee1cbb85244d65df82d258c43817dd3ba720481f4851daf68a9c1",
+      "route": "/subtitle-cleaner",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-cleaner/__next._tree.txt",
+      "path": "restore/archive/subtitle-cleaner/__next._tree.txt",
+      "bytes": 526,
+      "sha256": "2f241ac1ad5fcdeb4aa6cc7d1e376e16a9c5a4300da6a67566918a57ce9b5f06",
+      "route": "/subtitle-cleaner",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-cleaner/",
+      "path": "restore/archive/subtitle-cleaner/index.html",
+      "bytes": 58754,
+      "sha256": "eaf0e7dc4856d0de8a964c24a7da667d7a22b09a95a6a7199b48d55c10854f8a",
+      "route": "/subtitle-cleaner",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-duplicate-remover/",
+      "path": "restore/archive/subtitle-duplicate-remover/index.html",
+      "bytes": 58765,
+      "sha256": "6df7c2da14253b3f6d7f73ec1fec4bee945f4cc2b208d3a97010a6028f659609",
+      "route": "/subtitle-duplicate-remover",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-duplicate-remover/index.txt",
+      "path": "restore/archive/subtitle-duplicate-remover/index.txt",
+      "bytes": 52598,
+      "sha256": "4d099ae50ae57b4703218edb890ad250ac5efaf43dfa3a63399cd6f336ec30c1",
+      "route": "/subtitle-duplicate-remover",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-duplicate-remover/__next._tree.txt",
+      "path": "restore/archive/subtitle-duplicate-remover/__next._tree.txt",
+      "bytes": 536,
+      "sha256": "c1a785f4eaefe43080e66903959d21ae9dd11e8e1d044b44943be4328207f5eb",
+      "route": "/subtitle-duplicate-remover",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-cleaner/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/subtitle-cleaner/__next.$c$path.__PAGE__.txt",
+      "bytes": 51668,
+      "sha256": "917beeaa0fe737bb977f6146aef78438a12727e50429ff14ab09833dee9a3a8a",
+      "route": "/subtitle-cleaner",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-cleaner/index.txt",
+      "path": "restore/archive/subtitle-cleaner/index.txt",
+      "bytes": 52718,
+      "sha256": "7824c59eea7ee1cbb85244d65df82d258c43817dd3ba720481f4851daf68a9c1",
+      "route": "/subtitle-cleaner",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-duplicate-remover/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/subtitle-duplicate-remover/__next.$c$path.__PAGE__.txt",
+      "bytes": 51538,
+      "sha256": "173e0aaa799bd569cd625b1d3dfd7b6f15d7763cc819f33dd526ef9ecb968e2a",
+      "route": "/subtitle-duplicate-remover",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-duplicate-remover/__next._full.txt",
+      "path": "restore/archive/subtitle-duplicate-remover/__next._full.txt",
+      "bytes": 52598,
+      "sha256": "4d099ae50ae57b4703218edb890ad250ac5efaf43dfa3a63399cd6f336ec30c1",
+      "route": "/subtitle-duplicate-remover",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/tools/__next._tree.txt",
+      "path": "restore/archive/tools/__next._tree.txt",
+      "bytes": 515,
+      "sha256": "6cf7d17932bc1f204e267928ba567580c6b9dcb3c05cd4a6fc14ed071f9c854f",
+      "route": "/tools",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/tools/",
+      "path": "restore/archive/tools/index.html",
+      "bytes": 76828,
+      "sha256": "9e2e1b8fdec04b238c8039d2db3f514ecfd4faa15e162ba73c7157ae09ab3d93",
+      "route": "/tools",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/tools/__next._full.txt",
+      "path": "restore/archive/tools/__next._full.txt",
+      "bytes": 56122,
+      "sha256": "22cf522629c55a7d06e8501c8bf7dfc25de61814bf92d694a9fb685f4e4f5769",
+      "route": "/tools",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-quality-checker/",
+      "path": "restore/archive/subtitle-quality-checker/index.html",
+      "bytes": 73650,
+      "sha256": "4c10532d65d56e7a770d10c4eda5950fef245682a0c022730d2ff988f78ca48b",
+      "route": "/subtitle-quality-checker",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/tools/index.txt",
+      "path": "restore/archive/tools/index.txt",
+      "bytes": 56122,
+      "sha256": "22cf522629c55a7d06e8501c8bf7dfc25de61814bf92d694a9fb685f4e4f5769",
+      "route": "/tools",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-quality-checker/__next._tree.txt",
+      "path": "restore/archive/subtitle-quality-checker/__next._tree.txt",
+      "bytes": 534,
+      "sha256": "74161c510637be9f886157c51827196378e8ceb1d2c4fe7b28ee490b9575b325",
+      "route": "/subtitle-quality-checker",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/tools/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/tools/__next.$c$path.__PAGE__.txt",
+      "bytes": 55083,
+      "sha256": "3c7655932f490034899a1dfa11aabf3aa41f1b68f5be22b453789cc0c80ccd2f",
+      "route": "/tools",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-quality-checker/__next._full.txt",
+      "path": "restore/archive/subtitle-quality-checker/__next._full.txt",
+      "bytes": 53492,
+      "sha256": "34cde77f2a5523dce2ab2e6592623ffdce48ec350577cfd72924810886a32cfd",
+      "route": "/subtitle-quality-checker",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-frame-rate-converter/",
+      "path": "restore/archive/subtitle-frame-rate-converter/index.html",
+      "bytes": 74242,
+      "sha256": "86738b3bf5382a817a3acb8e68ddb7e575f03a43728b0a636f02599e2e8088af",
+      "route": "/subtitle-frame-rate-converter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-quality-checker/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/subtitle-quality-checker/__next.$c$path.__PAGE__.txt",
+      "bytes": 52434,
+      "sha256": "fbc0b8d73b645460d403a2742229023716a3e75dfeb68b23bc8893fa90bfca5c",
+      "route": "/subtitle-quality-checker",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-frame-rate-converter/index.txt",
+      "path": "restore/archive/subtitle-frame-rate-converter/index.txt",
+      "bytes": 53644,
+      "sha256": "6670a80e001cab45143ab00da8cb751cc10f490d0a50930a88544903fdbfcbd3",
+      "route": "/subtitle-frame-rate-converter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-quality-checker/index.txt",
+      "path": "restore/archive/subtitle-quality-checker/index.txt",
+      "bytes": 53492,
+      "sha256": "34cde77f2a5523dce2ab2e6592623ffdce48ec350577cfd72924810886a32cfd",
+      "route": "/subtitle-quality-checker",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-frame-rate-converter/__next._tree.txt",
+      "path": "restore/archive/subtitle-frame-rate-converter/__next._tree.txt",
+      "bytes": 539,
+      "sha256": "3d70aa4459689afe30276c0d210311c651002e51ac34655097e882b7f6328ed4",
+      "route": "/subtitle-frame-rate-converter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-frame-rate-converter/__next._full.txt",
+      "path": "restore/archive/subtitle-frame-rate-converter/__next._full.txt",
+      "bytes": 53644,
+      "sha256": "6670a80e001cab45143ab00da8cb751cc10f490d0a50930a88544903fdbfcbd3",
+      "route": "/subtitle-frame-rate-converter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/extract-subtitles-from-video/index.txt",
+      "path": "restore/archive/extract-subtitles-from-video/index.txt",
+      "bytes": 52144,
+      "sha256": "ef204948142b2734577223034b7b7c6cd2dac311f0f20a114a127f4173393e0a",
+      "route": "/extract-subtitles-from-video",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/extract-subtitles-from-video/__next._full.txt",
+      "path": "restore/archive/extract-subtitles-from-video/__next._full.txt",
+      "bytes": 52144,
+      "sha256": "ef204948142b2734577223034b7b7c6cd2dac311f0f20a114a127f4173393e0a",
+      "route": "/extract-subtitles-from-video",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/extract-subtitles-from-video/__next._tree.txt",
+      "path": "restore/archive/extract-subtitles-from-video/__next._tree.txt",
+      "bytes": 538,
+      "sha256": "e5d4a34fb0568047f403e6741a6a2a1617c20555af3b7237e7505c393d80e27f",
+      "route": "/extract-subtitles-from-video",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/subtitle-frame-rate-converter/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/subtitle-frame-rate-converter/__next.$c$path.__PAGE__.txt",
+      "bytes": 52581,
+      "sha256": "c554cac2be27871bfd4615ad96deb269b48ff9b067dd5f78b59909f2161764da",
+      "route": "/subtitle-frame-rate-converter",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/extract-subtitles-from-video/",
+      "path": "restore/archive/extract-subtitles-from-video/index.html",
+      "bytes": 70451,
+      "sha256": "1934c643bc70d66330c019fbb080070c4bcd084a1e1dae3c4b32a2cdca031923",
+      "route": "/extract-subtitles-from-video",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/audio-to-srt/index.txt",
+      "path": "restore/archive/audio-to-srt/index.txt",
+      "bytes": 51965,
+      "sha256": "ed10218b16caf76749184a808b30065292830bce51525637887f4102103532ab",
+      "route": "/audio-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/extract-subtitles-from-video/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/extract-subtitles-from-video/__next.$c$path.__PAGE__.txt",
+      "bytes": 51082,
+      "sha256": "b74d61675847cb1e1daaee8dec45bdfe4e45f30a78fc3de766a657e69fe9e592",
+      "route": "/extract-subtitles-from-video",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/audio-to-srt/__next._tree.txt",
+      "path": "restore/archive/audio-to-srt/__next._tree.txt",
+      "bytes": 522,
+      "sha256": "11e86f781eadf8441b277a294a741ca3b964fcca84b5b9caef6880128167d77d",
+      "route": "/audio-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/audio-to-srt/__next._full.txt",
+      "path": "restore/archive/audio-to-srt/__next._full.txt",
+      "bytes": 51965,
+      "sha256": "ed10218b16caf76749184a808b30065292830bce51525637887f4102103532ab",
+      "route": "/audio-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-srt/",
+      "path": "restore/archive/video-to-srt/index.html",
+      "bytes": 70105,
+      "sha256": "8f128e394042502ef226428565a26f043e71138a694f2020dd57a4d38355ec47",
+      "route": "/video-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/audio-to-srt/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/audio-to-srt/__next.$c$path.__PAGE__.txt",
+      "bytes": 50919,
+      "sha256": "64250b0c212ff8cfac2eb6d4aa2ff917583c644cbbedeeca0fd6f790bebad3aa",
+      "route": "/audio-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/audio-to-srt/",
+      "path": "restore/archive/audio-to-srt/index.html",
+      "bytes": 70171,
+      "sha256": "37aece3ef0586ae54c8f422af43403d4482796ae976b5e4a650ec76bd2a8604e",
+      "route": "/audio-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-srt/index.txt",
+      "path": "restore/archive/video-to-srt/index.txt",
+      "bytes": 51937,
+      "sha256": "e7ad9d4051653b4ca84ae5025605f003db09d12829b0be4f8c3d5b8aa0bc30b1",
+      "route": "/video-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-srt/__next._tree.txt",
+      "path": "restore/archive/video-to-srt/__next._tree.txt",
+      "bytes": 522,
+      "sha256": "db5f296c70f91df330461f095f79ef7f3f1ec099360295d2e312fff80de562ab",
+      "route": "/video-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-srt/__next._full.txt",
+      "path": "restore/archive/video-to-srt/__next._full.txt",
+      "bytes": 51937,
+      "sha256": "e7ad9d4051653b4ca84ae5025605f003db09d12829b0be4f8c3d5b8aa0bc30b1",
+      "route": "/video-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-vtt/",
+      "path": "restore/archive/video-to-vtt/index.html",
+      "bytes": 69857,
+      "sha256": "ffd5e32e537cbaa57b333ebf23ac22befefddc70e2c3e2da9f10c8f01443abb8",
+      "route": "/video-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-vtt/__next._tree.txt",
+      "path": "restore/archive/video-to-vtt/__next._tree.txt",
+      "bytes": 522,
+      "sha256": "25a247ff427b3b90feb6ea88f882e8a77e1a6454a8b7c2e5fb3100a7a6065781",
+      "route": "/video-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-vtt/__next._full.txt",
+      "path": "restore/archive/video-to-vtt/__next._full.txt",
+      "bytes": 51803,
+      "sha256": "c68262f0a1360d7371262c5e5f9c4b454cca2ec4996e36515c7f19200ee78940",
+      "route": "/video-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/hardcoded-subtitle-extractor/",
+      "path": "restore/archive/hardcoded-subtitle-extractor/index.html",
+      "bytes": 71180,
+      "sha256": "d3501e530bf1de853419c4da1299e2fb3eb4c2f812ce70839257a0ad8229e243",
+      "route": "/hardcoded-subtitle-extractor",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/hardcoded-subtitle-extractor/index.txt",
+      "path": "restore/archive/hardcoded-subtitle-extractor/index.txt",
+      "bytes": 52310,
+      "sha256": "501cbbf2269c9f2457182532e59af7ae23bc1f71940512b5d86632d35cd8ad96",
+      "route": "/hardcoded-subtitle-extractor",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-vtt/index.txt",
+      "path": "restore/archive/video-to-vtt/index.txt",
+      "bytes": 51803,
+      "sha256": "c68262f0a1360d7371262c5e5f9c4b454cca2ec4996e36515c7f19200ee78940",
+      "route": "/video-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/hardcoded-subtitle-extractor/__next._full.txt",
+      "path": "restore/archive/hardcoded-subtitle-extractor/__next._full.txt",
+      "bytes": 52310,
+      "sha256": "501cbbf2269c9f2457182532e59af7ae23bc1f71940512b5d86632d35cd8ad96",
+      "route": "/hardcoded-subtitle-extractor",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/hardcoded-subtitle-extractor/__next._tree.txt",
+      "path": "restore/archive/hardcoded-subtitle-extractor/__next._tree.txt",
+      "bytes": 538,
+      "sha256": "a6ffeb72412ecc6bfb8780ed73c99e423cade4e6c2ba22e03ab763ea5db97be0",
+      "route": "/hardcoded-subtitle-extractor",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-srt/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/video-to-srt/__next.$c$path.__PAGE__.txt",
+      "bytes": 50891,
+      "sha256": "87056cfdee94faf6a26082095cd36e9cd9a59dc64530fbae5ba07c084a1f37b0",
+      "route": "/video-to-srt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/live-caption-generator/",
+      "path": "restore/archive/live-caption-generator/index.html",
+      "bytes": 71075,
+      "sha256": "15284adcd317b332e04e674d90492839625b4e5e310f631cce17bb434d2fa767",
+      "route": "/live-caption-generator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/video-to-vtt/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/video-to-vtt/__next.$c$path.__PAGE__.txt",
+      "bytes": 50757,
+      "sha256": "24465544f8f455f637adb6d3bcff6c84f1336d28efd9dbdc654d939a7b5d3478",
+      "route": "/video-to-vtt",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/live-caption-generator/__next._full.txt",
+      "path": "restore/archive/live-caption-generator/__next._full.txt",
+      "bytes": 52173,
+      "sha256": "d8016f05eecc0262ae3c3d3fb682e2bb7ce59dbe8a304ae0f8f04d890e37cfae",
+      "route": "/live-caption-generator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/live-caption-generator/__next._tree.txt",
+      "path": "restore/archive/live-caption-generator/__next._tree.txt",
+      "bytes": 532,
+      "sha256": "550ee1b3d95768944cd099790890e7b71054a8c680db125eac17583a90820875",
+      "route": "/live-caption-generator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/source-download.js",
+      "path": "restore/archive/licenses/ffmpeg/source-download.js",
+      "bytes": 1488,
+      "sha256": "f1954684f49e92450c47895319e9c2df639597f2c4baa809b777fc660b12e846",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/live-caption-generator/index.txt",
+      "path": "restore/archive/live-caption-generator/index.txt",
+      "bytes": 52173,
+      "sha256": "d8016f05eecc0262ae3c3d3fb682e2bb7ce59dbe8a304ae0f8f04d890e37cfae",
+      "route": "/live-caption-generator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/GPL-2.0.txt",
+      "path": "restore/archive/licenses/ffmpeg/GPL-2.0.txt",
+      "bytes": 17984,
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/hardcoded-subtitle-extractor/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/hardcoded-subtitle-extractor/__next.$c$path.__PAGE__.txt",
+      "bytes": 51248,
+      "sha256": "b2efc19def405ad0c352e2baa129ea669831d2c70a2b83f0494ffda742becb92",
+      "route": "/hardcoded-subtitle-extractor",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg.wasm/",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg.wasm/index.html",
+      "bytes": 194,
+      "sha256": "55b34982cd27d6ec538e8f93124908fe33c26f8d2a678220c61d37b095d86c08",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/live-caption-generator/__next.$c$path.__PAGE__.txt",
+      "path": "restore/archive/live-caption-generator/__next.$c$path.__PAGE__.txt",
+      "bytes": 51117,
+      "sha256": "a5181162f248cef0f43231a334a14f3284150801b030b7990f9cb543b7ea7330",
+      "route": "/live-caption-generator",
+      "source": "sitemap"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg/index.html",
+      "bytes": 408,
+      "sha256": "159716245f19fa9d2634930472192f1784ccc116b78ec5df0370944bdcdecbd7",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/x264/",
+      "path": "restore/archive/licenses/ffmpeg/notices/x264/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/x264-33cac6b7.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/x264-33cac6b7.tar.gz",
+      "bytes": 942903,
+      "sha256": "75434a5a1f2d7d4314821c6054dd300731d69e2fa73314ba4a5ec9df38d4ec80",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/x265/",
+      "path": "restore/archive/licenses/ffmpeg/notices/x265/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/x265-3.4-2bb5520e.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/x265-3.4-2bb5520e.tar.gz",
+      "bytes": 1531931,
+      "sha256": "e5254828f5db7bc375d385e31247861d25facee87b43fa2d08ea3ab5569672ab",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvpx/",
+      "path": "restore/archive/licenses/ffmpeg/notices/libvpx/index.html",
+      "bytes": 232,
+      "sha256": "ce5eece8ad11fb3c6fd1c6bdbd1a9063e1936abbd9d7d0018f61a455ac2dee33",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/ffmpeg.wasm-71aa99d3.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/ffmpeg.wasm-71aa99d3.tar.gz",
+      "bytes": 1329368,
+      "sha256": "53c5842f160cece0e39345876f9483b56aa84b966637ff6f624353a0fa884219",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/lame/",
+      "path": "restore/archive/licenses/ffmpeg/notices/lame/index.html",
+      "bytes": 232,
+      "sha256": "2ef85d9d8d824f75440d5e2b7c00f396a596eb879dd4947d8d356a8fcecb2747",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/lame-2badea19.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/lame-2badea19.tar.gz",
+      "bytes": 1525181,
+      "sha256": "0d97ba0776988f5730e0ce1fa936e7c5d6836c757993ba55073513fe89cf410a",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libogg/",
+      "path": "restore/archive/licenses/ffmpeg/notices/libogg/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/libogg-1.3.4-bada4571.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/libogg-1.3.4-bada4571.tar.gz",
+      "bytes": 256023,
+      "sha256": "4d61f8dfa248276c42bd5404b1a87ae9d8a0d58791f55e20018c7b39b38d8823",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libtheora/",
+      "path": "restore/archive/licenses/ffmpeg/notices/libtheora/index.html",
+      "bytes": 232,
+      "sha256": "2ef85d9d8d824f75440d5e2b7c00f396a596eb879dd4947d8d356a8fcecb2747",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/libtheora-1.1.1-7ffd8b2e.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/libtheora-1.1.1-7ffd8b2e.tar.gz",
+      "bytes": 1134014,
+      "sha256": "c38e6a3fb19566a44dcb283323c48311dd484f1416f3f34676d3e7fd252dfbc5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/ffmpeg-5.1.4.tar.xz",
+      "path": "restore/archive/licenses/ffmpeg/files/ffmpeg-5.1.4.tar.xz",
+      "bytes": 10009968,
+      "sha256": "54383bb890a1cd62580e9f1eaa8081203196ed53bde9e98fb6b0004423f49063",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/opus/",
+      "path": "restore/archive/licenses/ffmpeg/notices/opus/index.html",
+      "bytes": 264,
+      "sha256": "da7bc9a422fac3c462d302dd87f11cac11dd4ec524d0895f10d0f39cc19c666c",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/opus-1.3.1-e85ed772.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/opus-1.3.1-e85ed772.tar.gz",
+      "bytes": 829306,
+      "sha256": "c6d574b17d70b8c289d997a8ac81314cf1fd8c52237c421b2ee34e69cea85bf8",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvorbis/",
+      "path": "restore/archive/licenses/ffmpeg/notices/libvorbis/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/zlib/",
+      "path": "restore/archive/licenses/ffmpeg/notices/zlib/index.html",
+      "bytes": 192,
+      "sha256": "16e486f458c901deaeb9989e9402b8b6cf6335c7acd28205a7664a2c319089f2",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/zlib-1.2.11-cacf7f1d.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/zlib-1.2.11-cacf7f1d.tar.gz",
+      "bytes": 645528,
+      "sha256": "6d4d6640ca3121620995ee255945161821218752b551a1a180f4215f7d124d45",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/libvorbis-1.3.3-77981640.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/libvorbis-1.3.3-77981640.tar.gz",
+      "bytes": 1324827,
+      "sha256": "69b87cafe2815d02609886a63b9d4c0b7461e1e2f6ecf3960ede04053da6e96a",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libwebp/",
+      "path": "restore/archive/licenses/ffmpeg/notices/libwebp/index.html",
+      "bytes": 232,
+      "sha256": "f7dea39fc29d8d3a34cff84dc58d6e278ad1c073e58ca2faf3b653dce5728ee9",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/freetype/",
+      "path": "restore/archive/licenses/ffmpeg/notices/freetype/index.html",
+      "bytes": 282,
+      "sha256": "6643652835f50ccd3b73e2394263869b0dcab59ba2e5d57f872e381736a9a020",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/libwebp-1.3.2-ca332209.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/libwebp-1.3.2-ca332209.tar.gz",
+      "bytes": 3685887,
+      "sha256": "1676107dc385f9bf6cb4c2b94d4a9359d1fd95ab6309cb587191a742df292fe2",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/fribidi/",
+      "path": "restore/archive/licenses/ffmpeg/notices/fribidi/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/freetype-2.10.4-6a2b3e40.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/freetype-2.10.4-6a2b3e40.tar.gz",
+      "bytes": 2095678,
+      "sha256": "09acceb42508c65b7b744cc2ad01d7548868ca57babc39f7683ec3c0f7541e8c",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/libvpx-1.13.1-10b9492d.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/libvpx-1.13.1-10b9492d.tar.gz",
+      "bytes": 5520751,
+      "sha256": "12181ed27342415e8b01bf09abfbf1dfa27a6a32f302fb78b48bd70efe50f702",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/harfbuzz/",
+      "path": "restore/archive/licenses/ffmpeg/notices/harfbuzz/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/libass-0.15.0-d149636f.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/libass-0.15.0-d149636f.tar.gz",
+      "bytes": 243399,
+      "sha256": "5cfe23562fa623a3b209d156ad469aeb2e31f69bf6b256ea737d87d9ed89301d",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libass/",
+      "path": "restore/archive/licenses/ffmpeg/notices/libass/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/zimg-3.0.5-e5b0de6b.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/zimg-3.0.5-e5b0de6b.tar.gz",
+      "bytes": 326769,
+      "sha256": "3ab062eff30067799997bc3e911c0108a5b8cbcd6e0ef14053f17ff0ecd0add8",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/zimg/",
+      "path": "restore/archive/licenses/ffmpeg/notices/zimg/index.html",
+      "bytes": 194,
+      "sha256": "dfbdaf1fb08dd8cccbf4c1018d2c858055cdfa21260d67da1fb7e079238354c5",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/fribidi-1.0.9-f9e8e71a.tar.gz",
+      "path": "restore/archive/licenses/ffmpeg/files/fribidi-1.0.9-f9e8e71a.tar.gz",
+      "bytes": 2088197,
+      "sha256": "65ff6fb1a478c4d90ae16825da8c97b8a63e2674f8a2d6dae8800f89089640ba",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/sdl2/",
+      "path": "restore/archive/licenses/ffmpeg/notices/sdl2/index.html",
+      "bytes": 202,
+      "sha256": "b1cdb122f77f6426c9666b822648727dfa5fa5857dc737ea281f360cebeb29bd",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/SDL-release-2.24.2.zip",
+      "path": "restore/archive/licenses/ffmpeg/files/SDL-release-2.24.2.zip",
+      "bytes": 9039988,
+      "sha256": "dc33dfdb24c28b757f32345ea8eca67a6030c9dcb084ae8c78bc27a21e737ada",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/harfbuzz-5.2.0-4a1d891c.tar.gz.part-001",
+      "path": "restore/archive/licenses/ffmpeg/files/harfbuzz-5.2.0-4a1d891c.tar.gz.part-001",
+      "bytes": 16777216,
+      "sha256": "47c26a3fa45652eaa58a5a46be5216aacbc9fc00a3648ef46a15b48b6ed34e6a",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/index.html",
+      "bytes": 596,
+      "sha256": "868276de6d92420a90c0f0b603e68802821e80a87ec41f094e125d9a4b26d93a",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/emscripten-3.1.40-5c27e79d.tar.gz.part-002",
+      "path": "restore/archive/licenses/ffmpeg/files/emscripten-3.1.40-5c27e79d.tar.gz.part-002",
+      "bytes": 12008211,
+      "sha256": "4bff673f4cfdf8e180465196e4a67e2ab4942719cd61d072ba588c7eea89e9c2",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/harfbuzz-5.2.0-4a1d891c.tar.gz.part-002",
+      "path": "restore/archive/licenses/ffmpeg/files/harfbuzz-5.2.0-4a1d891c.tar.gz.part-002",
+      "bytes": 16190994,
+      "sha256": "973ed94c5518b27a69634dadd5a1616b6bc65f1ab0d7de3498fb40a8d600a139",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/brand/logo.svg",
+      "path": "restore/archive/brand/logo.svg",
+      "bytes": 262,
+      "sha256": "33bd7da36d986c16282c80c75be78d7da03cfb9b39b0ef57b2cc91c2d959e9e2",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/0iw01f8h61vd-.css",
+      "path": "restore/archive/_next/static/chunks/0iw01f8h61vd-.css",
+      "bytes": 38565,
+      "sha256": "ff614fe5c8e36b8922f2e48e10e5fcf441911455f381093502f69e42d482e0d4",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/2ksnveiwnqfnt.css",
+      "path": "restore/archive/_next/static/chunks/2ksnveiwnqfnt.css",
+      "bytes": 48439,
+      "sha256": "b0e6d90a49847478b6967327b34ad697e364f197fb25e7aa2ad25a4d62c653ac",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/3b3-i7u7clpyy.js",
+      "path": "restore/archive/_next/static/chunks/3b3-i7u7clpyy.js",
+      "bytes": 6121,
+      "sha256": "3253a224b077a05e5b9d9e8660528b0c2e7e391ae2042b49633399923142eb64",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/2rv5jvl35qh22.js",
+      "path": "restore/archive/_next/static/chunks/2rv5jvl35qh22.js",
+      "bytes": 30356,
+      "sha256": "e5f2ab68dddb4aba54fa30f77bba20b82751ca39a0db569577f1ee00a42df38c",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/23e6jep2anmtk.js",
+      "path": "restore/archive/_next/static/chunks/23e6jep2anmtk.js",
+      "bytes": 229288,
+      "sha256": "68d789fee4dacbed154409fc5566bfec50b7d74cd2bfb39e08870d2019e4bac5",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/08i23eotj_586.js",
+      "path": "restore/archive/_next/static/chunks/08i23eotj_586.js",
+      "bytes": 51619,
+      "sha256": "36dfed7475af490e3aec81df01bbe85f69817d21745ab7f70f429eb18b607387",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "path": "restore/archive/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+      "bytes": 9974,
+      "sha256": "439be7f075d69bbf510ceca09cbc0856956be6f1268f40948a2566148e13de07",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/1mwxrbht79-ml.js",
+      "path": "restore/archive/_next/static/chunks/1mwxrbht79-ml.js",
+      "bytes": 316,
+      "sha256": "d5cecfae2feb21d35c3345c576917d51326cff49684c77c57fc7818eb177c7a3",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/3dzreh5wtu1fi.js",
+      "path": "restore/archive/_next/static/chunks/3dzreh5wtu1fi.js",
+      "bytes": 122227,
+      "sha256": "cb44acc24fde7575ae4ceedbeb94491827f2da9de70caa2770215c7b7e61c576",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/2ov4fx75gwzk4.js",
+      "path": "restore/archive/_next/static/chunks/2ov4fx75gwzk4.js",
+      "bytes": 35357,
+      "sha256": "b9ab5f36801c3de03be6ce3d2a2bf6e4f532f85bac69d5e4bc9f8d2efd1a784b",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/static/recipe.5e932589eed44290.css",
+      "path": "restore/archive/__shipsite/static/recipe.5e932589eed44290.css",
+      "bytes": 3032,
+      "sha256": "02ec632606dcc027e247e86b8456bbc34e8e638ffc56d72443ff568bb1804554",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/files/emscripten-3.1.40-5c27e79d.tar.gz.part-001",
+      "path": "restore/archive/licenses/ffmpeg/files/emscripten-3.1.40-5c27e79d.tar.gz.part-001",
+      "bytes": 16777216,
+      "sha256": "41b25fbc8094f1ab144c302df1e0fb508f4abe3883269be87348fba5f87709f2",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/derived/share/brand/logo.9d727724.1200x630.png",
+      "path": "restore/archive/images/derived/share/brand/logo.9d727724.1200x630.png",
+      "bytes": 20282,
+      "sha256": "714199b5a8ce6e86646ab6dbf22b32d4619c6b143f22d74883dc2c458a9fb2c3",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/preview-pair-clean.svg",
+      "path": "restore/archive/images/entities/preview-pair-clean.svg",
+      "bytes": 502,
+      "sha256": "fc4d63e29da1b65214574af9d3f92eaba8e28c414f240e93a12959111b111cbc",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/046vpgru8kwtk.js",
+      "path": "restore/archive/_next/static/chunks/046vpgru8kwtk.js",
+      "bytes": 167987,
+      "sha256": "2d00d0c4c8cb8b3b637f4611889a517a6784896ae6410a5361e1f0ec7e555e8f",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/preview-pair-clean-3.svg",
+      "path": "restore/archive/images/entities/preview-pair-clean-3.svg",
+      "bytes": 502,
+      "sha256": "20001bc2ae4b46abcb3b5a9ebb801a202baddc2f261cf3f42d3b0823b37796bf",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "path": "restore/archive/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "bytes": 112594,
+      "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/preview-pair-clean-2.svg",
+      "path": "restore/archive/images/entities/preview-pair-clean-2.svg",
+      "bytes": 502,
+      "sha256": "f8577886a1d14dc622f940751a0c7c0e623a0eb2f61529cf8a123dfb90a3c661",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/format-srt.svg",
+      "path": "restore/archive/images/entities/format-srt.svg",
+      "bytes": 480,
+      "sha256": "19933ad6ce520e95b7a9996c8bf17f453c8bad0ecccf3fcf04932eedb6e169e0",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/format-vtt.svg",
+      "path": "restore/archive/images/entities/format-vtt.svg",
+      "bytes": 480,
+      "sha256": "eed97424f45c18cd78ddcaa1434e4506d46f745059627096e8a846fbdde00db9",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/cmp-price.svg",
+      "path": "restore/archive/images/entities/cmp-price.svg",
+      "bytes": 475,
+      "sha256": "0d70eee53c028f207e826a72d63dfff1f24dc4fcec60a9e38ba5ff676cd41f18",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/cmp-quota.svg",
+      "path": "restore/archive/images/entities/cmp-quota.svg",
+      "bytes": 482,
+      "sha256": "7cdd42875af6f5bba112602abd8893696604bd701a1a3977e45b09a51fc19c32",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/cmp-expiry.svg",
+      "path": "restore/archive/images/entities/cmp-expiry.svg",
+      "bytes": 487,
+      "sha256": "39e5d2e1aa90b21552e0c787b42161b136f6e7003d38a4da54ddcf9ac23acff9",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/images/entities/cmp-local.svg",
+      "path": "restore/archive/images/entities/cmp-local.svg",
+      "bytes": 488,
+      "sha256": "75f57185cb14ce565250088e8f9ccd178de0444e6fd2e238f9afb021fcdf9b90",
+      "source": "https://subtitlemerger.online/pricing/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/05owdf2v_e_y_.css",
+      "path": "restore/archive/_next/static/chunks/05owdf2v_e_y_.css",
+      "bytes": 35158,
+      "sha256": "67ed8b1a65eb7a28bebfc05c58923199874468f7be24eb98233cee58a115b8d7",
+      "source": "https://subtitlemerger.online/subtitle-splitter/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/2f47dw1oaliao.js",
+      "path": "restore/archive/_next/static/chunks/2f47dw1oaliao.js",
+      "bytes": 44513,
+      "sha256": "53c62c4c4da7e41b62777c5788e380007506e576238821eb713ae0cefa172df2",
+      "source": "https://subtitlemerger.online/subtitle-splitter/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/199u-9mhu-qlz.js",
+      "path": "restore/archive/_next/static/chunks/199u-9mhu-qlz.js",
+      "bytes": 124361,
+      "sha256": "f61a5fccd3b598bcf54afdfd9e63736ca8ceccda2f71a3f0b51d48e54da0687f",
+      "source": "https://subtitlemerger.online/subtitle-splitter/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg.wasm/LICENSE",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg.wasm/LICENSE",
+      "bytes": 1066,
+      "sha256": "3e123e29517d76504ffce77b3f8e2ccffd4712493f27694b0aba3e376676459f",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg.wasm/"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/0y0bg2ny_490e.js",
+      "path": "restore/archive/_next/static/chunks/0y0bg2ny_490e.js",
+      "bytes": 35461,
+      "sha256": "fa5b35d43698efee07a7eb663e339651ecf49cd62569e2ac87cc7be6e718b6fe",
+      "source": "https://subtitlemerger.online/subtitle-splitter/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/COPYING.GPLv2",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg/COPYING.GPLv2",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/COPYING.GPLv3",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg/COPYING.GPLv3",
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/x264/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/x264/COPYING",
+      "bytes": 17992,
+      "sha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/x264/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/LICENSE.md",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg/LICENSE.md",
+      "bytes": 4376,
+      "sha256": "cb48bf09a11f5fb576cddb0431c8f5ed0a60157a9ec942adffc13907cbe083f2",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/COPYING.LGPLv2.1",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg/COPYING.LGPLv2.1",
+      "bytes": 26526,
+      "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/x265/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/x265/COPYING",
+      "bytes": 18120,
+      "sha256": "d8afb1bcc7a2cfc603683b168d6987ef0a48e59e0da3693bf55c5d33b67e2b49",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/x265/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvpx/PATENTS",
+      "path": "restore/archive/licenses/ffmpeg/notices/libvpx/PATENTS",
+      "bytes": 1436,
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvpx/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvpx/LICENSE",
+      "path": "restore/archive/licenses/ffmpeg/notices/libvpx/LICENSE",
+      "bytes": 1537,
+      "sha256": "8267348d5af1262c11d1a08de2f5afc77457755f1ac658627dd9acf71011d615",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvpx/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/lame/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/lame/COPYING",
+      "bytes": 25284,
+      "sha256": "bfe4a52dc4645385f356a8e83cc54216a293e3b6f1cb4f79f5fc0277abf937fd",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/lame/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libogg/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/libogg/COPYING",
+      "bytes": 1466,
+      "sha256": "d2ab5758336489da61c12cc5bb757da5339c4ae9001f9bb0562b4370249af814",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libogg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/lame/LICENSE",
+      "path": "restore/archive/licenses/ffmpeg/notices/lame/LICENSE",
+      "bytes": 487,
+      "sha256": "7a40cbd8818c57e5285e83c772a459a996d1662c824a879836b97b473c07cae4",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/lame/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/COPYING.LGPLv3",
+      "path": "restore/archive/licenses/ffmpeg/notices/ffmpeg/COPYING.LGPLv3",
+      "bytes": 7651,
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/ffmpeg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libtheora/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/libtheora/COPYING",
+      "bytes": 1470,
+      "sha256": "8417fad7da775735564e209484a2e011e0fa201e94f01fdbee6e4977e478e6fc",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libtheora/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/opus/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/opus/COPYING",
+      "bytes": 1928,
+      "sha256": "8338ce8d922bb4416ce3dd1e5680173332435e3f0755007ac7801ccd674fe682",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/opus/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/opus/LICENSE_PLEASE_READ.txt",
+      "path": "restore/archive/licenses/ffmpeg/notices/opus/LICENSE_PLEASE_READ.txt",
+      "bytes": 703,
+      "sha256": "7efb4989e0cd1b256229bdf2f09300c5d14e35db0e7476bfb87fac243498273d",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/opus/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvorbis/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/libvorbis/COPYING",
+      "bytes": 1470,
+      "sha256": "414bfd5d8ee64395a9231d6386188461500052c10915bee08b18bfa9489dd0b3",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libvorbis/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/zlib/README",
+      "path": "restore/archive/licenses/ffmpeg/notices/zlib/README",
+      "bytes": 5187,
+      "sha256": "7960b6b1cc63e619abb77acaea5427159605afee8c8b362664f4effc7d7f7d15",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/zlib/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libwebp/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/libwebp/COPYING",
+      "bytes": 1496,
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libwebp/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libtheora/LICENSE",
+      "path": "restore/archive/licenses/ffmpeg/notices/libtheora/LICENSE",
+      "bytes": 964,
+      "sha256": "654a0238f789f4435c4818f50005b141d013c5a09a31d861efc1d0d67ba975a4",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libtheora/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libwebp/PATENTS",
+      "path": "restore/archive/licenses/ffmpeg/notices/libwebp/PATENTS",
+      "bytes": 1436,
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libwebp/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/freetype/FTL.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/freetype/FTL.TXT",
+      "bytes": 6743,
+      "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/freetype/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/freetype/GPLv2.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/freetype/GPLv2.TXT",
+      "bytes": 17994,
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/freetype/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/fribidi/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/fribidi/COPYING",
+      "bytes": 26440,
+      "sha256": "32434afcc8666ba060e111d715bfdb6c2d5dd8a35fa4d3ab8ad67d8f850d2f2b",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/fribidi/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/harfbuzz/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/harfbuzz/COPYING",
+      "bytes": 1829,
+      "sha256": "4345e1735f8bc6d812fed5180cabb5a5e88a4109d332652f2a45c13cfa5ee692",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/harfbuzz/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/libass/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/libass/COPYING",
+      "bytes": 755,
+      "sha256": "f7e30699d02798351e7f839e3d3bfeb29ce65e44efa7735c225464c4fd7dfe9c",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/libass/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/freetype/LICENSE.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/freetype/LICENSE.TXT",
+      "bytes": 1743,
+      "sha256": "fd056de4196903a676208ef58cfddafc7d583d1f28fa2e44c309cf84a59e62fb",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/freetype/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/zimg/COPYING",
+      "path": "restore/archive/licenses/ffmpeg/notices/zimg/COPYING",
+      "bytes": 484,
+      "sha256": "7637386b5f81e8a719ca336233149005e5fa28b5e6054ea7b67de49355b0ad40",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/zimg/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/sdl2/LICENSE.txt",
+      "path": "restore/archive/licenses/ffmpeg/notices/sdl2/LICENSE.txt",
+      "bytes": 884,
+      "sha256": "fcb07e07ac6bc8b2fcf047b50431ef4ebe5b619d7ca7c82212018309a9067426",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/sdl2/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/COPYRIGHT",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/COPYRIGHT",
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/LICENSE.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/LICENSE.TXT",
+      "bytes": 16706,
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/LICENSE",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/LICENSE",
+      "bytes": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/libcxx-LICENSE.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/libcxx-LICENSE.TXT",
+      "bytes": 16703,
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/libcxxabi-LICENSE.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/libcxxabi-LICENSE.TXT",
+      "bytes": 16706,
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/libunwind-LICENSE.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/libunwind-LICENSE.TXT",
+      "bytes": 16706,
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/musl-COPYRIGHT",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/musl-COPYRIGHT",
+      "bytes": 6204,
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/compiler-rt-LICENSE.TXT",
+      "path": "restore/archive/licenses/ffmpeg/notices/emscripten/compiler-rt-LICENSE.TXT",
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "source": "https://subtitlemerger.online/licenses/ffmpeg/notices/emscripten/"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/worker.mjs",
+      "path": "restore/archive/__shipsite/av/worker.mjs",
+      "bytes": 2634,
+      "sha256": "01e05f557b4f2ac2a6424f8bd24494491712449b6644daa289bfc9b1b78819c5",
+      "source": "https://subtitlemerger.online/_next/static/chunks/3dzreh5wtu1fi.js"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/worker.mjs",
+      "path": "restore/archive/__shipsite/media/worker.mjs",
+      "bytes": 5472,
+      "sha256": "6648bae4eb9f4a7f8f1856d310c8d1223e27c776ac82062869c99dff5c91d649",
+      "source": "https://subtitlemerger.online/_next/static/chunks/3dzreh5wtu1fi.js"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ocr/worker.min.js",
+      "path": "restore/archive/__shipsite/av/ocr/worker.min.js",
+      "bytes": 111162,
+      "sha256": "38645599043239c0eb6db08a6504a92dcdc292200535f3e9339cd77c4443b842",
+      "source": "https://subtitlemerger.online/_next/static/chunks/3dzreh5wtu1fi.js"
+    },
+    {
+      "url": "https://subtitlemerger.online/examples/elephants-dream.en.srt",
+      "path": "restore/archive/examples/elephants-dream.en.srt",
+      "bytes": 4947,
+      "sha256": "7d3f512795e58c83710d3867b853d6e6ec8c9f01d616c594ba65599c5856cd01",
+      "source": "https://subtitlemerger.online/_next/static/chunks/3dzreh5wtu1fi.js"
+    },
+    {
+      "url": "https://subtitlemerger.online/examples/elephants-dream.zh.srt",
+      "path": "restore/archive/examples/elephants-dream.zh.srt",
+      "bytes": 4702,
+      "sha256": "066289de5c0501b764806daff8a2e970570a9d49bc0adab3432ab3e9796633e6",
+      "source": "https://subtitlemerger.online/_next/static/chunks/3dzreh5wtu1fi.js"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/ort-wasm-simd-threaded.asyncify.mjs",
+      "path": "restore/archive/__shipsite/media/ort-wasm-simd-threaded.asyncify.mjs",
+      "bytes": 47389,
+      "sha256": "5959c6733039619c9af710d8e1bae8d6e84402787990637be987c2b1bd6c5fa9"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg/index.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg/index.js",
+      "bytes": 58,
+      "sha256": "cad19572420f7ead17272082d9582ebaed7f2856e19875542f83daf8d25d3b5d"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/ort.webgpu.mjs",
+      "path": "restore/archive/__shipsite/media/ort.webgpu.mjs",
+      "bytes": 112901,
+      "sha256": "2ec70f685749470635e64dd142c2510dc13b37bb593d9cd6ab4f8923e5204479"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/model-parts.mjs",
+      "path": "restore/archive/__shipsite/media/model-parts.mjs",
+      "bytes": 621,
+      "sha256": "6a1aaf0ed50c187f1630091c724115162dc6ce140e8a64cba6f145ccc2c70d2d"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/transformers.mjs",
+      "path": "restore/archive/__shipsite/media/transformers.mjs",
+      "bytes": 431650,
+      "sha256": "2595af74da9f2cba40714be50ce065bf4e2bfce068ab1a8a54e19cbae0684c32",
+      "normalization": "JavaScript Unicode escape for a public model class name; avoids a false-positive credential detection. Runtime value unchanged."
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/transcript-highlights.mjs",
+      "path": "restore/archive/__shipsite/media/transcript-highlights.mjs",
+      "bytes": 2964,
+      "sha256": "f118db3ecdbbf491cd68aa6c1254fbf456fa11648f2ea5dc7be9e376cfc61855"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/cue-windows.mjs",
+      "path": "restore/archive/__shipsite/media/cue-windows.mjs",
+      "bytes": 3313,
+      "sha256": "9a24197737012ebbba29857e543f967a3133dcae056d0aed2a2b3ddc6a06b4ac"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/compressed-assets.mjs",
+      "path": "restore/archive/__shipsite/media/compressed-assets.mjs",
+      "bytes": 3544,
+      "sha256": "a8b8679a781e8db91490a1004ce3ce9de122b98343b8ebb60836d5db31ffd682"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/pinned-assets-fetch.mjs",
+      "path": "restore/archive/__shipsite/media/pinned-assets-fetch.mjs",
+      "bytes": 3228,
+      "sha256": "7e0abf8901a286c9cd53c06c99e05daea721a8a11b20dfa60002759841b8ec99"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg/types.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg/types.js",
+      "bytes": 295,
+      "sha256": "72f80e6fd44fcd18b55c9a0deb3bc70b9bb37480cf969045ca4521f5a11300f5"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/pinned-model-fetch.mjs",
+      "path": "restore/archive/__shipsite/media/pinned-model-fetch.mjs",
+      "bytes": 3458,
+      "sha256": "eb6700dda9c211c937211f482c9d47796d44f97ad13d52a2074019bdd80b4127"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/index.js",
+      "path": "restore/archive/__shipsite/media/common/index.js",
+      "bytes": 1036,
+      "sha256": "ad23f6d6ce2c99c449031f24a5181f259516c64a9a67428c98a8539b857729bd"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg/classes.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg/classes.js",
+      "bytes": 9747,
+      "sha256": "7a829c898bdbc3a8806652a5502d9101178ce4e988a2c50b3abc1306ce4fc919"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/whisper-tiny/generation_config.json.gz",
+      "path": "restore/archive/__shipsite/media/models/whisper-tiny/generation_config.json.gz",
+      "bytes": 1100,
+      "sha256": "4633d88ec06d1d920c6d7cd7ae3507a3cad18698be0cb6fba3176bbc854eb7f2"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/whisper-tiny/preprocessor_config.json.gz",
+      "path": "restore/archive/__shipsite/media/models/whisper-tiny/preprocessor_config.json.gz",
+      "bytes": 215,
+      "sha256": "3e9196ce72ecba825dbaa1f4a9ee5d56b5e959073d4eb345ed4adca2f0302c65"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/whisper-tiny/tokenizer_config.json.gz",
+      "path": "restore/archive/__shipsite/media/models/whisper-tiny/tokenizer_config.json.gz",
+      "bytes": 10543,
+      "sha256": "0ccd57650eb05cde4909a5ee0de0b382c1ed87b01997845604ebfbcfdeaea453"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/whisper-tiny/config.json.gz",
+      "path": "restore/archive/__shipsite/media/models/whisper-tiny/config.json.gz",
+      "bytes": 845,
+      "sha256": "1fbccc7acca6320b41fa3ea10d94869f071f35d0373bfac9473f614d99ba9e25"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/whisper-tiny/tokenizer.json.gz",
+      "path": "restore/archive/__shipsite/media/models/whisper-tiny/tokenizer.json.gz",
+      "bytes": 642321,
+      "sha256": "0270efcf6d2534452d8c9ff818e270e91a0682bf8f8770b838bc5406b6c380cc"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/parts/25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3-1.bin.gz",
+      "path": "restore/archive/__shipsite/media/models/parts/25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3-1.bin.gz",
+      "bytes": 9412081,
+      "sha256": "0902d1492f739c09bde709b58bd35dcc401b1ca14ed28bdacb52d818ee19edad"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/vad/silero_vad.onnx.gz",
+      "path": "restore/archive/__shipsite/media/models/vad/silero_vad.onnx.gz",
+      "bytes": 1945061,
+      "sha256": "f70062c5c7dde2034fc76f2f0db50ca6fe3eefd0a6a614e877163a79cbfd8222"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/backend.js",
+      "path": "restore/archive/__shipsite/media/common/backend.js",
+      "bytes": 184,
+      "sha256": "017ce2ec9dc2021ebc1ef2c4f04e1bc74276c65921b0297e7ed8cc16e640495b"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/env.js",
+      "path": "restore/archive/__shipsite/media/common/env.js",
+      "bytes": 262,
+      "sha256": "b2bbd3d3b00a95765713c57cd0f5ef73718ae5b8322e07cb47a43e2accb21f15"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/inference-session.js",
+      "path": "restore/archive/__shipsite/media/common/inference-session.js",
+      "bytes": 348,
+      "sha256": "3ad4271a88edb3d242dc1e0e7bbf66510f9a56eff874c433b3b37f900ac007b1"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor.js",
+      "path": "restore/archive/__shipsite/media/common/tensor.js",
+      "bytes": 286,
+      "sha256": "721d24a538de5333057bfc423bc00c3453a1c483f4495c857d0a6f9b8f2d330e"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor-conversion.js",
+      "path": "restore/archive/__shipsite/media/common/tensor-conversion.js",
+      "bytes": 152,
+      "sha256": "8c43ec1d061ab71032a1b28f45d85ef95f8d7bd2d4cd71d059e96d83e3a8f422"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor-factory.js",
+      "path": "restore/archive/__shipsite/media/common/tensor-factory.js",
+      "bytes": 149,
+      "sha256": "68b9f4f4573f25012ce8a4f73c9a2cee3a28db91de8bbb0a20ddb08bcba33c4b"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/whisper-tiny/onnx/encoder_model_quantized.onnx.gz",
+      "path": "restore/archive/__shipsite/media/models/whisper-tiny/onnx/encoder_model_quantized.onnx.gz",
+      "bytes": 6376262,
+      "sha256": "d165edbb6a6592c22056fee9352eff69989d6976b2149d28e44ae58e93f3edc5"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/trace.js",
+      "path": "restore/archive/__shipsite/media/common/trace.js",
+      "bytes": 1891,
+      "sha256": "9b87e6309a1c502b03558aa94b0a65c8ea1e8eb59cb46090f54f6eacd191b841"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/ort-wasm-simd-threaded.asyncify.wasm.gz",
+      "path": "restore/archive/__shipsite/media/ort-wasm-simd-threaded.asyncify.wasm.gz",
+      "bytes": 5757038,
+      "sha256": "f3abde1cb79e42bd269804abff99548d38b1b661b9c3bb150f0d878c0ba69bd6"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/parts/25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3-0.bin.gz",
+      "path": "restore/archive/__shipsite/media/models/parts/25e807a962b6349356d0ea5d0dfe530b7e5bf0e2a484aeca0359d03143faddd3-0.bin.gz",
+      "bytes": 10923760,
+      "sha256": "83fca361bff0a2e978c243efbcf18437169da46d5649829db727428699f8aef9"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/onnx-model.js",
+      "path": "restore/archive/__shipsite/media/common/onnx-model.js",
+      "bytes": 145,
+      "sha256": "9e9dc8678be0ea04575a542894508db355a4f9f2155ac7f4c17a697c5f843382"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/onnx-value.js",
+      "path": "restore/archive/__shipsite/media/common/onnx-value.js",
+      "bytes": 145,
+      "sha256": "33dc232498753fc9026dfa44c99440cb1a6d29f3e53e1ad2fb8b696705158f06"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg/utils.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg/utils.js",
+      "bytes": 138,
+      "sha256": "8c2e0e16445f8d3a0acbb812f2c60541a92c88ed0bf9ffe96c52e7fb6c8b1d72"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg/const.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg/const.js",
+      "bytes": 1016,
+      "sha256": "9e3bc9dd84781c81daf459e2c46eeec815edac35089832681d9a9a0f383060d0"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg/errors.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg/errors.js",
+      "bytes": 332,
+      "sha256": "619310d7ef5fe5fefa0a31927db862b7c291713cfef4d71753fa8aafd18f4db6"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/backend-impl.js",
+      "path": "restore/archive/__shipsite/media/common/backend-impl.js",
+      "bytes": 5339,
+      "sha256": "97dd81b055a06f61120f09468fe59f046a9262b7b87bf5d05bceb085bf4f5558"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/env-impl.js",
+      "path": "restore/archive/__shipsite/media/common/env-impl.js",
+      "bytes": 848,
+      "sha256": "0da4c562a49fe147e19320a64cbb456184eb0e6242b1fe69c65c8368c55f3d97"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/inference-session-impl.js",
+      "path": "restore/archive/__shipsite/media/common/inference-session-impl.js",
+      "bytes": 8703,
+      "sha256": "0446814a392c147b5c38ba242d9911ee54002b5d01a8e19fb4895fb8f8a0cdd3"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor-impl.js",
+      "path": "restore/archive/__shipsite/media/common/tensor-impl.js",
+      "bytes": 16091,
+      "sha256": "6a749be63055f9d21069566b1515412484a3a03448ca20427c8f8d29328a2843"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/version.js",
+      "path": "restore/archive/__shipsite/media/common/version.js",
+      "bytes": 263,
+      "sha256": "d672b2eff8bc628553c506f4d9997a802fcf579d8135f32319f91551608ff697"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor-conversion-impl.js",
+      "path": "restore/archive/__shipsite/media/common/tensor-conversion-impl.js",
+      "bytes": 7852,
+      "sha256": "df6fa3cd1813c2d3e588cc07973cfe5ea2ab8647c957168200caa58e51440161"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor-factory-impl.js",
+      "path": "restore/archive/__shipsite/media/common/tensor-factory-impl.js",
+      "bytes": 11002,
+      "sha256": "cf5606fe23461e01bff59c2d72ac47d74e652548718f1e5fab07a22b441379b4"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor-impl-type-mapping.js",
+      "path": "restore/archive/__shipsite/media/common/tensor-impl-type-mapping.js",
+      "bytes": 2706,
+      "sha256": "20bd5ddb858954cf071bace6c7a6628c8e311433798ec172f4c778bebd81d407"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/common/tensor-utils-impl.js",
+      "path": "restore/archive/__shipsite/media/common/tensor-utils-impl.js",
+      "bytes": 1920,
+      "sha256": "87d3e07c153616138c2f57846545eea9c47957c714d50c0264696bdc293e6732"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/parts.json",
+      "path": "restore/archive/__shipsite/av/parts.json",
+      "bytes": 33,
+      "sha256": "4a7cc752ee47332da633695c4ea2ce2b2319c95422cc26117c4579fa54664cc2"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/core-0.gzpart",
+      "path": "restore/archive/__shipsite/av/core-0.gzpart",
+      "bytes": 8388608,
+      "sha256": "870ce3cd3aacbb16d3c53c31634a519f7e19715e51a2da69055c32e31452837b"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/core-1.gzpart",
+      "path": "restore/archive/__shipsite/av/core-1.gzpart",
+      "bytes": 1898943,
+      "sha256": "a107e96ef7b75c41a66c61d712c097899c18f63b2752ecf7de79fb7d047e49f2"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg-core.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg-core.js",
+      "bytes": 111804,
+      "sha256": "67a48f11645f85439f3fde4f2119042c16b374b910206b7a7a24f342e28dcae3"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ocr/tesseract-core-simd-lstm.wasm.js",
+      "path": "restore/archive/__shipsite/av/ocr/tesseract-core-simd-lstm.wasm.js",
+      "bytes": 3954569,
+      "sha256": "9d7c43fb206dc9f48475228b46bf35f888fa9e6259da2e67d5a75c77049f2dc7"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ocr/tesseract-core-lstm.wasm.js",
+      "path": "restore/archive/__shipsite/av/ocr/tesseract-core-lstm.wasm.js",
+      "bytes": 3954181,
+      "sha256": "775a35df6f2ae100e02609443e6bd5cafcd07983dd6175454ca4a432a7730687"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ocr/eng.traineddata.gz",
+      "path": "restore/archive/__shipsite/av/ocr/eng.traineddata.gz",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ocr/chi_sim.traineddata.gz",
+      "path": "restore/archive/__shipsite/av/ocr/chi_sim.traineddata.gz",
+      "bytes": 1718768,
+      "sha256": "b8a23f10c7de500891eb458a8adc9cc58ab7f242f08b7d149f5e9aea4ad5db7c"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ffmpeg/worker.js",
+      "path": "restore/archive/__shipsite/av/ffmpeg/worker.js",
+      "bytes": 5085,
+      "sha256": "feff0ac937ea225e997e1fae997a74f8b8d572423a526da59eb56624b1f3cde7"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/0peqpm911h9o1.js",
+      "path": "restore/archive/_next/static/chunks/0peqpm911h9o1.js",
+      "bytes": 17278,
+      "sha256": "bb3e381e17c811a058e676c82489baddf1df04f9db578060014712fbfc95f279"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/44u40bn0r1ak9.js",
+      "path": "restore/archive/_next/static/chunks/44u40bn0r1ak9.js",
+      "bytes": 25530,
+      "sha256": "7c5b03a39cbbeab960a379df19fa9d72def7fcd88b5e6d28ff74e1c254af9915"
+    },
+    {
+      "url": "https://subtitlemerger.online/apple-touch-icon.png",
+      "path": "restore/archive/apple-touch-icon.png",
+      "bytes": 2582,
+      "sha256": "599209208239f7529bb5fd58ffd50b118435869e149bf7942f9723272e1b2447",
+      "derivedFrom": "restore/archive/icon.svg"
+    }
+  ],
+  "omissions": [
+    {
+      "url": "https://subtitlemerger.online/apple-touch-icon.png",
+      "reason": "http-404",
+      "resolution": "derived from icon.svg because live URL returned 404"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/ffmpeg.wasm-71aa99d3.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/ffmpeg-5.1.4.tar.xz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/x264-33cac6b7.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/x265-3.4-2bb5520e.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/libvpx-1.13.1-10b9492d.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/lame-2badea19.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/libtheora-1.1.1-7ffd8b2e.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/opus-1.3.1-e85ed772.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/libvorbis-1.3.3-77981640.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/zlib-1.2.11-cacf7f1d.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/libwebp-1.3.2-ca332209.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/freetype-2.10.4-6a2b3e40.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/fribidi-1.0.9-f9e8e71a.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/libass-0.15.0-d149636f.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/zimg-3.0.5-e5b0de6b.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/SDL-release-2.24.2.zip",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/emscripten-3.1.40-5c27e79d.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/libogg-1.3.4-bada4571.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/licenses/ffmpeg/harfbuzz-5.2.0-4a1d891c.tar.gz",
+      "reason": "http-404",
+      "resolution": "source is stored under /licenses/ffmpeg/files/; verified against license manifest"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/",
+      "reason": "http-404",
+      "resolution": "historical heuristic or optional live 404; see files and capture-failures.json"
+    },
+    {
+      "url": "https://subtitlemerger.online/brand/logo.s",
+      "reason": "http-404",
+      "resolution": "historical heuristic or optional live 404; see files and capture-failures.json"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/$%7Be%7D",
+      "reason": "http-404",
+      "resolution": "historical heuristic or optional live 404; see files and capture-failures.json"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/$%7Bt%7D",
+      "reason": "http-404",
+      "resolution": "historical heuristic or optional live 404; see files and capture-failures.json"
+    },
+    {
+      "url": "https://subtitlemerger.online/_next/static/chunks/$%7Bn%7D",
+      "reason": "http-404",
+      "resolution": "historical heuristic or optional live 404; see files and capture-failures.json"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/",
+      "reason": "http-404",
+      "resolution": "uncompressed or heuristic reference; compressed resources are listed in files"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/av/ocr",
+      "reason": "http-404",
+      "resolution": "uncompressed or heuristic reference; compressed resources are listed in files"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/ort-wasm-simd-threaded.asyncify.wasm')).arrayBuffer(",
+      "reason": "http-404",
+      "resolution": "uncompressed or heuristic reference; compressed resources are listed in files"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/models/vad/silero_vad.onnx')).arrayBuffer(",
+      "reason": "http-404",
+      "resolution": "uncompressed or heuristic reference; compressed resources are listed in files"
+    },
+    {
+      "url": "https://subtitlemerger.online/__shipsite/media/ort-wasm-simd-threaded.asyncify.mjs',wasm:'/__shipsite/media/ort-wasm-simd-threaded.asyncify.wasm",
+      "reason": "http-404",
+      "resolution": "uncompressed or heuristic reference; compressed resources are listed in files"
+    }
+  ],
+  "totals": {
+    "files": 332,
+    "bytesOnDisk": 171986640,
+    "downloadedBytes": 113207189,
+    "truncated": 0,
+    "omissions": 30
+  },
+  "notes": [
+    "Only https://subtitlemerger.online was requested; no API endpoints; external redirects refused.",
+    "Expected 31 sitemap routes, found 31."
+  ]
+}

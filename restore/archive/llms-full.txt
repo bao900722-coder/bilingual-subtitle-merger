@@ -1,0 +1,744 @@
+# Bilingual Subtitle Merger
+
+> Merge two subtitle files into one bilingual SRT, VTT or ASS file in your browser. Preview and fix the pairing line by line before you export — free, local, no sign-up.
+
+# Bilingual Subtitle Merger
+
+Source: https://subtitlemerger.online/
+
+Merge two subtitle files into one bilingual subtitle file in your browser. Preview the paired lines, adjust mismatches, and download your result. Subtitle merging is free and your files stay on your device. [AI subtitle translation](/pricing/#translate) is being prepared.
+
+## How the merge works
+
+Four short steps, all on this page. Nothing travels to a server first, so the only time you spend is the time you spend checking pairs. Unlike a converter that re-times your file, this bilingual subtitle merger keeps the original timestamps exactly, so the merged pair drops into the same player without re-syncing.
+
+- Add your two subtitle files: Drop one srt file or VTT file per language into the page. Mixing formats is fine: one of each merges just as well as two of the same kind.
+- Check the pairing: The tool aligns the two files by timing overlap and shows each original line with the second subtitle line it matched in the subtitle preview.
+- Fix any wrong pair: When a translation landed on the wrong cue, move it to the right one. Each correction is a click, and the preview updates so you can keep scanning.
+- Download the merged file: Export as SRT or VTT, in the stacked layout: original line on top, translation beneath it, inside one timestamp. The file plays anywhere those formats do.
+
+## Get your files ready
+
+A clean merge starts with two clean inputs. These four checks take two minutes and prevent almost every messy result.
+
+- Use matching timing: Both subtitle files should describe the same video, timed to the same version of it. A file made for the theatrical cut will not line up with one made for the TV cut.
+- Choose your subtitle files: SRT, VTT, ASS and other supported subtitle formats can be mixed. Choose SRT, VTT or ASS for the merged download.
+- Check the encoding: Files saved in UTF-8 keep accented letters and non-Latin scripts intact. If your source file shows scrambled characters in a text editor, resave it as UTF-8 before merging.
+- Know which file is which: Decide before you drop them in which file is the original and which is the second language. The stacked layout puts the first file on top of every pair.
+
+## See the merged result first
+
+The point of the preview is that you never export a file you have not read. Below is what a merged pair looks like once two cues are joined.
+
+- Stacked layout: The default output puts the original line on top and the second subtitle line directly beneath it, inside the same cue. This stacked layout is what players and editors render as standard two-line bilingual subtitles.
+- One cue, two lines: The merged file keeps the original cue's start and end times, so playback timing never moves. You get two lines of text inside one timestamp instead of two overlapping cues.
+- Export as SRT or VTT: Download the finished file in the format your player or editing suite expects. Both outputs stay plain text, easy to open and correct later.
+
+## Subtitle formats in and out
+
+Combine subtitle tracks in SRT, VTT, ASS and other supported formats. Choose SRT, VTT or ASS for the merged file.
+
+## When the two files don't line up
+
+Two subtitles for the same video are rarely broken at the same points. Because this bilingual subtitle merger pairs cues by shared time rather than by line numbers, the small drift between two releases of the same cut absorbs itself — and a cue it cannot place, you correct visually in the preview.
+
+- Cue alignment by overlap: Each cue in the second file is matched to the cue in the first file whose timespan it shares most. This overlap-based cue alignment is the approach other merge tools rely on too, including [AllSubConverter's bilingual merger](https://www.allsubconverter.com/bilingual-merger/) (as of 23 Dec 2026).
+- Different line breaks are normal: One file may split a sentence into three cues while the other uses two. Overlap alignment still pairs them sensibly, because the cues share time, not sentence structure.
+- Fix pairs by hand: Where automation guesses wrong, the subtitle preview shows the mismatch and you move the second subtitle line to the correct cue yourself. One correction takes a click, and you re-check the result immediately.
+
+## Your files stay on your device
+
+Both subtitle files are read, aligned, merged and written to the downloadable result entirely on your own device. No sign-in, no usage count, and the file you merge is never uploaded. The bilingual subtitle merger is ordinary page code: the table below is the whole story, and only the paid AI translation ever reaches a server.
+
+- You can verify it yourself: Open your browser's network tab while a merge runs: no file leaves your machine. The merge is ordinary page code doing its work where your files already are.
+- The one thing that is uploaded: AI translation works differently: it sends your subtitle file's text to the site's server to translate it. That paid option is described plainly on [the pricing page](/pricing/); the free merge has no server step.
+- Where data handling is written down: How the site treats files, account data and checkout records in both cases is set out in the [privacy policy](/privacy/), not buried in a paragraph here.
+
+## Who merges bilingual subtitles
+
+Create bilingual subtitles for translation, language learning, and video publishing. Review each matched pair before downloading.
+
+- Subtitlers and translators: Checking a translation against the original goes faster when the two sit in one file. Merge, scan the pairs, correct the odd mismatch, and send the client one deliverable.
+- Language learners: A stacked layout with your language above and the language you study beneath turns any video into reading practice, without pausing to open a second file.
+- Content creators: Releasing a video to two audiences? One merged file serves both without choosing between them or doubling your upload metadata.
+- Fan subtitlers: Volunteer teams shipping a bilingual release need the pair checked line by line. The preview is exactly that check, done before export.
+
+## Only have one language?
+
+Merging needs two files, and merging itself will always stay free. When you have just the original, the second language has to be created, and that is the one thing on this site that costs money.
+
+- The paid plans: The Translator plan is $6.99 a month for 30 translations a month, and your first month is $3.99 as a new customer. Full plan details and limits sit on [the pricing page](/pricing/), and the [terms of service](/terms/) carry the billing conditions.
+- Why translation is not free: Translation is what competitors in this space charge for: [SubtitleFlow's pricing](https://subtitleflow.com/pricing) (as of 23 Dec 2026) starts its paid plans there. The free merge stays free without subsidising anything else.
+
+## Merge two subtitle files now
+
+Scroll back up, drop in both files, and read the pairs before you export.
+
+# Simple pricing
+
+Source: https://subtitlemerger.online/pricing/
+
+The merger is free: merge subtitles on your own device with no sign-in and nothing uploaded. The paid plans are for the second step — when you want each line translated for you instead of supplying the second language yourself. Signed-in users can try one AI preview of up to 50 cues or 2,000 characters.
+
+## Plans
+
+Every paid option buys cloud translations: each one sends your file to the site's server, translates the second line, and returns the merged result with the same subtitle timing. The free merger never does this. Paid translations support up to 12,000 source characters per file.
+
+- Translator: 30 translations a month. For a channel that localizes a few videos each month.
+- Translator yearly: $5.75/mo, billed $69 yearly — save 18%. Same 30 translations a month as the monthly Translator.
+- Studio: 120 translations a month. For teams producing dual language subtitles in volume.
+- Studio yearly: $12.42/mo, billed $149 yearly — save 38%. Includes 120 translations a month.
+- 10-File Pack: $7 once, 10 translations that never expire. For an occasional project — no subscription to remember.
+
+## What separates the plans
+
+The difference is how many translations you get and what you pay for them. Merging itself is the same free tool in every case.
+
+## Billing questions
+
+The answers below cover paying, cancelling and what happens to what you already bought. For what each plan includes, read the cards above.
+
+## FAQ
+
+### Is the merger really free?
+
+Yes. Merging two subtitle files into one stacked bilingual output — the original line on top, the translation beneath it — runs entirely on your device. No account, no count and nothing uploaded. Only translations are paid.
+
+### What happens when my monthly translations are used up?
+
+The tool tells you plainly and offers the next step: a larger plan, or the free device path where you merge with a vtt file or SRT you already have. Nothing fails silently.
+
+### Can I cancel my subscription?
+
+Yes, anytime. Cancelling stops the next charge and keeps your plan active to the end of the period you paid for. See the [Terms of Service](/terms/) for the full conditions.
+
+### Do pack translations expire?
+
+No. The 10-File Pack's ten translations never expire, so an occasional project can sit half done without losing anything.
+
+### What if I was charged by mistake?
+
+Write to us through the [contact form](/contact/) with the charge date and amount. Our [refund policy](/refund/) explains how we handle it.
+
+# Contact
+
+Source: https://subtitlemerger.online/contact/
+
+Bilingual Subtitle Merger is run by its owner, and the form below reaches them directly. Tell us what you need and what you expected, and you will hear back.
+
+## What to write about
+
+Different messages need different details. Include these and your question can be answered on the first reply.
+
+- A merge result that looks wrong: Attach both input files (SRT, a vtt file or any format the tool accepts), say which layout you chose, and show the pair or the subtitle timing you expected instead.
+- A billing or plan question: Give the charge date and amount, and the email you paid with. Questions about what each plan includes are answered on the [pricing page](/pricing/).
+- A privacy or deletion request: Say what you want deleted and the email you paid with. What the site stores is set out in the [privacy policy](/privacy/).
+- A missing feature: Describe the job you could not finish. Requests shape what gets built next.
+
+## What we cannot help with
+
+We cannot add or remove subtitles from a video file, settle copyright questions about content you do not hold rights to, or recover a file you never saved after merging. Nothing is uploaded when you merge, so there is no copy on our side to restore.
+
+# Privacy Policy
+
+Source: https://subtitlemerger.online/privacy/
+
+This site handles two kinds of data very differently: the files you merge, and the account and payment details a paid plan creates. This page states what happens to each.
+
+## Free merges stay on your device
+
+When you merge subtitles without paying, the work happens in your browser. Your subtitle files are never uploaded to any server, and closing the tab leaves no trace anywhere but your own device.
+
+## Paid translations send your file to us
+
+A translation is done on our server, so the subtitle file you submit for one is sent to the site's server, processed, and used to produce your merged result. Your subtitle sync and timing data is not used to train any model.
+
+## Payments and accounts
+
+Purchases are handled by our payment processor; it receives the payment data needed to take your payment. We do not see your full card details. If you signed in or bought a plan, we keep your account email so we can recognise your plan and answer your messages.
+
+## Sharing and disclosure
+
+We share data only with the service providers that run this site and take payments, when the law requires it (a valid legal request), and if the site itself is ever transferred as part of a sale. We never sell your data.
+
+## Questions
+
+Write through the [contact form](/contact/) for any request about your data, including deletion. This policy is part of the [Terms of Service](/terms/).
+
+## Your Files
+
+Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name.
+
+# Terms of Service
+
+Source: https://subtitlemerger.online/terms/
+
+By using Bilingual Subtitle Merger you agree to these terms. They cover the free merger and the paid plans, and they name what happens if they are broken.
+
+## The service
+
+The site merges two subtitle files into dual language subtitles, free, on your device. Paid plans add translations done on our server, sold as monthly or yearly subscriptions or as a one-time pack, as described on the [pricing page](/pricing/). Every plan returns a merged file ready for subtitle export in SRT, VTT or ASS.
+
+## Acceptable use
+
+Only merge and translate subtitles you have the right to use. Do not use the service to process material you do not hold rights to, and do not attempt to disrupt or overload the service.
+
+## Billing and cancellation
+
+Subscriptions renew automatically at the plan's price until cancelled. Cancelling stops the next charge and keeps the plan active to the end of the paid period. Pack translations never expire. The first month's introductory price applies to new customers for their first month only.
+
+## Breach and termination
+
+If you breach these terms, we may suspend or end your access, cancel purchased translations without refund in cases of misuse, and decline further support. For billing disputes, see the [refund policy](/refund/).
+
+## Liability
+
+The service is provided as is. We are not liable for lost work if you did not keep a copy of your input files: nothing is uploaded during a free merge, so no backup exists on our side.
+
+# Cookie Policy
+
+Source: https://subtitlemerger.online/cookies/
+
+This page states the cookie policy for Bilingual Subtitle Merger. Practices change only after this page is updated.
+
+## Cookies
+
+This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted.
+
+## Non-Affiliation
+
+This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners.
+
+# Refund Policy
+
+Source: https://subtitlemerger.online/refund/
+
+We refund charges made in error. Write to us and we will sort it out; this page says how.
+
+## How to ask for a refund
+
+Send a message through the [contact form](/contact/) with the charge date, the amount, and the email you paid with. We reply before we take any action, so you always know what will happen to your plan.
+
+## When we refund
+
+Mistaken charges, duplicate charges and charges after a cancellation you made in time are refunded in full. A period you used, or a pack you spent, is handled case by case: tell us what went wrong with the result and we will find a fair outcome. Unused pack translations never expire, so there is no time pressure on a pack.
+
+## Cancellations are not refunds
+
+Cancelling a subscription stops the next charge. It keeps the plan active until the end of the period you already paid for, and that period itself is not refunded. The full conditions sit in the [Terms of Service](/terms/).
+
+# Merge SRT Files
+
+Source: https://subtitlemerger.online/merge-srt-files/
+
+Merge two SRT subtitle tracks by timestamp, review paired lines and download a bilingual SRT file in your browser.
+
+# Merge VTT Files
+
+Source: https://subtitlemerger.online/merge-vtt-files/
+
+Combine WebVTT subtitle tracks, check cue timing and download a bilingual VTT file in your browser.
+
+# AI Subtitle Translator
+
+Source: https://subtitlemerger.online/ai-subtitle-translator/
+
+Translate an SRT or VTT file into your chosen language and download a bilingual subtitle file with the original timing.
+
+# Shift Subtitles
+
+Source: https://subtitlemerger.online/shift-subtitles/
+
+Move every SRT or VTT cue earlier or later by the same number of milliseconds.
+
+## How to fix a constant subtitle delay
+
+Find a line with a clear sound, such as a door closing. If the sound happens at 8.200 seconds and the caption appears at 8.700, enter −500. Compare the first and last scenes before merging the corrected track with your other language.
+
+## FAQ
+
+### Which direction should I use?
+
+If captions appear too early, enter a positive number. For a delay of 1.25 seconds, enter 1250. Use a negative number for captions that appear late.
+
+### What if the delay grows?
+
+A fixed offset cannot correct changing playback speed or missing scenes. Check that both tracks match the same video cut.
+
+### Will I lose the first line?
+
+If any start time would fall below zero, the tool blocks the download. Reduce the offset to keep every cue.
+
+# SRT to VTT Converter
+
+Source: https://subtitlemerger.online/srt-to-vtt/
+
+Turn an SRT file into WebVTT for a web player. Preview the timestamps and both languages before downloading.
+
+## Prepare captions for an HTML video
+
+Choose a UTF-8 SRT file. In the preview, look for the WEBVTT header and check a timestamp such as 00:00:02.500. Download the VTT, add it as a captions track in your player and test playback.
+
+## FAQ
+
+### Does the timing change?
+
+No. A comma before milliseconds becomes a dot. For example, 02,500 and 02.500 represent the same instant.
+
+### Can I convert bilingual SRT?
+
+Yes. Each cue keeps its line order so the translation stays below the original if that is how your file is arranged.
+
+### What happens to styling?
+
+The converter exports plain caption text. It removes inline formatting tags and escapes special characters for WebVTT.
+
+# VTT to SRT Converter
+
+Source: https://subtitlemerger.online/vtt-to-srt/
+
+Convert WebVTT captions into numbered SRT cues for a video editor or offline player.
+
+## Move web captions into an editing timeline
+
+Load a VTT file with its WEBVTT header. A short timestamp like 01:12.350 becomes 00:01:12,350. Check the first cue against your video, then download the SRT and import it as a subtitle track.
+
+## FAQ
+
+### Where did the cue names go?
+
+SRT uses sequential numbers. The converter replaces optional WebVTT cue identifiers with numbers starting at 1.
+
+### Are positions preserved?
+
+The output contains text and timing. WebVTT regions, styles, notes, voice tags and placement settings are omitted.
+
+### Do I need to add hours?
+
+No. Both minutes and seconds or a full hours, minutes and seconds timestamp are accepted.
+
+# Subtitle to Text Converter
+
+Source: https://subtitlemerger.online/subtitle-to-text/
+
+Remove timestamps and cue numbers from SRT or VTT files. Save the dialogue as a UTF-8 text file.
+
+## Make a reading copy of a bilingual track
+
+Paste your captions and leave the paragraph option unchecked to keep each translation next to its original line. For a continuous reading copy, combine the lines and download the TXT file.
+
+## FAQ
+
+### Can I keep both languages?
+
+Yes. The tool keeps dialogue in file order and includes all languages in each cue.
+
+### Will repeated lines disappear?
+
+Repeated words and overlapping captions are kept. Review the output for rolling captions before using it as a transcript.
+
+### Can I restore timing later?
+
+A TXT file contains no timing information. Keep the original subtitle file for playback, editing or merging.
+
+# Subtitle Sync
+
+Source: https://subtitlemerger.online/subtitle-sync/
+
+Match two lines to the video to correct timing drift across an entire SRT or WebVTT track.
+
+## How to correct gradual subtitle drift
+
+Pick a clear line near the beginning and another near the end. For each line, enter its start time in the subtitles and when you hear it in the video. The tool adjusts every cue start and end using the same time scale. Check a line in the middle before exporting.
+
+## FAQ
+
+### What does the time scale mean?
+
+If the reference lines are 10 seconds apart in the subtitles and 11 seconds apart in the video, the scale is 1.1×. Each cue lasts 10% longer.
+
+### What timestamp formats work?
+
+Enter minutes and seconds such as 02:15 or a full time such as 01:02:15.500. A comma also works before milliseconds. Choose two different moments in chronological order.
+
+### What if only one scene is off?
+
+A missing scene or an ad break creates a sudden jump. Two reference points correct a steady drift. Edit separate sections for abrupt timing changes. Inline WebVTT karaoke timestamps are unsupported.
+
+# Join SRT Files
+
+Source: https://subtitlemerger.online/join-srt-files/
+
+Append the second subtitle file after the first video segment and renumber every cue in one SRT file.
+
+## How to join two SRT files without losing the gap
+
+Load the tracks in playback order. Enter the full duration of video 1, including silence and credits. If it runs for 20 seconds and part 2 starts at 00:01.500, the first new caption appears at 00:21.500. Check the transition in the preview before downloading.
+
+## FAQ
+
+### Why use the video duration?
+
+The last subtitle can disappear well before the clip ends. Using that cue as the cut point would make every line in the next clip appear too early.
+
+### Should part 2 start at zero?
+
+Use timestamps relative to the second clip. A pause before the first line is preserved. If the file already uses the combined timeline, adding the duration again would double the offset.
+
+### Can I join three clips?
+
+Yes. Download parts 1 and 2, then use that file as part 1. Enter the total running time of both clips before appending the third.
+
+# Bilingual Subtitle Splitter
+
+Source: https://subtitlemerger.online/bilingual-subtitle-splitter/
+
+Separate two languages into timed SRT files. Review each line and download both tracks together or separately.
+
+## Separate a dual-language track
+
+Load an SRT or VTT file. Check the A and B labels under the preview. Move wrapped lines to the right track, then download the individual files or a ZIP.
+
+## FAQ
+
+### How does Auto work?
+
+When a cue pairs Latin with Chinese, Japanese or Korean script, Latin lines go to A and East Asian lines to B. This is a script heuristic. Check names, mixed lines and numbers.
+
+### What about English and Spanish?
+
+Use line order for two languages that share a script. The first line goes to A and the remaining lines to B. You can swap the two.
+
+### What if a translation is missing?
+
+The review flags one-sided cues. The empty side is skipped. Later subtitles keep their original start and end times.
+
+# Subtitle Splitter
+
+Source: https://subtitlemerger.online/subtitle-splitter/
+
+Cut an SRT or VTT file at a video timestamp, by cue count or into equal parts. Save the results as SRT files.
+
+## Match subtitles to two video clips
+
+Enter the exact video cut as hh:mm:ss.mmm. A caption that spans the cut appears in both files, clipped to each segment. Restart part 2 at the cut to preserve the pause before its first line.
+
+## FAQ
+
+### Can I split a long transcript evenly?
+
+Equal parts balances the number of cues, not the running time. Use cues per file for batches with a fixed size.
+
+### Which timestamps should I keep?
+
+Keep original times for review against the full video. In count modes, starting at zero moves each group’s first cue to zero.
+
+### How many files can I save?
+
+Create up to 100 non-empty files. Choose one from the preview menu or download all of them in a ZIP.
+
+# ASS to SRT Converter
+
+Source: https://subtitlemerger.online/ass-to-srt/
+
+Extract timed dialogue from ASS or SSA subtitles. Choose which events to keep and download a plain SRT file.
+
+## Prepare dialogue for a player or translator
+
+Check the first and last cues after conversion. The Events section provides the start, end and dialogue text. ASS line breaks become separate lines in one SRT cue.
+
+## FAQ
+
+### Which events are filtered?
+
+The optional filter skips effect fields, drawing commands and common Signs, FX, Effects and Karaoke style names. Custom styles may need manual review.
+
+### Can I keep comments?
+
+Comments are hidden by default. Include them only if production notes belong in the viewer’s subtitles.
+
+### Will styling survive?
+
+SRT loses ASS positioning, fonts and karaoke animation. Keep the original ASS file for editing.
+
+# SRT to ASS Converter
+
+Source: https://subtitlemerger.online/srt-to-ass/
+
+Style an SRT track with a font, outline, background and separate colors for bilingual lines. Preview your settings before export.
+
+## Style two languages in one caption
+
+Pick a font and placement. The first line uses the primary color and every additional line uses the second color. The preview uses the first cue. Test the downloaded file in your target player.
+
+## FAQ
+
+### How accurate is the preview?
+
+The preview approximates a 1280 × 720 script. Fonts must be installed on the playback device. Rendering and line wrapping can vary.
+
+### What happens to timing?
+
+ASS stores centiseconds. Each time is rounded to the nearest 10 milliseconds. Extremely short cues may need extending.
+
+### How is the background drawn?
+
+A separate layer places a translucent black box behind the text. Set opacity to zero for a single text layer.
+
+# Subtitle Cleaner
+
+Source: https://subtitlemerger.online/subtitle-cleaner/
+
+Remove unwanted formatting, sound descriptions or speaker labels from SRT and VTT. Review each change before saving as SRT.
+
+## Clean a copy and keep the original
+
+Start with formatting and whitespace. Check the before and after rows before enabling more aggressive options. Turn any rule off to restore the original text it affected.
+
+## FAQ
+
+### Can I keep accessibility cues?
+
+Yes. Sound cues are kept by default. Removing brackets can also remove spoken asides in parentheses.
+
+### What counts as a speaker name?
+
+The speaker option targets uppercase Latin labels followed by a colon at the beginning of a line, such as ANNA: or MR SMITH:.
+
+### Do cue numbers change?
+
+Empty cues are removed and the rest are renumbered. Each retained cue keeps its timing.
+
+# Subtitle Duplicate Remover
+
+Source: https://subtitlemerger.online/subtitle-duplicate-remover/
+
+Find consecutive repeats in SRT or VTT. Set the maximum gap, review individual matches and export a corrected SRT.
+
+## Remove accidental repeats without cutting dialogue
+
+A line repeated 120 milliseconds later may be a duplicate caption. Set a small gap, then uncheck deliberate repetitions. A merged cue runs from its first start through the latest end.
+
+## FAQ
+
+### Does it remove every repeated phrase?
+
+Only adjacent cues with matching text after trimming outer spaces qualify. Punctuation, case and internal line breaks matter.
+
+### What does a zero gap do?
+
+It limits merging to identical captions that overlap or touch. Positive values also include brief silences.
+
+### Can I keep a specific repeat?
+
+Uncheck that match in the review list. Its original timestamp and text will stay in the output.
+
+# Subtitle Tools
+
+Source: https://subtitlemerger.online/tools/
+
+Find tools to merge, split, convert, sync, clean or translate subtitles and create captions from audio or video.
+
+# Subtitle Quality Checker
+
+Source: https://subtitlemerger.online/subtitle-quality-checker/
+
+Review SRT or VTT captions for reading speed, line length and timing issues. Adjust the limits and download a QC report.
+
+## How to check a subtitle file
+
+Choose an SRT or VTT file or paste its text. Open Review thresholds to set limits for your delivery brief. The report identifies individual cues and can be downloaded as a CSV for review.
+
+## What the checker measures
+
+The checker counts visible characters, checks lines and cue durations, and flags overlaps, short gaps and out-of-order timestamps. Formatting tags are excluded from character counts. Review each finding against your own style guide.
+
+## FAQ
+
+### Does the checker change my subtitles?
+
+No. It produces a report and leaves the source unchanged. Use the timing tools or edit the source to resolve findings.
+
+### Does a clean report guarantee delivery compliance?
+
+No. Delivery specifications vary by language and client. Set the thresholds to match your brief and review the video for context.
+
+### Are my files uploaded?
+
+The check runs in your browser. The file is not sent to a server.
+
+# Subtitle Frame Rate Converter
+
+Source: https://subtitlemerger.online/subtitle-frame-rate-converter/
+
+Adjust SRT or VTT timestamps when the same video runs at a different frame rate. Preview and download the retimed file.
+
+## Convert subtitle timing between frame rates
+
+Load the subtitle track, choose the frame rate of the original video and the target frame rate, then download the retimed file. The tool scales timestamps by source fps divided by target fps.
+
+## When to use frame-rate retiming
+
+If a 25 fps video is played back at 24 fps with the same frames, a cue at 60 seconds moves to 62.5 seconds. Check a cue near the beginning and another near the end against the target video.
+
+## FAQ
+
+### Will this fix a constant delay?
+
+A constant delay calls for a fixed shift. Frame-rate retiming changes the offset progressively over the duration.
+
+### Which frame rates are supported?
+
+Choose 23.976, 24, 25, 29.97, 30, 50, 59.94 or 60 fps. NTSC fractional rates use their exact 1000/1001 ratios.
+
+### Will it fix a different edit of the video?
+
+No. Added or removed scenes require separate synchronization. Use the same cut of the video for frame-rate conversion.
+
+### What happens to embedded VTT timestamps?
+
+Inline karaoke timestamps are not supported for retiming. The tool rejects those files to avoid changing cue timing without updating the inline timestamps.
+
+# Extract Subtitles from Video
+
+Source: https://subtitlemerger.online/extract-subtitles-from-video/
+
+Find embedded text subtitle tracks in a video and export a selected track as an SRT file.
+
+## Extract an embedded subtitle track
+
+Choose an MP4, MKV or other supported container, find its subtitle tracks, then select a text track and export it as SRT. The video is processed locally.
+
+## Review and export
+
+Check the text and timing against your source before using the captions. Download the result from the tool and use the related subtitle tools for further editing.
+
+## FAQ
+
+### Which subtitles can be extracted?
+
+Text tracks such as SubRip, ASS, WebVTT and compatible container text can be converted. Bitmap tracks and text burned into the image need OCR.
+
+### Does extraction preserve styling?
+
+SRT contains text and timing. Fonts, positioning and other styling may be lost during conversion.
+
+# Audio to SRT
+
+Source: https://subtitlemerger.online/audio-to-srt/
+
+Turn English audio recordings up to ten minutes into editable SRT captions with local speech recognition.
+
+## Create captions from audio
+
+Choose an audio file up to 100 MB and ten minutes long. The local speech model creates timed English captions that you can review and download as SRT.
+
+## Review and export
+
+Check the text and timing against your source before using the captions. Download the result from the tool and use the related subtitle tools for further editing.
+
+## FAQ
+
+### Which audio formats work?
+
+Common formats such as WAV, MP3 and M4A can be decoded by the local media engine. Very large or unsupported files may fail.
+
+### Is the transcript exact?
+
+Speech recognition can miss words, especially with background noise or overlapping speakers. Review the text and timestamps before use.
+
+# Video to SRT
+
+Source: https://subtitlemerger.online/video-to-srt/
+
+Create an SRT subtitle file from spoken English in a video up to ten minutes. Review the generated captions before downloading.
+
+## Transcribe video speech
+
+Choose a video up to 100 MB and ten minutes long. The tool decodes its first audio stream and transcribes English speech locally into timed captions.
+
+## Review and export
+
+Check the text and timing against your source before using the captions. Download the result from the tool and use the related subtitle tools for further editing.
+
+## FAQ
+
+### Does this extract existing subtitles?
+
+This tool transcribes the audio. To save an existing selectable subtitle track, use Extract Subtitles from Video instead.
+
+### Can I edit the result?
+
+Yes. Edit the SRT text and timestamps in the review box before downloading.
+
+# Video to VTT
+
+Source: https://subtitlemerger.online/video-to-vtt/
+
+Generate editable WebVTT captions from English video speech for a web video player.
+
+## Generate WebVTT from speech
+
+Choose a video up to ten minutes long with an English audio track. The local speech model creates WebVTT cues with timestamps. Review them before adding the file to your player.
+
+## Review and export
+
+Check the text and timing against your source before using the captions. Download the result from the tool and use the related subtitle tools for further editing.
+
+## FAQ
+
+### How is VTT different from SRT?
+
+WebVTT starts with a WEBVTT header and uses a period in timestamps. It is commonly used with HTML video track elements.
+
+### Can I use another language?
+
+This version of the speech model is configured for English. Check the output carefully when speech is unclear.
+
+# Hardcoded Subtitle Extractor
+
+Source: https://subtitlemerger.online/hardcoded-subtitle-extractor/
+
+Read burned-in subtitles from short videos using local OCR and export approximate SRT captions.
+
+## Read text from video frames
+
+Choose a browser-playable video up to 60 seconds. Select English or Simplified Chinese, adjust the bottom crop to include the captions and choose a sampling interval. Review the estimated timings and recognized text.
+
+## Review and export
+
+Check the text and timing against your source before using the captions. Download the result from the tool and use the related subtitle tools for further editing.
+
+## FAQ
+
+### Can OCR read text anywhere on screen?
+
+The tool samples the bottom portion of each frame. Increase the crop percentage if captions appear higher. Busy backgrounds and stylized text can reduce accuracy.
+
+### Are timestamps frame accurate?
+
+Timestamps are estimated from sampled frames. Short captions may be missed, so review the result against the video.
+
+# Live Caption Generator
+
+Source: https://subtitlemerger.online/live-caption-generator/
+
+Generate live captions from your microphone in a supported browser and download the recognized speech as SRT or VTT.
+
+## Start live captions
+
+Select a language, review the microphone service notice and agree before starting. Final captions appear as recognition completes. Stop the session to download the result.
+
+## Review and export
+
+Download the final captions after stopping recognition. Timing is estimated from recognition events and may need adjustment.
+
+## FAQ
+
+### Does audio stay on my device?
+
+Your browser may send microphone audio to its speech recognition service. Check your browser's privacy settings and use only when that processing is acceptable.
+
+### Why is recognition unavailable?
+
+Web Speech recognition depends on browser support, microphone permission and sometimes a network service. Timings are approximate and should be reviewed.

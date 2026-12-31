@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://subtitlemerger.online
+Sitemap: https://subtitlemerger.online/sitemap.xml

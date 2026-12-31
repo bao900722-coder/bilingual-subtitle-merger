@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/0iw01f8h61vd-.css","style"]
+:HL["/_next/static/chunks/2ksnveiwnqfnt.css","style"]
+:HL["/__shipsite/static/recipe.5e932589eed44290.css","style"]
+:HL["/brand/logo.svg","image"]
+:HL["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"path","t":"c","k":"privacy","s":["llms-full.txt","llms.txt"]},"h":96,"c":"$Q2"}]]
+0:{"b":"h_warJIlBqsZUXycwSne6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

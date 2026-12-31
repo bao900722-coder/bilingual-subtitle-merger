@@ -1,0 +1,3 @@
+
+# Preserve captured production assets byte-for-byte.
+restore/archive/** -text -whitespace

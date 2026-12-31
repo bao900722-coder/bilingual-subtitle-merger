@@ -1,0 +1,39 @@
+# Standalone Wrangler config for the 2026-12-31 restore.
+#
+# Serves the archived 31-route production snapshot from ../dist-restore (built
+# by restore/scripts/build-full.mjs) behind the existing production overlay
+# worker. Paths are relative to this file.
+#
+# DEFAULT GUARD: this config must not be deployed to production without
+# explicit human approval. No deployment has been performed with it.
+
+name = "bilingual-subtitle-merger"
+main = "../deploy/production-20261231/overlay.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[assets]
+directory = "../dist-restore"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://subtitlemerger.online"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_bbc93850-d1d"
+WAFFO_STORE_ID = "STO_7InIFdVGgs68rrFTUL15ou"
+SHIPSITE_PUBLIC_SALES = "true"
+TRANSLATION_API_BASE = "https://api.openai.com/v1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bilingual-subtitle-merger-production"
+database_id = "42a31f17-76af-4e3e-a46d-abd6d3e6af9b"
+
+# No secrets are defined here. The overlay worker may reference secret
+# bindings by name only; their values are not part of this restore and must be
+# re-provisioned via `wrangler secret put` before any deployment.
