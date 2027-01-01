@@ -1,4 +1,6 @@
 import { handleApi } from "./backend/api.mjs";
+import { scheduleA7sReport } from "./lib/a7s-server.mjs";
+import { a7sLoader, withA7sPage } from "./lib/a7s-edge.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -35,6 +37,7 @@ const cspManifestCache = new WeakMap();
 // directive is spelled out from it. Must stay a superset of what
 // shared/measurement-csp.ts reads on the live page.
 const MEASUREMENT_SCRIPT_HOSTS = [
+  "https://a7s.ai",
   "https://www.googletagmanager.com", "https://*.googletagmanager.com",
   "https://www.google-analytics.com", "https://*.google-analytics.com",
   "https://www.clarity.ms", "https://*.clarity.ms",
@@ -204,11 +207,14 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...(env.SHIPSITE_ENVIRONMENT === "preview" ? { "X-Robots-Tag": "noindex, nofollow" } : {}) } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const loader = a7sLoader(request, env);
+    if (loader) return loader;
     // The site's own API (auth, pay, contact, events) answers before the
     // asset layer; every header rule below applies to its responses too.
     const response = new URL(request.url).pathname.startsWith("/api/")
       ? await handleApi(request, env, ctx)
       : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    try { scheduleA7sReport(request, env, ctx, response.status); } catch { /* Analytics must not interrupt delivery. */ }
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -251,6 +257,6 @@ export default {
       headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    return withA7sPage(request, env, new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers }));
   },
 };
