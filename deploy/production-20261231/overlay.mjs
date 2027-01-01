@@ -1,5 +1,5 @@
 // overlay.mjs — wraps the live worker: serves rebuilt static pages/assets,
-// rewrites homepage SEO, delegates everything else (API/payments/auth) untouched.
+// delegates everything else (API/payments/auth) untouched.
 import live from "./live-worker.mjs";
 import { assets } from "./embedded-assets.mjs";
 
@@ -66,26 +66,6 @@ async function pageResponse(request, env, ctx) {
   });
 }
 
-// Homepage SEO rewrite; only touches HTML 200 responses.
-function rewriteHome(response) {
-  const type = response.headers.get("content-type") || "";
-  if (response.status !== 200 || !type.includes("text/html")) return response;
-
-  return new HTMLRewriter()
-    .on("title", {
-      element(el) { el.setInnerContent("Bilingual Subtitle Merger – Merge SRT & VTT Files Online Free"); },
-    })
-    .on('meta[name="description"]', {
-      element(el) {
-        el.setAttribute(
-          "content",
-          "Merge two subtitle files into one bilingual SRT or VTT file, free in your browser. Check each paired line before you export the merged subtitles."
-        );
-      },
-    })
-    .transform(response);
-}
-
 export default {
   async fetch(request, env, ctx) {
     try {
@@ -104,11 +84,7 @@ export default {
         if (res) return res;
       }
 
-      const response = await live.fetch(request, env, ctx);
-
-      if (method === "GET" && path === "/") return rewriteHome(response);
-
-      return response;
+      return await live.fetch(request, env, ctx);
     } catch {
       return new Response("Internal Server Error", { status: 500 });
     }

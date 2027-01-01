@@ -41,7 +41,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <HeroTool id="merge" title={<><span className="ss-hero-title">Bilingual Subtitle Merger</span><span className="ss-hero-subtitle">Merge two SRT or VTT tracks into one bilingual file — or translate one.</span></>}>
+        <HeroTool id="merge" title={<><span className="ss-hero-title">Free Bilingual Subtitle Merger</span><span className="ss-hero-subtitle">Merge two SRT or VTT tracks into one bilingual file — or translate one.</span></>}>
           <HomeWorkspace t={t} offer={ENTRY_OFFER} />
         </HeroTool>
         <div className="ss-tool-demo-slot ss-container" />
@@ -55,7 +55,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             </ol>
           </section>
           <section id="supported-formats" className="ss-guide-section ss-guide-formats">
-            <div><h2>Subtitle formats</h2><p>You can <a href="/merge-srt-files/">merge SRT files</a>, <a href="/merge-vtt-files/">merge WebVTT files</a> or mix formats. Download the result as SRT, VTT or ASS.</p></div>
+            <div><h2>Subtitle formats</h2><p>You can <a href="/merge-srt-files/">merge SRT files</a>, <a href="/merge-vtt-files/">merge WebVTT files</a> or mix formats. For a separate ASS or SSA conversion, <a href="/ass-to-srt/">convert ASS to SRT</a>. Download the result as SRT, VTT or ASS.</p></div>
             <a href="#merge">Start merging <span aria-hidden="true">↗</span></a>
           </section>
           <section className="ss-guide-section ss-guide-faq" aria-labelledby="faq-heading">

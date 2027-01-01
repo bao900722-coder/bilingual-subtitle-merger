@@ -94,3 +94,17 @@ re-provisioned with `wrangler secret put` before deploying.
   `.wasm` and `.json` bases) are expected whenever the corresponding
   compressed files are present; those bases are skipped on purpose.
 - The `restore/` tree is additive. The existing production site was left unchanged.
+
+## Local SEO edits after capture
+
+The homepage and /ass-to-srt/ use updated titles, descriptions and social metadata.
+The homepage heading now includes “Free”. Its formats guide retains the SRT and
+WebVTT links and adds ASS conversion. The converter guide links back to the
+bilingual merger. The production overlay passes through the archived metadata.
+
+For both routes, the rendered HTML and embedded Flight records were edited
+together. The decoded stream matches index.txt and __next._full.txt. The same
+page edits apply to the respective __PAGE__ segments. Route trees and compiled
+assets are unchanged. MANIFEST.json records the eight revised sizes and SHA-256
+hashes and updated bytesOnDisk. downloadedBytes remains the original capture
+statistic. Run node --test tests/restore-seo.test.mjs before building.

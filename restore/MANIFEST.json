@@ -212,16 +212,16 @@
     {
       "url": "https://subtitlemerger.online/index.txt",
       "path": "restore/archive/index.txt",
-      "bytes": 61470,
-      "sha256": "1a3859889e82810aa8c21df65530a32f3a228c96a28ce5b1cc40a5b792e77c04",
+      "bytes": 61590,
+      "sha256": "18a8021806c81864a3318b4b4138337d43f77ff2d07d6c6b72b895ea487d493b",
       "route": "/",
       "source": "sitemap"
     },
     {
       "url": "https://subtitlemerger.online/__next._full.txt",
       "path": "restore/archive/__next._full.txt",
-      "bytes": 61470,
-      "sha256": "1a3859889e82810aa8c21df65530a32f3a228c96a28ce5b1cc40a5b792e77c04",
+      "bytes": 61590,
+      "sha256": "18a8021806c81864a3318b4b4138337d43f77ff2d07d6c6b72b895ea487d493b",
       "route": "/",
       "source": "sitemap"
     },
@@ -236,8 +236,8 @@
     {
       "url": "https://subtitlemerger.online/",
       "path": "restore/archive/index.html",
-      "bytes": 87597,
-      "sha256": "fe282ea0cfc2fe2b98e884ef35c630548522e59fee4eca9a052b6ade4353da56",
+      "bytes": 87832,
+      "sha256": "1b11514a8fbf38a65e2567c81cf1567393967e9e709147b576b093c07f7c2533",
       "route": "/",
       "source": "sitemap"
     },
@@ -260,8 +260,8 @@
     {
       "url": "https://subtitlemerger.online/__next.__PAGE__.txt",
       "path": "restore/archive/__next.__PAGE__.txt",
-      "bytes": 60877,
-      "sha256": "1b54290e66e461cb4abd98570c8d5bc420c919b41640e347e9a60b99f0070e47",
+      "bytes": 60997,
+      "sha256": "94e9f1bc58eafc4eb6fa5a6c09dccdc22a8c72b1b062864d0491e57f83554b4f",
       "route": "/",
       "source": "sitemap"
     },
@@ -900,8 +900,8 @@
     {
       "url": "https://subtitlemerger.online/ass-to-srt/",
       "path": "restore/archive/ass-to-srt/index.html",
-      "bytes": 70829,
-      "sha256": "f7bc65ddbc5b50d249fd1ef3826710bd28e771d38558f09f55b25355f9fd423b",
+      "bytes": 71312,
+      "sha256": "964c8b5279a616f0d51f1f362595846a161b41ec7520879da7dd03e0ffe92bc4",
       "route": "/ass-to-srt",
       "source": "sitemap"
     },
@@ -924,8 +924,8 @@
     {
       "url": "https://subtitlemerger.online/ass-to-srt/__next._full.txt",
       "path": "restore/archive/ass-to-srt/__next._full.txt",
-      "bytes": 52034,
-      "sha256": "1bb34c1036fae8364a7f9219a9ed4c810db0370326f198b5efa6d4b0e26720e6",
+      "bytes": 52291,
+      "sha256": "29f11a1f2512a8e9925916f9c356ff3306d06f53b6631e179ed6edba84f60f0f",
       "route": "/ass-to-srt",
       "source": "sitemap"
     },
@@ -940,8 +940,8 @@
     {
       "url": "https://subtitlemerger.online/ass-to-srt/index.txt",
       "path": "restore/archive/ass-to-srt/index.txt",
-      "bytes": 52034,
-      "sha256": "1bb34c1036fae8364a7f9219a9ed4c810db0370326f198b5efa6d4b0e26720e6",
+      "bytes": 52291,
+      "sha256": "29f11a1f2512a8e9925916f9c356ff3306d06f53b6631e179ed6edba84f60f0f",
       "route": "/ass-to-srt",
       "source": "sitemap"
     },
@@ -996,8 +996,8 @@
     {
       "url": "https://subtitlemerger.online/ass-to-srt/__next.$c$path.__PAGE__.txt",
       "path": "restore/archive/ass-to-srt/__next.$c$path.__PAGE__.txt",
-      "bytes": 50990,
-      "sha256": "d3c9c5e8971f96d23d8175e2c6292f60da6433276c56aca39ce70d93d6d0e2cb",
+      "bytes": 51247,
+      "sha256": "008088092e800ef19e99b31583f80200387fee2a55cade16b5e35b285bb9a326",
       "route": "/ass-to-srt",
       "source": "sitemap"
     },
@@ -2718,7 +2718,7 @@
   ],
   "totals": {
     "files": 332,
-    "bytesOnDisk": 171986640,
+    "bytesOnDisk": 171988494,
     "downloadedBytes": 113207189,
     "truncated": 0,
     "omissions": 30

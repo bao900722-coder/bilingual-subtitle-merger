@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Bilingual Subtitle Merger – Merge SRT & VTT Files Online Free",
-      "description": "Merge two subtitle files into one bilingual SRT or VTT file, free in your browser. Check each paired line before you export the merged subtitles.",
+      "title": "Subtitle Merger – Merge SRT & VTT Files Online Free",
+      "description": "Merge two SRT or VTT files into bilingual subtitles for free in your browser. Preview paired lines, adjust timing and download the result. No uploads.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
