@@ -1,6 +1,7 @@
 import { handleApi } from "./backend/api.mjs";
 import { scheduleA7sReport } from "./lib/a7s-server.mjs";
 import { a7sLoader, withA7sPage } from "./lib/a7s-edge.mjs";
+import { withSearchIntent } from "./lib/seo-search-intent.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -257,6 +258,6 @@ export default {
       headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
     const status = permanentRedirectStatus(response.status);
-    return withA7sPage(request, env, new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers }));
+    return withSearchIntent(request, withA7sPage(request, env, new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers })));
   },
 };
