@@ -240,7 +240,7 @@
     {
       "path": "/ai-subtitle-translator/",
       "contentKey": "ai-subtitle-translator",
-      "title": "AI Subtitle Translator – Translate SRT & VTT Online",
+      "title": "AI Subtitle Translator – Translate SRT and VTT Online",
       "description": "Translate an SRT or VTT file into a second language and download both lines with the original timestamps. Sign in for a limited free preview.",
       "index": true,
       "canonical": "/ai-subtitle-translator/",
